@@ -429,7 +429,12 @@ export default function KppscExamPrepContent() {
             <a href="#post-wise-preparation" className="font-bold text-[#1565C0] hover:underline">
               Post-Wise KPPSC Preparation
             </a>
-            . Always start from the advertisement for your target post.
+            . Always start from the advertisement for your target post. If you only have a matric
+            qualification, read our{" "}
+            <Link href="/government-exams/matric-level-jobs" className="font-bold text-[#1565C0] hover:underline">
+              matric level government jobs guide
+            </Link>{" "}
+            for the posts and tests open to 10th class candidates.
           </p>
         </Section>
 

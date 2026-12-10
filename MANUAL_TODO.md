@@ -57,3 +57,26 @@ Static text: `frontend/src/data/dailyCurrentAffairsPage.js`. Live list: `fronten
 - [ ] Organisations named as examples: UN, SCO, OIC, SAARC.
 - [ ] FAQ: the page list refreshes every hour (true for the code: `revalidate = 3600`, data cache 1 h).
 - [ ] FAQ: "half an hour a day is plenty" for most tests (advice, not a fact).
+
+## /government-exams/matric-level-jobs
+
+New page. Content: `frontend/src/data/matricJobsGuide.js` (page, FAQ JSON-LD and the PDF `public/downloads/matric-level-government-jobs-guide.pdf` all come from it; regenerate the PDF after edits).
+
+**Your task:**
+- [ ] **Add a verified table of recent matric-level advertisements (post, department, source link) from official sites.** The page has no table yet because no verified ads exist in the database (the jobs collection has 1 item, from 25 Apr 2026).
+
+**Factual statements to verify:**
+- [ ] Matric-level posts usually sit around BPS-1 to BPS-5/6, and grade/qualification depend on the department and ad.
+- [ ] The same job title can carry a different grade or qualification in different departments.
+- [ ] Some matric posts also require a typing speed, a driving licence, a trade certificate or a physical standard.
+- [ ] Post categories: clerical/office support (junior clerk type), support staff, drivers, security and police constable-type posts (with physical tests), technical helpers, field posts.
+- [ ] Bodies that may run matric-level tests: PPSC, KPPSC, FPSC, SPSC, BPSC, AJKPSC, NTS, ETEA, OTS and departmental testing. The page does not say any one body handles all matric posts.
+- [ ] Matric-level tests are mostly MCQ-based, and subjects usually come from English, Urdu, GK, Pakistan Studies, Islamiat, basic maths, basic computer and current affairs.
+- [ ] FAQ: departments that hire matric candidates include education, health, police, revenue, local government, courts and federal ministries.
+- [ ] FAQ: some posts have an interview, some a physical/skill test, some go straight to a merit list.
+- [ ] Advice (not facts, but sanity-check): "30–40 MCQs a day", "two to three months of preparation", "apply 3 days early" (PDF checklist).
+- [ ] New sentence added to the PPSC pillar: "Some lower-grade posts in Punjab accept matric as the minimum." (The KPPSC page got a plain link sentence with no new claim.)
+- [ ] New ExamCard text on the /government-exams hub (authority, eligibility, pattern) repeats the general statements above.
+
+**Content gaps:**
+- [ ] Linked categories `/category/english`, `/category/urdu-mcqs`, `/category/computer-science` and `/category/math` have **0 MCQs** in the DB. `/category/urdu` and `/category/computer` (from the brief) do not exist as categories, so the page uses the real slugs `urdu-mcqs` and `computer-science`.

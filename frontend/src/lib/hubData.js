@@ -153,6 +153,7 @@ export async function getTopicHubData(kind, slug) {
         { name: "KPPSC Syllabus", path: "/government-exams/kppsc/syllabus" },
         { name: "CSS Exam Guide", path: "/government-exams/css" },
         { name: "ETEA Exam Guide", path: "/government-exams/etea" },
+        { name: "Matric Level Jobs Guide", path: "/government-exams/matric-level-jobs" },
       ],
     });
     groups.push({ id: "subject-banks", title: "Subject MCQ Banks", items: bankItems(banks) });

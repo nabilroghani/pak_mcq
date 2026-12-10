@@ -37,6 +37,11 @@ const exams = [
     path: "/government-exams/nts",
     text: "Departmental tests nationwide — GK, analytical ability and English across most formats.",
   },
+  {
+    name: "Matric Level Jobs",
+    path: "/government-exams/matric-level-jobs",
+    text: "Government posts open to 10th class candidates, who tests them and how to prepare.",
+  },
 ];
 
 const mcqSubjects = [

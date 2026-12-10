@@ -506,6 +506,15 @@ export default function GovernmentExamsPillar() {
               pattern="Objective MCQ papers covering GK, English, and post-specific content."
               tips="Treat like NTS: confirm syllabus in the advertisement, practice GK and current affairs, and review department past papers where available."
             />
+            <ExamCard
+              title="Matric Level Government Jobs (10th Class)"
+              authority="Varies by province and post: public service commissions, testing services such as NTS, ETEA and OTS, or the hiring department itself."
+              eligibility="Matric as the minimum. Grade, age limit and any extra requirement (typing, licence, trade certificate) are set in each advertisement."
+              pattern="Usually an MCQ test on English, Urdu, general knowledge, Pakistan Studies, Islamiat, basic maths and computer. Some posts add physical or skill tests."
+              tips="Read the advertisement twice, list the syllabus it gives, and practise basic English, Urdu, GK and Pakistan Studies MCQs every day before moving to past papers and timed tests."
+              link="/government-exams/matric-level-jobs"
+              linkLabel="Read the matric level jobs guide"
+            />
           </div>
         </section>
 

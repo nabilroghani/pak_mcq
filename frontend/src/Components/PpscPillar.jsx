@@ -34,7 +34,15 @@ const examTypes = [
   },
   {
     title: "General and Clerical Posts",
-    body: "General BPS-scale assistant, clerk, and junior clerk posts are advertised regularly across Punjab government departments, alongside civilian administrative and clerical posts within departments like Punjab Police. These roles typically require Intermediate or a Bachelor's degree depending on the specific post, and involve a single objective-type MCQ paper covering general knowledge, Punjab Affairs, and basic subject-relevant content.",
+    body: (
+      <>
+        General BPS-scale assistant, clerk, and junior clerk posts are advertised regularly across Punjab government departments, alongside civilian administrative and clerical posts within departments like Punjab Police. These roles typically require Intermediate or a Bachelor&apos;s degree depending on the specific post, and involve a single objective-type MCQ paper covering general knowledge, Punjab Affairs, and basic subject-relevant content. Some lower-grade posts in Punjab accept matric as the minimum; see our{" "}
+        <Link href="/government-exams/matric-level-jobs" className="font-bold text-[#1565C0] hover:underline">
+          matric level government jobs guide
+        </Link>
+        .
+      </>
+    ),
   },
   {
     title: "Teaching Posts",
