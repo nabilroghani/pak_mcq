@@ -132,7 +132,7 @@ const prepareSteps = [
   "Repeat older papers once you've covered the syllabus, to test retention",
   {
     text: "Take mock tests closer to your exam date to simulate real conditions — try PakLearners'",
-    link: { href: "/government-exams/fpsc/online-tests", label: "FPSC online tests" },
+    link: { href: "/online-tests/fpsc", label: "FPSC online tests" },
     suffix: " for a timed, exam-like environment",
   },
 ];
@@ -191,7 +191,7 @@ export default function FpscPastPapersPillar() {
               As you go through this page, you&apos;ll also find a set of <strong className="text-slate-900">FPSC past paper preparation MCQs</strong>, a practical step-by-step study strategy, and links to related PakLearners resources — including{" "}
               <Link href="/mcqs/fpsc" className="font-bold text-[#1565C0] hover:underline">FPSC MCQs</Link>{" "}
               and{" "}
-              <Link href="/government-exams/fpsc/online-tests" className="font-bold text-[#1565C0] hover:underline">FPSC online tests</Link>{" "}
+              <Link href="/online-tests/fpsc" className="font-bold text-[#1565C0] hover:underline">FPSC online tests</Link>{" "}
               — so you can keep building your preparation in one place.
             </p>
           </Prose>
@@ -267,7 +267,7 @@ export default function FpscPastPapersPillar() {
                 Because format and syllabus can differ significantly between advertisements, <strong className="text-slate-900">always check the latest official FPSC advertisement and syllabus for your specific exam</strong> before relying on any single set of past papers. Once you know your test structure, you can browse{" "}
                 <Link href="/mcqs/fpsc" className="font-bold text-[#1565C0] hover:underline">FPSC MCQs</Link>{" "}
                 and{" "}
-                <Link href="/government-exams/fpsc/online-tests" className="font-bold text-[#1565C0] hover:underline">FPSC online tests</Link>{" "}
+                <Link href="/online-tests/fpsc" className="font-bold text-[#1565C0] hover:underline">FPSC online tests</Link>{" "}
                 on PakLearners to practice in a format close to the real exam.
               </p>
             </article>
@@ -464,7 +464,7 @@ export default function FpscPastPapersPillar() {
             <BulletList
               items={[
                 <>Practice regularly with subject-organized <Link href="/mcqs/fpsc" className="font-bold text-[#1565C0] hover:underline">FPSC MCQs</Link> to reinforce what past papers reveal about frequently tested topics</>,
-                <>Use <Link href="/government-exams/fpsc/online-tests" className="font-bold text-[#1565C0] hover:underline">FPSC online tests</Link> to simulate real exam timing and pressure before your test date</>,
+                <>Use <Link href="/online-tests/fpsc" className="font-bold text-[#1565C0] hover:underline">FPSC online tests</Link> to simulate real exam timing and pressure before your test date</>,
                 <>Read the <Link href="/government-exams/fpsc" className="font-bold text-[#1565C0] hover:underline">FPSC exam guide</Link> for a broader understanding of eligibility, application steps, and exam stages</>,
                 <>Explore <Link href="/past-papers" className="font-bold text-[#1565C0] hover:underline">government exam past papers</Link> across other commissions if you&apos;re also considering PPSC, KPPSC, BPSC, SPSC, or AJKPSC opportunities</>,
                 <>Browse general <Link href="/study-resources" className="font-bold text-[#1565C0] hover:underline">competitive exam study resources</Link> to support subjects that span multiple exams, like Current Affairs or English</>,
@@ -513,7 +513,7 @@ export default function FpscPastPapersPillar() {
           <p className="text-sm md:text-[15px] text-blue-100/90 leading-relaxed mb-6">
             Continue building your study plan with PakLearners: practice with{" "}
             <Link href="/mcqs/fpsc" className="font-bold text-sky-200 hover:text-white underline">FPSC MCQs</Link>, simulate real exam conditions using{" "}
-            <Link href="/government-exams/fpsc/online-tests" className="font-bold text-sky-200 hover:text-white underline">FPSC online tests</Link>, review the full{" "}
+            <Link href="/online-tests/fpsc" className="font-bold text-sky-200 hover:text-white underline">FPSC online tests</Link>, review the full{" "}
             <Link href="/government-exams/fpsc" className="font-bold text-sky-200 hover:text-white underline">FPSC exam guide</Link>, or explore{" "}
             <Link href="/past-papers" className="font-bold text-sky-200 hover:text-white underline">past papers for other government exams</Link> if you&apos;re preparing for more than one commission.
           </p>

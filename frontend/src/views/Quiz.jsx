@@ -7,17 +7,23 @@ import MCQs_cart_RightSide from '../Components/MCQs_cart_RightSide';
 import WhatsappBtn from '../Components/WhatsappBtn';
 import api from '../utils/api';
 
-export default function Quiz() {
-    const [quiz, setQuiz] = useState(null);
+/**
+ * Quiz of the Day. `initialQuiz` (object or null) comes from the server, so the page HTML
+ * already reflects whether a quiz is live; `undefined` keeps the old client fetch.
+ */
+export default function Quiz({ initialQuiz }) {
+    const fromServer = initialQuiz !== undefined;
+    const [quiz, setQuiz] = useState(fromServer ? initialQuiz : null);
     const [userAnswers, setUserAnswers] = useState({});
     const [submitted, setSubmitted] = useState(false);
     const [score, setScore] = useState(0);
-    const [loading, setLoading] = useState(true);
-    const [timeLeft, setTimeLeft] = useState(0);
+    const [loading, setLoading] = useState(!fromServer);
+    const [timeLeft, setTimeLeft] = useState(fromServer && initialQuiz ? initialQuiz.mcqs.length * 30 : 0);
 
     const timerRef = useRef(null);
 
     useEffect(() => {
+        if (fromServer) return;
         const fetchLatestQuiz = async () => {
             try {
                 const res = await api.get(`/quizzes/latest`);
@@ -34,7 +40,7 @@ export default function Quiz() {
             }
         };
         fetchLatestQuiz();
-    }, []);
+    }, [fromServer]);
 
     useEffect(() => {
         if (timeLeft > 0 && !submitted) {
@@ -79,11 +85,11 @@ export default function Quiz() {
     );
 
     if (!quiz) return (
-        <div className="flex h-screen items-center justify-center bg-[#F8FAFC] px-4 text-center">
+        <div className="flex py-14 items-center justify-center bg-[#F8FAFC] px-4 text-center">
             <div>
                 <div className="text-5xl mb-4">⏳</div>
                 <h2 className="text-xl font-black text-slate-800 uppercase tracking-tighter">No Live Quiz Right Now</h2>
-                <p className="text-slate-500 text-sm mt-2">Admin is currently preparing the next assessment.</p>
+                <p className="text-slate-500 text-sm mt-2">The next quiz is being prepared. Meanwhile, practise with the tests and MCQ banks below.</p>
             </div>
         </div>
     );
@@ -97,9 +103,9 @@ export default function Quiz() {
             <div className="sticky top-0 md:top-[64px] z-[999] bg-white border-b border-blue-50 shadow-md">
                 <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
                     <div className="truncate pr-4">
-                        <h1 className="text-sm md:text-lg font-black text-slate-800 truncate uppercase tracking-tighter">
+                        <h2 className="text-sm md:text-lg font-black text-slate-800 truncate uppercase tracking-tighter">
                             {quiz.title}
-                        </h1>
+                        </h2>
                         <div className="flex items-center gap-2 mt-0.5">
                             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
                             <span className="text-[10px] text-blue-600 font-black uppercase tracking-widest">Active Quiz</span>

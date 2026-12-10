@@ -820,7 +820,7 @@ export default function FpscPillar() {
                 past papers
               </Link>{" "}
               collection, or go directly to our dedicated{" "}
-              <Link href="/fpsc-past-papers" className="font-bold text-[#1565C0] hover:underline">
+              <Link href="/past-papers/fpsc" className="font-bold text-[#1565C0] hover:underline">
                 FPSC past papers
               </Link>{" "}
               section for solved papers organized by year and post category.
@@ -986,7 +986,7 @@ export default function FpscPillar() {
                         <>
                           {" "}
                           Explore our{" "}
-                          <Link href="/fpsc-past-papers" className="font-bold text-[#1565C0] hover:underline">
+                          <Link href="/past-papers/fpsc" className="font-bold text-[#1565C0] hover:underline">
                             FPSC past papers
                           </Link>{" "}
                           collection to get started.

@@ -106,7 +106,7 @@ const subjectsList = [
   {
     name: "Pakistan Studies",
     desc: "History, geography, and constitutional development — where your syllabus includes this area.",
-    link: "/mcqs/pakistan-studies",
+    link: "/category/pak-study",
     linkLabel: "Pakistan Studies MCQs",
   },
   {
@@ -117,13 +117,13 @@ const subjectsList = [
   {
     name: "General Knowledge",
     desc: "Broad national and international awareness, when listed for your post.",
-    link: "/mcqs/general-knowledge",
+    link: "/category/general-knowledge",
     linkLabel: "General Knowledge MCQs",
   },
   {
     name: "Current Affairs",
     desc: "Recent national and international developments. Needs fresh revision close to your exam date if your syllabus includes it.",
-    link: "/mcqs/current-affairs",
+    link: "/current-affairs",
     linkLabel: "Current Affairs MCQs",
   },
   {
@@ -580,18 +580,18 @@ export default function KppscExamPrepContent() {
           <Prose>
             <p className="mt-6 text-sm text-slate-600 leading-relaxed bg-blue-50/60 p-4 rounded-xl border border-blue-100">
               For focused drilling, use subject pages such as{" "}
-              <Link href="/mcqs/pakistan-studies" className="font-bold text-[#1565C0] hover:underline">
+              <Link href="/category/pak-study" className="font-bold text-[#1565C0] hover:underline">
                 Pakistan Studies MCQs
               </Link>
               ,{" "}
               <Link
-                href="/mcqs/general-knowledge"
+                href="/category/general-knowledge"
                 className="font-bold text-[#1565C0] hover:underline"
               >
                 General Knowledge MCQs
               </Link>
               , and{" "}
-              <Link href="/mcqs/current-affairs" className="font-bold text-[#1565C0] hover:underline">
+              <Link href="/current-affairs" className="font-bold text-[#1565C0] hover:underline">
                 Current Affairs MCQs
               </Link>
               , or browse the wider{" "}

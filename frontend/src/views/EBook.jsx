@@ -4,12 +4,15 @@ import React, { useState, useEffect } from 'react';
 import { FaDownload, FaBookOpen, FaSearch, FaFilePdf, FaGraduationCap, FaBookmark } from 'react-icons/fa';
 import api from '../utils/api';
 
-const EBooks = () => {
-  const [books, setBooks] = useState([]);
-  const [loading, setLoading] = useState(true);
+/** Library grid. With `initialBooks` from the server the list is in the HTML and no client fetch runs. */
+const EBooks = ({ initialBooks, children }) => {
+  const hasInitial = Array.isArray(initialBooks);
+  const [books, setBooks] = useState(hasInitial ? initialBooks : []);
+  const [loading, setLoading] = useState(!hasInitial);
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
+    if (hasInitial) return;
     const fetchBooks = async () => {
       try {
         const res = await api.get('/books/all');
@@ -23,7 +26,7 @@ const EBooks = () => {
       }
     };
     fetchBooks();
-  }, []);
+  }, [hasInitial]);
 
   // Google Drive Direct Download Link Logic
   const handleDownload = (driveId) => {
@@ -33,8 +36,8 @@ const EBooks = () => {
   };
 
   const filteredBooks = books.filter(book => 
-    book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    book.category.toLowerCase().includes(searchTerm.toLowerCase())
+    (book.title || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (book.category || "").toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   if (loading) return (
@@ -49,14 +52,19 @@ const EBooks = () => {
       <div className="bg-gradient-to-r from-blue-900 to-blue-950 py-16 px-6 relative overflow-hidden rounded-b-[3rem]">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <h1 className="text-4xl md:text-6xl font-black text-white mb-6">
-            Digital <span className="text-cyan-400">Library</span>
+            Free Books &amp; <span className="text-cyan-400">Study PDFs</span>
           </h1>
+          <p className="text-blue-100/85 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+            The PakLearners digital library: downloadable books, notes and guides for FPSC, PPSC, KPPSC, CSS, PMS and
+            NTS preparation. Search by title or category, then download the PDF.
+          </p>
           
           {/* Search Bar */}
           <div className="max-w-2xl mx-auto mt-10 relative">
             <FaSearch className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input 
               type="text" 
+              aria-label="Search books and study PDFs"
               placeholder="Search for books or categories..." 
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full bg-white rounded-2xl py-4 pl-14 pr-6 text-slate-900 shadow-2xl outline-none focus:ring-4 focus:ring-cyan-500/20 transition-all font-medium"
@@ -100,6 +108,8 @@ const EBooks = () => {
         {filteredBooks.length === 0 && (
           <div className="text-center py-20 text-gray-400 font-bold">No books found in this category.</div>
         )}
+
+        {children}
       </div>
     </div>
   );

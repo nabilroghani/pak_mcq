@@ -3,14 +3,21 @@
 import React, { useState, useEffect } from "react";
 import { FiMapPin, FiCalendar, FiBriefcase, FiDownload } from "react-icons/fi";
 import api from "../utils/api";
+import { displayDate } from "../lib/dates";
 
-export default function JobUpdates() {
-  const [jobs, setJobs] = useState([]);
-  const [loading, setLoading] = useState(true);
+/**
+ * Job adverts grid. When the server passes `initialJobs` the list is rendered into the
+ * HTML and no client fetch happens.
+ */
+export default function JobUpdates({ initialJobs }) {
+  const hasInitial = Array.isArray(initialJobs);
+  const [jobs, setJobs] = useState(hasInitial ? initialJobs : []);
+  const [loading, setLoading] = useState(!hasInitial);
 
   const API_BASE_URL = (api.defaults.baseURL || "").replace('/api', '');
 
   useEffect(() => {
+    if (hasInitial) return;
     const fetchJobs = async () => {
       try {
         const res = await api.get("/jobs/all");
@@ -22,7 +29,7 @@ export default function JobUpdates() {
       }
     };
     fetchJobs();
-  }, []);
+  }, [hasInitial]);
 
   // --- DOWNLOAD FUNCTIONALITY ---
   const handleDownload = async (imageUrl, fileName) => {
@@ -72,7 +79,10 @@ export default function JobUpdates() {
                   {job.jobImage ? (
                     <img
                       src={imagePath}
-                      alt={job.jobTitle}
+                      alt={`${(job.jobTitle || "Job").trim()} – ${(job.organization || "").trim()} job advertisement`}
+                      width={600}
+                      height={400}
+                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       onError={(e) => {
                         e.target.onerror = null;
@@ -103,7 +113,7 @@ export default function JobUpdates() {
                     <div className="flex items-center text-red-500 text-sm font-bold">
                       <FiCalendar className="mr-2" /> Deadline:{" "}
                       {job.deadline
-                        ? new Date(job.deadline).toLocaleDateString()
+                        ? displayDate(job.deadline)
                         : "Contact Office"}
                     </div>
                   </div>
@@ -125,6 +135,7 @@ export default function JobUpdates() {
                         onClick={() =>
                           handleDownload(imagePath, `${job.jobTitle}-ad.jpg`)
                         }
+                        aria-label={`Download ${(job.jobTitle || "job").trim()} advertisement`}
                         className="p-3 bg-gray-100 text-gray-700 rounded-xl hover:bg-emerald-500 hover:text-white transition-all shadow-sm"
                       >
                         <FiDownload size={20} />

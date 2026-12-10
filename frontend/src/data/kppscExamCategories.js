@@ -48,12 +48,35 @@ const rawCategories = [
   "Librarian",
 ];
 
-export const kppscExamCategories = rawCategories.map((name, index) => ({
-  _id: `kppsc-static-${index}`,
-  name,
-  slug: `kppsc-${slugify(name)}`,
-  createdAt: new Date(2026, 0, index + 1).toISOString(),
-}));
+/** Post slug → existing KPPSC online-test slug (there are no /category/kppsc-* pages). */
+const TEST_SLUG_OVERRIDES = {
+  "provincial-management-service-pms": "pms",
+  "assistant-superintendent-of-police-asp": "asp",
+  "deputy-superintendent-of-police-dsp": "dsp",
+  "medical-officer-women-medical-officer": "medical-officer",
+};
+const POSTS_WITH_TESTS = new Set([
+  "pms", "assistant", "assistant-director", "section-officer", "tehsildar", "naib-tehsildar", "patwari",
+  "junior-clerk", "clerk", "stenographer", "data-entry-operator", "computer-operator", "medical-officer",
+  "civil-judge", "inspector", "excise-taxation-officer", "asp", "sub-inspector", "assistant-commissioner",
+  "dsp", "district-health-officer", "lady-health-visitor", "staff-nurse", "pharmacist", "statistical-officer",
+  "economist", "accounts-officer",
+]);
+
+export const kppscExamCategories = rawCategories.map((name, index) => {
+  const base = slugify(name);
+  const testSlug = TEST_SLUG_OVERRIDES[base] || base;
+  return {
+    _id: `kppsc-static-${index}`,
+    name,
+    slug: `kppsc-${base}`,
+    // Link each post to its online test page, or to the KPPSC tests hub when it has none yet.
+    path: POSTS_WITH_TESTS.has(testSlug)
+      ? `/government-exams/kppsc/online-tests/${testSlug}`
+      : "/government-exams/kppsc/online-tests",
+    createdAt: new Date(2026, 0, index + 1).toISOString(),
+  };
+});
 
 /** Main subject sidebar links when category API is empty */
 export const mainSubjectFallback = [

@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { redirectSources } from "@/data/redirects.mjs";
 
 /**
  * Server-side data access for MCQ categories.
@@ -32,7 +33,8 @@ const idOf = (value) => {
 export const getAllCategories = cache(async () => {
   try {
     const data = await fetchJson("/categories/all");
-    return Array.isArray(data) ? data : null;
+    // Categories whose URL permanently redirects (duplicates) are hidden from navigation.
+    return Array.isArray(data) ? data.filter((c) => !redirectSources.has(`/category/${String(c.slug || "").toLowerCase()}`)) : null;
   } catch {
     return null;
   }
@@ -44,6 +46,34 @@ export const getCategoryMcqs = cache(async (slug) => {
   try {
     const data = await fetchJson(`/mcqs/all?category=${encodeURIComponent(slug.toLowerCase())}`);
     return Array.isArray(data?.data) ? data.data : [];
+  } catch {
+    return null;
+  }
+});
+
+async function getList(path, key = "data") {
+  try {
+    const data = await fetchJson(path);
+    return Array.isArray(data?.[key]) ? data[key] : [];
+  } catch {
+    return null;
+  }
+}
+
+/** Published job adverts, newest first (null when the API is unreachable). */
+export const getJobs = cache(async () => {
+  const jobs = await getList("/jobs/all");
+  return jobs && [...jobs].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+});
+
+/** Books / PDFs from the library collection (null when the API is unreachable). */
+export const getBooks = cache(() => getList("/books/all"));
+
+/** The current "Quiz of the Day", or null when none is published or the API is down. */
+export const getLatestQuiz = cache(async () => {
+  try {
+    const data = await fetchJson("/quizzes/latest");
+    return data?.quiz?.mcqs?.length ? data.quiz : null;
   } catch {
     return null;
   }

@@ -708,12 +708,12 @@ export default function GovernmentExamsPillar() {
               past papers
             </Link>{" "}
             section organizes solved papers by exam body. For FPSC and CSS candidates, see{" "}
-            <Link href="/fpsc-past-papers" className="font-bold text-[#1565C0] hover:underline">
+            <Link href="/past-papers/fpsc" className="font-bold text-[#1565C0] hover:underline">
               FPSC past papers
             </Link>{" "}
             and{" "}
-            <Link href="/css-past-papers" className="font-bold text-[#1565C0] hover:underline">
-              CSS past papers
+            <Link href="/government-exams/css" className="font-bold text-[#1565C0] hover:underline">
+              the CSS exam guide
             </Link>{" "}
             for pattern-based revision.
           </p>

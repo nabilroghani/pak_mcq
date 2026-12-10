@@ -1,12 +1,11 @@
-"use client";
-
 import React from 'react'
 import aboutt from "../assets/aboutt.jpg";
 import { imgSrc } from "../utils/imgSrc";
 
-const About = () => {
+/** Server-rendered About page body; `children` renders below the story (stats and links). */
+const About = ({ children }) => {
     return (
-        <div className="bg-white min-h-screen">
+        <div className="bg-white">
 
             {/* 2. Content Section */}
             <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
@@ -42,13 +41,16 @@ const About = () => {
                         <div className="rounded-3xl overflow-hidden shadow-2xl ring-8 ring-gray-50">
                             <img 
                                 src={imgSrc(aboutt)} 
-                                alt="Learning Resources" 
+                                alt="Students preparing for competitive exams with PakLearners study resources"
+                                width={aboutt?.width || 800}
+                                height={aboutt?.height || 600}
                                 className="w-full h-auto object-cover"
                             />
                         </div>
                     </div>
 
                 </div>
+                {children}
             </div>
         </div>
     )

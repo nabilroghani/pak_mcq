@@ -7,7 +7,7 @@ import Breadcrumbs from "@/Components/Breadcrumbs";
  * and topic hubs (/current-affairs/:topic, /study-resources/:topic).
  * Every list is real data rendered into the HTML — no client fetch, no placeholders.
  */
-function LinkGrid({ items }) {
+export function LinkGrid({ items }) {
   return (
     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
       {items.map((item) => (
@@ -34,7 +34,7 @@ function LinkGrid({ items }) {
   );
 }
 
-function Card({ id, title, children }) {
+export function Card({ id, title, children }) {
   return (
     <section id={id} className="bg-white rounded-2xl border border-slate-100 p-5 sm:p-8 shadow-sm scroll-mt-24">
       <h2 className="text-lg md:text-xl font-black text-slate-900 mb-4">{title}</h2>

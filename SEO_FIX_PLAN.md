@@ -54,12 +54,22 @@ Phase 2 notes:
 
 | # | URLs | Fix | Risk | Type | Status |
 |---|------|-----|------|------|--------|
-| 3.1 | `/jobs`, `/online-tests/start`, `/study-resources/books`, `/about` | Real H1 + intro + server-rendered content, canonical | M | Code | |
-| 3.2 | `/mcqs/pakistan-studies`, `/mcqs/general-knowledge`, `/mcqs/current-affairs` | 301 → `/category/pak-study`, `/category/general-knowledge`, `/current-affairs`; unknown `/mcqs/*` → 404 | L | Code | |
-| 3.3 | `/css-past-papers` | 301 → `/government-exams/css` | L | Code | |
-| 3.4 | `/government-exams/{fpsc,ppsc}/online-tests` | 301 → `/online-tests/{fpsc,ppsc}` + fix source links (FpscPastPapersPillar, PpscPastPapersPillar) | L | Code | |
-| 3.5 | All internal links | Replace links to redirecting/404 URLs with final URLs (`/fpsc-past-papers`, `/css-past-papers`, `/category/computer|urdu|pedagogy`, `/online-tests/kppsc`, …) | L | Code | |
-| 3.6 | Footer | `href="#"` → real URLs or removed; aria-label + `rel="noopener noreferrer"` on icon/external links | L | Code | |
+| 3.1 | `/jobs`, `/online-tests/start`, `/study-resources/books`, `/about` | Real H1 + intro + server-rendered content, canonical | M | Code || Done |
+| 3.2 | `/mcqs/pakistan-studies`, `/mcqs/general-knowledge`, `/mcqs/current-affairs` | 301 → `/category/pak-study`, `/category/general-knowledge`, `/current-affairs`; unknown `/mcqs/*` → 404 | L | Code || Done |
+| 3.3 | `/css-past-papers` | 301 → `/government-exams/css` | L | Code || Done |
+| 3.4 | `/government-exams/{fpsc,ppsc}/online-tests` | 301 → `/online-tests/{fpsc,ppsc}` + fix source links (FpscPastPapersPillar, PpscPastPapersPillar) | L | Code || Done |
+| 3.5 | All internal links | Replace links to redirecting/404 URLs with final URLs (`/fpsc-past-papers`, `/css-past-papers`, `/category/computer|urdu|pedagogy`, `/online-tests/kppsc`, …) | L | Code || Done |
+| 3.6 | Footer | `href="#"` → real URLs or removed; aria-label + `rel="noopener noreferrer"` on icon/external links | L | Code || Done |
+
+Phase 3 notes:
+- `/jobs`, `/online-tests/start`, `/study-resources/books`, `/about`: server-fetched data (ISR 1 h), one H1, intro,
+  BreadcrumbList, related links. The views still work client-side if the API is down at build/revalidate time.
+- Also redirected: `/mcqs/pak-study`, `/government-exams/{fpsc,ppsc}/{past-papers,mcqs}` (linked or guessable, never built).
+- `/category/kppsc-exams` listed 40 `/category/kppsc-*` posts that 404'd → each now links to its KPPSC online test
+  (or the KPPSC tests hub when no test exists).
+- Footer already had no `href="#"`; all `target="_blank"` links in the codebase carry `rel="noopener noreferrer"`.
+- Custom 404 (`app/not-found.jsx`, `(site)/not-found.jsx`): "Page Not Found" title, noindex, links to main sections.
+- Link check: all 198 unique internal links found on the 99 sitemap pages return 200 (no redirects, no 404s).
 
 ## Phase 4 — Metadata and schema
 

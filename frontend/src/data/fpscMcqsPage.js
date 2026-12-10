@@ -150,8 +150,6 @@ export const fpscSubjects = [
   { name: "English MCQs", path: "/category/english", note: "Grammar, vocabulary and usage" },
   { name: "Computer Science MCQs", path: "/category/computer-science", note: "Computing basics and MS Office" },
   { name: "Pakistan Current Affairs MCQs", path: "/category/pak-current-affairs", note: "National news and updates" },
-  { name: "Pak Study 1000 Important MCQs", path: "/category/pak-study-1000-mcqs", note: "Most repeated Pakistan Studies MCQs" },
-  { name: "Islamic Studies 1000 Important MCQs", path: "/category/islamic-study-1000-mcqs", note: "Most repeated Islamiat MCQs" },
 ];
 
 /**

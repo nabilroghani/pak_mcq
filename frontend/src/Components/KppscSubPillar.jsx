@@ -96,7 +96,7 @@ export default function KppscSubPillar({ page }) {
             {otherTopics.map((topic) => (
               <Link
                 key={topic.slug}
-                href={`/government-exams/kppsc/${topic.slug}`}
+                href={topic.slug === "past-papers" ? "/past-papers/kppsc" : `/government-exams/kppsc/${topic.slug}`}
                 className="text-xs font-bold px-3 py-2 rounded-lg bg-slate-50 border border-slate-100 text-slate-700 hover:border-blue-200 hover:text-[#1565C0] transition-all"
               >
                 {topic.title}

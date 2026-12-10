@@ -476,7 +476,7 @@ export default function MCQS_cart({
                     .map((item, index) => (
                       <Link
                         key={item._id}
-                        href={`/category/${item.slug}`}
+                        href={item.path || `/category/${item.slug}`}
                         className="flex items-center gap-3 py-3 px-2 rounded-xl group hover:bg-white border-b border-slate-100/80 last:border-0 transition-all"
                       >
                         <div

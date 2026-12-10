@@ -189,7 +189,7 @@ const prepareSteps = [
   },
   {
     text: "Take online mock tests closer to your exam date — try PakLearners'",
-    link: { href: "/government-exams/ppsc/online-tests", label: "PPSC online tests" },
+    link: { href: "/online-tests/ppsc", label: "PPSC online tests" },
     suffix: " for a timed, exam-like environment",
   },
   "Repeat the process with additional papers as your preparation progresses",
@@ -249,7 +249,7 @@ export default function PpscPastPapersPillar() {
               Alongside this guide, you&apos;ll find 15 <strong className="text-slate-900">PPSC past paper preparation MCQs</strong>, a practical step-by-step study strategy, and links to related PakLearners resources — including{" "}
               <Link href="/mcqs/ppsc" className="font-bold text-[#1565C0] hover:underline">PPSC MCQs</Link>{" "}
               and{" "}
-              <Link href="/government-exams/ppsc/online-tests" className="font-bold text-[#1565C0] hover:underline">PPSC online tests</Link>{" "}
+              <Link href="/online-tests/ppsc" className="font-bold text-[#1565C0] hover:underline">PPSC online tests</Link>{" "}
               — so you can build your entire preparation routine in one place.
             </p>
           </Prose>
@@ -316,7 +316,7 @@ export default function PpscPastPapersPillar() {
                 As with general recruitment tests, <strong className="text-slate-900">PMS paper structure, sections, and marks distribution should always be confirmed against the current official PPSC notification and syllabus</strong>, since these details are reviewed periodically. Once you understand your exam&apos;s current structure, you can move on to targeted practice using{" "}
                 <Link href="/mcqs/ppsc" className="font-bold text-[#1565C0] hover:underline">PPSC MCQs</Link>{" "}
                 and{" "}
-                <Link href="/government-exams/ppsc/online-tests" className="font-bold text-[#1565C0] hover:underline">PPSC online tests</Link>{" "}
+                <Link href="/online-tests/ppsc" className="font-bold text-[#1565C0] hover:underline">PPSC online tests</Link>{" "}
                 on PakLearners.
               </p>
             </article>
@@ -508,7 +508,7 @@ export default function PpscPastPapersPillar() {
               <FaCheck className="text-emerald-500 mt-0.5 shrink-0" size={12} />
               <span>
                 Use{" "}
-                <Link href="/government-exams/ppsc/online-tests" className="font-bold text-[#1565C0] hover:underline">PPSC online tests</Link>{" "}
+                <Link href="/online-tests/ppsc" className="font-bold text-[#1565C0] hover:underline">PPSC online tests</Link>{" "}
                 to simulate real exam timing and pressure ahead of your test date
               </span>
             </div>
@@ -606,7 +606,7 @@ export default function PpscPastPapersPillar() {
           <p className="text-sm md:text-[15px] text-blue-100/90 leading-relaxed mb-6">
             Continue building your study plan with PakLearners: practice with{" "}
             <Link href="/mcqs/ppsc" className="font-bold text-sky-200 hover:text-white underline">PPSC MCQs</Link>, simulate real exam conditions using{" "}
-            <Link href="/government-exams/ppsc/online-tests" className="font-bold text-sky-200 hover:text-white underline">PPSC online tests</Link>, review the full{" "}
+            <Link href="/online-tests/ppsc" className="font-bold text-sky-200 hover:text-white underline">PPSC online tests</Link>, review the full{" "}
             <Link href="/government-exams/ppsc" className="font-bold text-sky-200 hover:text-white underline">PPSC exam guide</Link>, or explore{" "}
             <Link href="/past-papers" className="font-bold text-sky-200 hover:text-white underline">past papers for other government exams</Link> if you&apos;re preparing for more than one commission.
           </p>
