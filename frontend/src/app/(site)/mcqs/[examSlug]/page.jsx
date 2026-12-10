@@ -38,6 +38,14 @@ export default async function Page({ params }) {
     return (
       <>
         {slug === "mod" && <FaqSchema id="schema-faq-mod-mcqs" faqs={modMcqsFaqs} />}
+        <JsonLd
+          id="schema-breadcrumb-mcqs-exam"
+          data={buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "MCQs", path: "/mcqs" },
+            { name: `${mcqExamPillars[slug].name} MCQs`, path: `/mcqs/${slug}` },
+          ])}
+        />
         <McqPillar />
       </>
     );

@@ -3,15 +3,15 @@
 export const bpsPayScale2026Pakistan = {
   slug: "bps-pay-scale-2026-pakistan-explained",
   title:
-    "BPS Pay Scale 2026 Pakistan – What Changed and What It Means for Job Seekers",
+    "BPS Pay Scale 2026 Pakistan – What Changed",
   headline:
     "BPS Pay Scale 2026 in Pakistan – What Changed and What It Means for Job Seekers",
   excerpt:
     "Pakistan's Basic Pay Scales were revised in 2026. Here's what actually changed, how the BPS grading system works, and what it means if you're preparing for a government job.",
   metaTitle:
-    "BPS Pay Scale 2026 Pakistan – What Changed and What It Means for Job Seekers",
+    "BPS Pay Scale 2026 Pakistan – What Changed",
   metaDescription:
-    "Pakistan's Basic Pay Scales were revised in 2026. Here's what actually changed, how the BPS grading system works, and what it means if you're preparing for a government job.",
+    "Pakistan's Basic Pay Scales were revised in 2026. What changed, how the BPS grading system works, and what it means if you're preparing for a government job.",
   category: "Government Jobs",
   tags: [
     "BPS Pay Scale",

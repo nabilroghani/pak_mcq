@@ -3,15 +3,15 @@
 export const fpscOctober2026SubjectHub = {
   slug: "fpsc-october-2026-test-subject-wise-preparation-hub",
   title:
-    "FPSC October 2026 Test – Subject-Wise Preparation Hub (MCQs, Past Papers & Syllabus)",
+    "FPSC October 2026 Test – Subject-Wise Prep Hub",
   headline:
     "FPSC October 2026 Test – Complete Subject-Wise Preparation Hub",
   excerpt:
     "Preparing for the FPSC October 2026 test? This subject-wise FPSC preparation hub links you to General Knowledge, Pakistan Studies, Current Affairs, and more MCQs, past papers, and mock tests.",
   metaTitle:
-    "FPSC October 2026 Test – Subject-Wise Preparation Hub (MCQs, Past Papers & Syllabus)",
+    "FPSC October 2026 Test – Subject-Wise Prep Hub",
   metaDescription:
-    "Preparing for the FPSC October 2026 test? This subject-wise FPSC preparation hub links you to General Knowledge, Pakistan Studies, Current Affairs, and more MCQs, past papers, and mock tests.",
+    "Subject-wise FPSC October 2026 preparation hub: General Knowledge, Pakistan Studies, Current Affairs and more MCQs, past papers and mock tests.",
   category: "FPSC Preparation",
   tags: [
     "FPSC",

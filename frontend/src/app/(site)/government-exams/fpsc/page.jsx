@@ -5,7 +5,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { fpscFaqs } from "@/data/fpscFaqs";
 
 export const metadata = {
-  title: "FPSC Exams in Pakistan – Complete Guide & Preparation",
+  title: "FPSC Exams – Complete Guide & Preparation",
   description:
     "Complete guide to FPSC exams in Pakistan — eligibility, syllabus, exam pattern, recruitment process, past papers and preparation strategy in one place.",
   alternates: {

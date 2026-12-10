@@ -5,9 +5,9 @@ import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { asfFaqs } from "@/data/asfFaqs";
 
-const title = "ASF Jobs via FPSC – Eligibility, Test Pattern & Past Papers Guide";
+const title = "ASF Jobs via FPSC – Eligibility & Test Pattern";
 const description =
-  "Complete guide to ASF (Airport Security Force) recruitment through FPSC — eligibility for Assistant Director and Inspector posts, physical standards, test pattern, and preparation strategy.";
+  "Guide to ASF (Airport Security Force) recruitment through FPSC — Assistant Director and Inspector eligibility, physical standards, test pattern and preparation.";
 const headline =
   "ASF (Airport Security Force) Jobs via FPSC – Eligibility, Test Pattern & Preparation";
 

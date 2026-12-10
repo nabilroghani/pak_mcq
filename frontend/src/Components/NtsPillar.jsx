@@ -422,6 +422,14 @@ export default function NtsPillar() {
               , which is based in and primarily serves Khyber Pakhtunkhwa — NTS, by contrast, is engaged
               by clients across all provinces and at the federal level.
             </p>
+            <p>
+              You will also see{" "}
+              <Link href="/government-exams/ots" className="font-bold text-[#1565C0] hover:underline">
+                OTS (Open Testing Service) tests
+              </Link>{" "}
+              in many job ads. OTS works the same way: the hiring organisation sets the post and syllabus,
+              and the testing service runs the paper.
+            </p>
           </Prose>
         </Section>
 
@@ -955,8 +963,8 @@ export default function NtsPillar() {
                     }`}
                   />
                 </button>
-                {openFaq === index && (
-                  <div className="px-5 pb-4 pt-0">
+                {(
+                  <div style={openFaq !== index ? { display: "none" } : undefined} className="px-5 pb-4 pt-0">
                     <p className="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
                   </div>
                 )}

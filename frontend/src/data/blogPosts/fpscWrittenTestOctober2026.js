@@ -2,14 +2,14 @@
 
 export const fpscWrittenTestOctober2026 = {
   slug: "fpsc-written-test-october-2026-preparation-guide",
-  title: "FPSC Written Test October 2026 – Complete Preparation Guide (Phase-3/2026)",
+  title: "FPSC Written Test October 2026 – Prep Guide",
   headline: "FPSC Written Test October 2026 – Complete Preparation Guide",
   excerpt:
     "Preparing for the FPSC written test in October 2026? Here's a practical, time-based preparation plan covering exam pattern, priority subjects, past papers, and common mistakes to avoid.",
   metaTitle:
-    "FPSC Written Test October 2026 – Complete Preparation Guide (Phase-3/2026)",
+    "FPSC Written Test October 2026 – Prep Guide",
   metaDescription:
-    "Preparing for the FPSC written test in October 2026? Here's a practical, time-based preparation plan covering exam pattern, priority subjects, past papers, and common mistakes to avoid.",
+    "Preparing for the FPSC written test in October 2026? A time-based plan covering exam pattern, priority subjects, past papers and common mistakes to avoid.",
   category: "FPSC Preparation",
   tags: [
     "FPSC",

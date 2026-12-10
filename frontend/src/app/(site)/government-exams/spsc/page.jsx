@@ -5,7 +5,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { spscFaqs } from "@/data/spscFaqs";
 
 export const metadata = {
-  title: "SPSC Exams in Pakistan – Complete Guide & Preparation",
+  title: "SPSC Exams – Complete Guide & Preparation",
   description:
     "Complete guide to SPSC exams in Pakistan — eligibility, syllabus, exam pattern, recruitment process, past papers and preparation strategy in one place.",
   alternates: {

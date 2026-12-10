@@ -5,7 +5,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { bpscFaqs } from "@/data/bpscFaqs";
 
 export const metadata = {
-  title: "BPSC Jobs, Syllabus, Result & Preparation Guide 2026",
+  title: "BPSC Jobs, Syllabus & Preparation Guide 2026",
   description:
     "Complete BPSC guide — jobs, online apply, eligibility, syllabus, past papers, roll number slip, result and preparation strategy, all in one place.",
   alternates: {

@@ -1,18 +1,20 @@
+import BreadcrumbSchema from "@/seo/BreadcrumbSchema";
 import Link from "next/link";
+import { buildPageMetadata } from "@/seo/buildPageMetadata";
 import { FaArrowRight, FaCheck } from "react-icons/fa";
 
-export const metadata = {
-  title: "Government Exam Results in Pakistan – Updates & Roll Numbers",
+export const metadata = buildPageMetadata({
+  title: "Government Exam Results in Pakistan",
   description:
     "Track government exam results in Pakistan for FPSC, CSS, PPSC, KPPSC, NTS and more. Cross-check announcements with official exam body sources.",
-  alternates: {
-    canonical: "/results",
-  },
-};
+  path: "/results",
+});
 
 export default function ResultsPage() {
   return (
-    <div className="bg-slate-50 min-h-[60vh]">
+    <>
+      <BreadcrumbSchema id="results" trail={[{ name: "Results", path: "/results" }]} />
+      <div className="bg-slate-50 min-h-[60vh]">
       <div className="bg-gradient-to-br from-[#0d47a1] via-[#1565C0] to-slate-900 px-4 md:px-6 py-12 text-white rounded-b-[2rem]">
         <div className="max-w-4xl mx-auto">
           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-sky-300 mb-3">
@@ -78,5 +80,6 @@ export default function ResultsPage() {
         </section>
       </div>
     </div>
+    </>
   );
 }

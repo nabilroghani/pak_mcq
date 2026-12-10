@@ -315,11 +315,11 @@ export const mcqExamPillars = {
     fullName: "Khyber Pakhtunkhwa Public Service Commission",
     headline: "KPPSC MCQs – Practice Questions with Answers",
     seoTitle:
-      "KPPSC MCQs – 50 Practice Questions with Answers (Pak Study, GK, Islamiat & More)",
+      "KPPSC MCQs – 50 Practice Questions & Answers",
     description:
       "Practice 50 KPPSC MCQs with answers covering Pakistan Studies, General Knowledge, Islamic Studies, Everyday Science, English and Computer. Free KPPSC MCQ practice with explanations.",
     metaDescription:
-      "Practice 50 KPPSC MCQs with answers covering Pakistan Studies, General Knowledge, Islamic Studies, Everyday Science, English and Computer. Free KPPSC MCQ practice with explanations.",
+      "Practice 50 KPPSC MCQs with answers on Pakistan Studies, GK, Islamic Studies, Everyday Science, English and Computer. Free KPPSC practice with explanations.",
   },
   etea: {
     slug: "etea",
@@ -358,11 +358,11 @@ export const mcqExamPillars = {
     name: "MOD",
     fullName: "Ministry of Defence",
     headline: "MOD MCQs – Practice Questions with Answers",
-    seoTitle: "MOD MCQs – 30 Practice Questions with Answers for Ministry of Defence Test",
+    seoTitle: "MOD MCQs – 30 Practice Questions with Answers",
     description:
       "Practice 30 MOD MCQs with answers — General Knowledge, Pakistan Studies, English, Math/Reasoning, and Islamic Studies for the Ministry of Defence screening test.",
     metaDescription:
-      "Practice 30 MOD MCQs with answers — General Knowledge, Pakistan Studies, English, Math/Reasoning, and Islamic Studies for the Ministry of Defence screening test.",
+      "Practice 30 MOD MCQs with answers — General Knowledge, Pakistan Studies, English, Math/Reasoning and Islamic Studies for the Ministry of Defence test.",
   },
   ajkpsc: {
     slug: "ajkpsc",
@@ -370,11 +370,11 @@ export const mcqExamPillars = {
     fullName: "Azad Jammu & Kashmir Public Service Commission",
     headline: "AJKPSC MCQs – Practice Questions with Answers",
     seoTitle:
-      "AJKPSC MCQs – 20 Practice Questions with Answers (AJK GK, Pak Study & More)",
+      "AJKPSC MCQs – 20 Practice Questions & Answers",
     description:
       "Practice 20 AJKPSC MCQs with answers — Azad Kashmir general knowledge, Pakistan Studies, Islamic Studies, Science and English. Free MCQ practice for AJKPSC exams.",
     metaDescription:
-      "Practice 20 AJKPSC MCQs with answers — Azad Kashmir general knowledge, Pakistan Studies, Islamic Studies, Science and English. Free MCQ practice for AJKPSC exams.",
+      "Practice 20 AJKPSC MCQs with answers — Azad Kashmir GK, Pakistan Studies, Islamic Studies, Science and English. Free practice for AJKPSC exams.",
   },
 };
 
@@ -414,22 +414,22 @@ export const pastPaperPillars = {
     fullName: "Azad Jammu & Kashmir Public Service Commission",
     headline: "AJKPSC Past Papers – Preparation Guide",
     seoTitle:
-      "AJKPSC Past Papers – Preparation Guide & How to Use Them Effectively",
+      "AJKPSC Past Papers – Preparation Guide",
     description:
       "Everything you need to know about AJKPSC past papers — why they matter, how to analyze them, and how to prepare for AJKPSC exams while papers are added to this page.",
     metaDescription:
-      "Everything you need to know about AJKPSC past papers — why they matter, how to analyze them, and how to prepare for AJKPSC exams while papers are added to this page.",
+      "AJKPSC past papers guide — why they matter, how to analyse them and how to prepare for AJKPSC exams while papers are added to this page.",
   },
   mod: {
     slug: "mod",
     name: "MOD",
     fullName: "Ministry of Defence",
     headline: "MOD Past Papers – Preparation Guide & Sample Practice Questions",
-    seoTitle: "MOD Past Papers – Ministry of Defence Test Preparation Guide & Sample Questions",
+    seoTitle: "MOD Past Papers – Sample Questions & Guide",
     description:
       "MOD past papers guide for Ministry of Defence recruitment tests — how to prepare, what to expect, and sample practice questions in the style of MOD's screening test.",
     metaDescription:
-      "MOD past papers guide for Ministry of Defence recruitment tests — how to prepare, what to expect, and sample practice questions in the style of MOD's screening test.",
+      "MOD past papers guide for Ministry of Defence recruitment tests — how to prepare, what to expect and sample questions in the style of the MOD screening test.",
   },
 };
 
@@ -445,11 +445,11 @@ export const onlineTestPillars = {
     name: "MOD",
     fullName: "Ministry of Defence",
     headline: "MOD Online Test – Timed Mock Practice for Ministry of Defence Screening",
-    seoTitle: "MOD Online Test – Free Timed Mock Test for Ministry of Defence Preparation",
+    seoTitle: "MOD Online Test – Free Timed Mock Test",
     description:
       "Practice with a free MOD online mock test — timed, exam-style questions to build speed and accuracy for the Ministry of Defence screening test. Track your progress before test day.",
     metaDescription:
-      "Practice with a free MOD online mock test — timed, exam-style questions to build speed and accuracy for the Ministry of Defence screening test. Track your progress before test day.",
+      "Take a free MOD online mock test — timed, exam-style questions to build speed and accuracy for the Ministry of Defence screening test.",
   },
 };
 
@@ -496,6 +496,7 @@ export const currentAffairsPillars = {
 export const studyResourcePillars = {
   "study-notes": {
     slug: "study-notes",
+    seoTitle: "Study Notes for Competitive Exams",
     name: "Study Notes",
     headline: "Study Notes",
     description:
@@ -517,6 +518,7 @@ export const studyResourcePillars = {
   },
   syllabus: {
     slug: "syllabus",
+    seoTitle: "Exam Syllabus – FPSC, PPSC, KPPSC & CSS",
     name: "Syllabus",
     headline: "Exam Syllabus",
     description:
@@ -524,6 +526,7 @@ export const studyResourcePillars = {
   },
   "exam-tips": {
     slug: "exam-tips",
+    seoTitle: "Exam Tips for MCQ-Based Government Tests",
     name: "Exam Tips",
     headline: "Exam Tips",
     description:

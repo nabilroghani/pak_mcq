@@ -5,7 +5,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { ntsFaqs } from "@/data/ntsFaqs";
 
 export const metadata = {
-  title: "NTS Exams in Pakistan – Complete Guide & Preparation",
+  title: "NTS Exams – Complete Guide & Preparation",
   description:
     "Complete guide to NTS exams in Pakistan — eligibility, syllabus, test pattern, registration process, past papers and preparation strategy in one place.",
   alternates: {

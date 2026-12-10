@@ -6,7 +6,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { kppscJobsFaqs } from "@/data/kppscJobsFaqs";
 
 export const metadata = {
-  title: "KPPSC Jobs 2026 – Latest Vacancies & Apply Online",
+  title: "KPPSC Jobs 2026 – Vacancies & How to Apply",
   description:
     "Explore latest KPPSC jobs 2026 by department and post. Check eligibility, age limit, advertisement details and apply online guidance on PakLearners.",
   alternates: {

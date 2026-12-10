@@ -1,3 +1,4 @@
+import BreadcrumbSchema from "@/seo/BreadcrumbSchema";
 import { PastPapersHub } from "@/views/HubPages";
 import { buildPageMetadata } from "@/seo/buildPageMetadata";
 import { siteSections } from "@/data/siteStructure";
@@ -11,5 +12,10 @@ export const metadata = buildPageMetadata({
 });
 
 export default function Page() {
-  return <PastPapersHub />;
+  return (
+    <>
+      <BreadcrumbSchema id="past-papers" trail={[{ name: "Past Papers", path: "/past-papers" }]} />
+      <PastPapersHub />
+    </>
+  );
 }

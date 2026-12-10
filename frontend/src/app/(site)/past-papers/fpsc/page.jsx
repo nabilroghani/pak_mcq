@@ -6,7 +6,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { fpscPastPapersFaqs } from "@/data/fpscPastPapersFaqs";
 
 export const metadata = {
-  title: "FPSC Past Papers – Previous Papers & Solved MCQs",
+  title: "FPSC Past Papers – Previous & Solved MCQs",
   description:
     "Browse FPSC past papers by exam and subject, practice solved MCQs, and build a smart CSS/FPSC preparation plan with PakLearners' exam resource hub.",
   alternates: {

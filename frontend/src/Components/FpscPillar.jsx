@@ -969,8 +969,8 @@ export default function FpscPillar() {
                       className={`text-slate-400 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
                     />
                   </button>
-                  {open && (
-                    <div className="px-4 py-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
+                  {(
+                    <div style={!open ? { display: "none" } : undefined} className="px-4 py-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
                       {faq.a}
                       {faq.q === "How is FPSC different from PPSC?" && (
                         <>

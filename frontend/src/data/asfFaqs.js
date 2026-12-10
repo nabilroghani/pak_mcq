@@ -78,6 +78,6 @@ export const asfFaqs = [
   },
   {
     q: "Where can I verify current ASF job openings and requirements?",
-    a: "Always verify through FPSC's official website (www.fpsc.gov.pk) and ASF's official website (www.asf.gov.pk), and check the PakLearners FPSC Exam Guide and Latest Jobs page for currently tracked openings.",
+    a: "Always verify through FPSC's official website (www.fpsc.gov.pk) and ASF's official website (www.asf.gov.pk), and check our FPSC Exam Guide and Latest Jobs page for currently tracked openings.",
   },
 ];

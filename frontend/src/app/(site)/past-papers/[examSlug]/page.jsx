@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
   const { examSlug } = await params;
   const exam = pastPaperPillars[examSlug?.toLowerCase()];
   if (!exam) return {};
-  return buildExamPillarMetadata(exam, "/past-papers", "Past Papers");
+  return buildExamPillarMetadata(exam, "/past-papers", "Past Papers – Guide & Practice MCQs");
 }
 
 export default async function Page({ params }) {
@@ -30,7 +30,21 @@ export default async function Page({ params }) {
   const slug = examSlug?.toLowerCase();
 
   // AJKPSC has its own hand-written past paper guide.
-  if (slug === "ajkpsc") return <PastPaperPillar />;
+  if (slug === "ajkpsc") {
+    return (
+      <>
+        <JsonLd
+          id="schema-breadcrumb-past-papers-exam"
+          data={buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Past Papers", path: "/past-papers" },
+            { name: "AJKPSC Past Papers", path: "/past-papers/ajkpsc" },
+          ])}
+        />
+        <PastPaperPillar />
+      </>
+    );
+  }
 
   const data = await getExamHubData("past-papers", slug);
   if (!data) notFound();

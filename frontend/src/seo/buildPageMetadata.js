@@ -45,8 +45,8 @@ export function buildExamPillarMetadata(exam, basePath, titleLabel) {
 /** Metadata for map-based topic pillars (/current-affairs/:slug, etc.). */
 export function buildTopicPillarMetadata(item, basePath) {
   return buildPageMetadata({
-    title: item.headline,
-    description: item.description,
+    title: item.seoTitle ?? item.headline,
+    description: item.metaDescription ?? item.description,
     path: `${basePath}/${item.slug}`,
   });
 }

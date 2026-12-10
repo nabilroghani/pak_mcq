@@ -6,7 +6,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { kppscPmsOnlineTestFaqs } from "@/data/kppscPmsOnlineTestFaqs";
 
 export const metadata = {
-  title: "KPPSC PMS Online Test – Free PMS MCQs & Practice Tests",
+  title: "KPPSC PMS Online Test – Free PMS MCQs",
   description:
     "Practice the KPPSC PMS online test for free. 15 expert MCQs, subject-wise topics, and a proven PMS preparation strategy — start practicing now.",
   alternates: {

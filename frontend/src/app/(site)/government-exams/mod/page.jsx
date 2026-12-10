@@ -5,9 +5,9 @@ import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { modFaqs } from "@/data/modFaqs";
 
-const title = "MOD Jobs Pakistan – Ministry of Defence Test Preparation, MCQs & Past Papers";
+const title = "MOD Jobs – Ministry of Defence Test Prep";
 const description =
-  "Complete guide to Ministry of Defence (MOD) jobs in Pakistan — eligibility, recruitment process, test pattern, syllabus, and preparation strategy for BS-01 to BS-18 civilian posts.";
+  "Guide to Ministry of Defence (MOD) jobs in Pakistan — eligibility, recruitment process, test pattern and preparation for BS-01 to BS-18 civilian jobs.";
 
 export const metadata = {
   title,

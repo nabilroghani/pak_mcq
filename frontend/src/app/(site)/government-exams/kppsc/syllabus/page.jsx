@@ -6,7 +6,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { kppscSyllabusFaqs } from "@/data/kppscSyllabusFaqs";
 
 export const metadata = {
-  title: "KPPSC Syllabus 2026 – Latest Subject-Wise Syllabus & PDF",
+  title: "KPPSC Syllabus 2026 – Subject-Wise Syllabus",
   description:
     "Get the latest KPPSC syllabus 2026 with subject-wise details, download guidance and a complete preparation strategy for all KPPSC posts on PakLearners.",
   alternates: {

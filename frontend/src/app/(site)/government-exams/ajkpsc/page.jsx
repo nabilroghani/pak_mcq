@@ -5,7 +5,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { ajkpscFaqs } from "@/data/ajkpscFaqs";
 
 export const metadata = {
-  title: "AJKPSC Jobs, Syllabus, Result & Preparation Guide 2026",
+  title: "AJKPSC Jobs, Syllabus & Preparation Guide 2026",
   description:
     "Complete AJKPSC guide — jobs, online apply, eligibility, syllabus, past papers, roll number slip, result and preparation strategy, all in one place.",
   alternates: {

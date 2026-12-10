@@ -50,11 +50,11 @@ export const spscCceFaqs = [
   },
   {
     q: "Where can I find CCE past papers?",
-    a: "See the SPSC Past Papers collection on PakLearners, and prioritize past papers specific to your chosen optional subjects alongside general compulsory-subject past papers.",
+    a: "See our SPSC Past Papers collection, and prioritize past papers specific to your chosen optional subjects alongside general compulsory-subject past papers.",
   },
   {
     q: "Where can I practice CCE-relevant MCQs?",
-    a: "SPSC MCQs on PakLearners cover general knowledge, current affairs, Pakistan Studies, and Islamic Studies content relevant to CCE's compulsory papers.",
+    a: "Our SPSC MCQs cover general knowledge, current affairs, Pakistan Studies, and Islamic Studies content relevant to CCE's compulsory papers.",
   },
   {
     q: "How long does the full CCE process take, from application to appointment?",

@@ -5,9 +5,9 @@ import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { modPastPapersFaqs } from "@/data/modPastPapersFaqs";
 
-const title = "MOD Past Papers – Ministry of Defence Test Preparation Guide & Sample Questions";
+const title = "MOD Past Papers – Sample Questions & Guide";
 const description =
-  "MOD past papers guide for Ministry of Defence recruitment tests — how to prepare, what to expect, and sample practice questions in the style of MOD's screening test.";
+  "MOD past papers guide for Ministry of Defence recruitment tests — how to prepare, what to expect and sample questions in the style of the MOD screening test.";
 
 export const metadata = {
   title,

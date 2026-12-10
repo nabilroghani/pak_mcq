@@ -1,3 +1,4 @@
+import BreadcrumbSchema from "@/seo/BreadcrumbSchema";
 import Contact from "@/views/Contact";
 import { buildPageMetadata } from "@/seo/buildPageMetadata";
 
@@ -9,5 +10,10 @@ export const metadata = buildPageMetadata({
 });
 
 export default function Page() {
-  return <Contact />;
+  return (
+    <>
+      <BreadcrumbSchema id="contact" trail={[{ name: "Contact", path: "/contact" }]} />
+      <Contact />
+    </>
+  );
 }

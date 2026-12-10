@@ -6,7 +6,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { ppscPastPapersFaqs } from "@/data/ppscPastPapersFaqs";
 
 export const metadata = {
-  title: "PPSC Past Papers – Previous Papers & Solved MCQs",
+  title: "PPSC Past Papers – Previous & Solved MCQs",
   description:
     "Browse PPSC past papers by exam, post, and subject, practice solved MCQs, and build a smart PPSC preparation plan with PakLearners' exam resource hub.",
   alternates: {

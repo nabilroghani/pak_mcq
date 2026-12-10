@@ -7,7 +7,7 @@ export const kppscSubPages = {
     headline: "KPPSC Syllabus 2026 – Latest Subject-Wise Syllabus & Preparation Guide",
     description:
       "Latest KPPSC syllabus 2026 with subject-wise details, post-specific guidance, PDF download steps and preparation strategy.",
-    metaTitle: "KPPSC Syllabus 2026 – Latest Subject-Wise Syllabus & PDF | PakLearners",
+    metaTitle: "KPPSC Syllabus 2026 – Subject-Wise Syllabus | PakLearners",
     metaDescription:
       "Get the latest KPPSC syllabus 2026 with subject-wise details, download guidance and a complete preparation strategy for all KPPSC posts on PakLearners.",
     intro:
@@ -45,7 +45,7 @@ export const kppscSubPages = {
     headline: "KPPSC MCQs 2026 – Online Practice & Subject-Wise Questions",
     description:
       "Practice KPPSC MCQs 2026 online with subject-wise questions, answers and preparation guidance for written and screening tests.",
-    metaTitle: "KPPSC MCQs 2026 – Online Practice & Subject-Wise Questions | PakLearners",
+    metaTitle: "KPPSC MCQs 2026 – Subject-Wise Online Practice | PakLearners",
     metaDescription:
       "Practice KPPSC MCQs 2026 online with answers and explanations. Subject-wise questions covering English, GK, Current Affairs and more on PakLearners.",
     intro:
@@ -64,7 +64,7 @@ export const kppscSubPages = {
     headline: "KPPSC Jobs 2026 – Latest Vacancies, Advertisement & Apply Online",
     description:
       "Resource hub for KPPSC jobs 2026 — latest vacancies, advertisement guidance, eligibility, apply online steps and preparation resources.",
-    metaTitle: "KPPSC Jobs 2026 – Latest Vacancies & Apply Online | PakLearners",
+    metaTitle: "KPPSC Jobs 2026 – Vacancies & How to Apply | PakLearners",
     metaDescription:
       "Explore latest KPPSC jobs 2026 by department and post. Check eligibility, age limit, advertisement details and apply online guidance on PakLearners.",
     intro:
@@ -83,7 +83,7 @@ export const kppscSubPages = {
     headline: "KPPSC Eligibility Criteria – Qualification, Age & Domicile",
     description:
       "Understand KPPSC eligibility by post type — qualification requirements, age limits, domicile, quota rules and common mistakes candidates make when applying.",
-    metaTitle: "KPPSC Eligibility – Qualification, Age & Domicile Rules | PakLearners",
+    metaTitle: "KPPSC Eligibility Criteria – Age & Domicile | PakLearners",
     metaDescription:
       "KPPSC eligibility guide — qualification, age limits, Khyber Pakhtunkhwa domicile, quota rules and required documents for provincial government posts.",
     intro:
@@ -119,9 +119,9 @@ export const kppscSubPages = {
     headline: "KPPSC Test Schedule 2026 – Physical, Written & Interview Dates",
     description:
       "Track official KPPSC test schedules 2026 — physical test, written exam, and interview dates by post, advertisement number, and case number.",
-    metaTitle: "KPPSC Test Schedule 2026 – Written, Physical & Interview Dates by Post | PakLearners",
+    metaTitle: "KPPSC Test Schedule 2026 – Written & Interview | PakLearners",
     metaDescription:
-      "Track official KPPSC test schedules 2026 — physical test, written exam, and interview dates by post, advertisement number, and case number. Updated as KPPSC announces new schedules.",
+      "Track KPPSC test schedules 2026 — physical test, written exam and interview dates by post, advertisement and case number, updated as KPPSC announces them.",
     intro:
       "Physical tests, written exams, and interviews organized by post and advertisement number, updated as KPPSC announces new schedules.",
     sections: [],

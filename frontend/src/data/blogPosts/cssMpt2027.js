@@ -7,9 +7,9 @@ export const cssMpt2027 = {
   excerpt:
     "CSS MPT 2027 is now on 10 October 2026. Get the revised date, test format (200 MCQs, 200 minutes), pass marks, what to carry, and a practical last-days preparation plan.",
   metaTitle:
-    "CSS MPT 2027 – Date (10 October 2026), Pass Marks, Syllabus & Preparation Guide",
+    "CSS MPT 2027 – Date, Pass Marks & Preparation",
   metaDescription:
-    "CSS MPT 2027 is now on 10 October 2026. Get the revised date, test format (200 MCQs, 200 minutes), pass marks, what to carry, and a practical last-days preparation plan.",
+    "CSS MPT 2027 is on 10 October 2026. Revised date, test format (200 MCQs, 200 minutes), pass marks, what to carry and a last-days preparation plan.",
   category: "FPSC Preparation",
   tags: [
     "CSS",

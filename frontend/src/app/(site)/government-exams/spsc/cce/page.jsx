@@ -6,9 +6,9 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { spscCceFaqs } from "@/data/spscCceFaqs";
 
 const title =
-  "SPSC CCE 2026 – Combined Competitive Examination Guide, Syllabus & Past Papers";
+  "SPSC CCE 2026 – Syllabus & Exam Guide";
 const description =
-  "Complete guide to SPSC's Combined Competitive Examination (CCE) — eligibility, 12-paper structure, compulsory and optional subjects, syllabus, and preparation strategy for Sindh's top provincial exam.";
+  "Guide to SPSC's Combined Competitive Examination (CCE) — eligibility, 12-paper structure, compulsory and optional subjects, syllabus and preparation strategy.";
 const headline =
   "SPSC CCE – Combined Competitive Examination Guide, Syllabus & Preparation";
 const canonical = "/government-exams/spsc/cce";

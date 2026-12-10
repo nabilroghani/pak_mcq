@@ -6,7 +6,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { kppscPastPapersFaqs } from "@/data/kppscPastPapersFaqs";
 
 export const metadata = {
-  title: "KPPSC Past Papers – Previous Papers & Solved MCQs",
+  title: "KPPSC Past Papers – Previous & Solved MCQs",
   description:
     "Browse KPPSC past papers by exam, post, and subject — including PMS — practice solved MCQs, and build a smart KPPSC preparation plan with PakLearners.",
   alternates: {

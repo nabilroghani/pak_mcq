@@ -9,7 +9,7 @@ export const revalidate = 3600;
 export const metadata = buildPageMetadata({
   title: "About PakLearners – Exam Prep Platform",
   description:
-    "Learn about PakLearners — Pakistan's platform for government exam preparation with MCQs, past papers, online tests and study resources for FPSC, PPSC, KPPSC and NTS.",
+    "About PakLearners — Pakistan's free government exam prep platform: MCQs, past papers, online tests and study resources for FPSC, PPSC, KPPSC and NTS.",
   path: "/about",
 });
 

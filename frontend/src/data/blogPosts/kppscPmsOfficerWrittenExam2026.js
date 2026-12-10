@@ -11,9 +11,9 @@ export const kppscPmsOfficerWrittenExam2026 = {
   headline: "PMS Officer Written Exam 2026 – Schedule, Syllabus & How to Prepare",
   excerpt:
     "KPPSC's PMS Officer Written Exam 2026 runs 14–31 October. Get the full paper-wise schedule, compulsory and optional subjects, and a practical preparation strategy.",
-  metaTitle: "PMS Officer Written Exam 2026 – Full Schedule, Syllabus & Preparation Guide",
+  metaTitle: "KPPSC PMS Written Exam 2026 – Schedule & Prep",
   metaDescription:
-    "KPPSC's PMS Officer Written Exam 2026 runs 14–31 October. Get the full paper-wise schedule, compulsory and optional subjects, and a practical preparation strategy.",
+    "KPPSC's PMS Officer Written Exam 2026 runs 14–31 October. Paper-wise schedule, compulsory and optional subjects, and a practical preparation strategy.",
   category: "KPPSC Preparation",
   tags: ["KPPSC", "PMS", "Written Exam", "Test Schedule", "Exam Strategy"],
   datePublished: "2026-09-30",

@@ -1038,8 +1038,8 @@ export default function AjkpscPillar() {
                     }`}
                   />
                 </button>
-                {openFaq === index && (
-                  <div className="px-5 pb-4 pt-0">
+                {(
+                  <div style={openFaq !== index ? { display: "none" } : undefined} className="px-5 pb-4 pt-0">
                     <p className="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
                   </div>
                 )}

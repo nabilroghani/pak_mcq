@@ -4,14 +4,14 @@ import FaqSchema from "@/seo/FaqSchema";
 import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 
 export const metadata = {
-  title: "Government Exams in Pakistan – FPSC, PPSC, KPPSC & More",
+  title: "Government Exams Pakistan – FPSC, PPSC, KPPSC",
   description:
     "Prepare for FPSC, PPSC, KPPSC, CSS, PMS, NTS, OTS and provincial exams with MCQs, past papers, syllabus guides and job updates — all in one place.",
   alternates: {
     canonical: "/government-exams",
   },
   openGraph: {
-    title: "Government Exams in Pakistan – FPSC, PPSC, KPPSC & More | PakLearners",
+    title: "Government Exams Pakistan – FPSC, PPSC, KPPSC | PakLearners",
     description:
       "Complete guide to government exams in Pakistan — FPSC, CSS, PPSC, KPPSC, NTS, OTS and more. Syllabus, eligibility, past papers and preparation tips.",
     url: "/government-exams",

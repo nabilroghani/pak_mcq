@@ -5,9 +5,9 @@ import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { kppscTestScheduleFaqs } from "@/data/kppscTestScheduleFaqs";
 
-const title = "KPPSC Test Schedule 2026 – Written, Physical & Interview Dates by Post";
+const title = "KPPSC Test Schedule 2026 – Written & Interview";
 const description =
-  "Track official KPPSC test schedules 2026 — physical test, written exam, and interview dates by post, advertisement number, and case number. Updated as KPPSC announces new schedules.";
+  "Track KPPSC test schedules 2026 — physical test, written exam and interview dates by post, advertisement and case number, updated as KPPSC announces them.";
 const headline = "KPPSC Test Schedule 2026 – Physical, Written & Interview Dates";
 const canonical = "/government-exams/kppsc/test-schedule";
 

@@ -16,12 +16,17 @@ export async function generateMetadata({ params }) {
   const test = getPostTestBySlug(postSlug);
   if (!test) return {};
 
-  const title = `${test.post} – KPPSC Online Practice`;
+  // "Assistant Superintendent of Police (ASP) Online Test" → "ASP Online Test" when the full name is too long.
+  const short = test.post.length > 38 ? test.post.replace(/^.*\(([^)]+)\)(.*)$/, "$1$2") : test.post;
+  const title = `KPPSC ${short}`;
+  const fullDescription = `Free KPPSC ${short} practice for recruitment exams. ${test.focus}`.trim();
+  const description =
+    fullDescription.length <= 160 ? fullDescription : `Free KPPSC ${short} with practice MCQs and answers for KPPSC recruitment exams.`;
   const path = `/government-exams/kppsc/online-tests/${test.slug}`;
 
   return {
     title,
-    description: `Practice ${test.post} MCQs for KPPSC recruitment exams. ${test.focus}`,
+    description,
     alternates: { canonical: path },
     openGraph: {
       title: `${title} | PakLearners`,

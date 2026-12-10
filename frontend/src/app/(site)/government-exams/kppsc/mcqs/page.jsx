@@ -6,7 +6,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { kppscMcqsFaqs } from "@/data/kppscMcqsFaqs";
 
 export const metadata = {
-  title: "KPPSC MCQs 2026 – Online Practice & Subject-Wise Questions",
+  title: "KPPSC MCQs 2026 – Subject-Wise Online Practice",
   description:
     "Practice KPPSC MCQs 2026 online with answers and explanations. Subject-wise questions covering English, GK, Current Affairs and more on PakLearners.",
   alternates: {

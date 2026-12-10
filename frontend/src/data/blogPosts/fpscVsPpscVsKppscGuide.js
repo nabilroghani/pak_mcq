@@ -3,15 +3,15 @@
 export const fpscVsPpscVsKppscGuide = {
   slug: "fpsc-vs-ppsc-vs-kppsc-public-service-commissions-pakistan",
   title:
-    "FPSC vs PPSC vs KPPSC vs Other Public Service Commissions in Pakistan – Complete Guide",
+    "FPSC vs PPSC vs KPPSC – Commissions Compared",
   headline:
     "FPSC vs PPSC vs KPPSC vs Other Public Service Commissions in Pakistan – Which One Should You Prepare For?",
   excerpt:
     "Confused between FPSC, PPSC, KPPSC and other public service commissions in Pakistan? Compare jurisdiction, exam pattern, and posts to find the right competitive exam for you.",
   metaTitle:
-    "FPSC vs PPSC vs KPPSC vs Other Public Service Commissions in Pakistan – Complete Guide",
+    "FPSC vs PPSC vs KPPSC – Commissions Compared",
   metaDescription:
-    "Confused between FPSC, PPSC, KPPSC and other public service commissions in Pakistan? Compare jurisdiction, exam pattern, and posts to find the right competitive exam for you.",
+    "FPSC, PPSC, KPPSC or another public service commission? Compare jurisdiction, exam pattern and posts to find the right competitive exam for you.",
   category: "Exam Guides",
   tags: [
     "FPSC",

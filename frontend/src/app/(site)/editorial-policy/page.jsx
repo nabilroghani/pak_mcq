@@ -1,3 +1,4 @@
+import BreadcrumbSchema from "@/seo/BreadcrumbSchema";
 import { EditorialPolicy } from "@/views/PolicyPages";
 import { buildPageMetadata } from "@/seo/buildPageMetadata";
 
@@ -9,5 +10,10 @@ export const metadata = buildPageMetadata({
 });
 
 export default function Page() {
-  return <EditorialPolicy />;
+  return (
+    <>
+      <BreadcrumbSchema id="editorial" trail={[{ name: "Editorial Policy", path: "/editorial-policy" }]} />
+      <EditorialPolicy />
+    </>
+  );
 }

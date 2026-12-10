@@ -30,7 +30,7 @@ export const kppscPmsOnlineTestFaqs = [
   },
   {
     q: "Where can I find KPPSC PMS past papers and MCQs?",
-    a: "You can explore the dedicated KPPSC past papers and MCQs page on PakLearners for guided past-paper based practice.",
+    a: "You can explore our dedicated KPPSC past papers and MCQs page for guided past-paper based practice.",
   },
   {
     q: "How can I improve my PMS test score?",

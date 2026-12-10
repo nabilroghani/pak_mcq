@@ -505,6 +505,8 @@ export default function GovernmentExamsPillar() {
               eligibility="Set individually per advertised post."
               pattern="Objective MCQ papers covering GK, English, and post-specific content."
               tips="Treat like NTS: confirm syllabus in the advertisement, practice GK and current affairs, and review department past papers where available."
+              link="/government-exams/ots"
+              linkLabel="Read the OTS test guide"
             />
             <ExamCard
               title="Matric Level Government Jobs (10th Class)"
@@ -986,8 +988,8 @@ export default function GovernmentExamsPillar() {
                       className={`text-slate-400 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
                     />
                   </button>
-                  {open && (
-                    <div className="px-4 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                  {(
+                    <div style={!open ? { display: "none" } : undefined} className="px-4 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                       {faq.a}
                     </div>
                   )}

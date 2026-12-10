@@ -1,3 +1,4 @@
+import BreadcrumbSchema from "@/seo/BreadcrumbSchema";
 import Blog from "@/views/Blog";
 
 export const metadata = {
@@ -23,5 +24,10 @@ export const metadata = {
 };
 
 export default function BlogPage() {
-  return <Blog />;
+  return (
+    <>
+      <BreadcrumbSchema id="blog" trail={[{ name: "Blog", path: "/blog" }]} />
+      <Blog />
+    </>
+  );
 }

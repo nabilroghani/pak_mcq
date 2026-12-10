@@ -10,7 +10,7 @@ import {
 } from "@/data/kppscOnlineTestsData";
 
 export const metadata = {
-  title: "KPPSC Online Test 2026 – Free Mock Tests & MCQs",
+  title: "KPPSC Online Test 2026 – Free Mock Tests",
   description:
     "Practice free KPPSC online tests & MCQs by post and subject. Post-wise mock tests, past paper practice & exam preparation tips for KPPSC 2026 candidates.",
   alternates: {

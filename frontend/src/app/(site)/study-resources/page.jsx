@@ -1,3 +1,4 @@
+import BreadcrumbSchema from "@/seo/BreadcrumbSchema";
 import { StudyResourcesHub } from "@/views/HubPages";
 import { buildPageMetadata } from "@/seo/buildPageMetadata";
 import { siteSections } from "@/data/siteStructure";
@@ -11,5 +12,10 @@ export const metadata = buildPageMetadata({
 });
 
 export default function Page() {
-  return <StudyResourcesHub />;
+  return (
+    <>
+      <BreadcrumbSchema id="study-resources" trail={[{ name: "Study Resources", path: "/study-resources" }]} />
+      <StudyResourcesHub />
+    </>
+  );
 }

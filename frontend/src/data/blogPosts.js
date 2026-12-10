@@ -15,7 +15,7 @@ export const blogPosts = {
     headline: "How to Prepare for KPPSC Exams in 2026 – Complete Study Plan & Strategy",
     excerpt:
       "A practical guide on how to prepare for KPPSC exams in 2026 — syllabus strategy, study plans, MCQs, past papers, and revision tips that actually work.",
-    metaTitle: "How to Prepare for KPPSC Exams in 2026 | Complete Guide",
+    metaTitle: "How to Prepare for KPPSC Exams in 2026",
     metaDescription:
       "A practical guide on how to prepare for KPPSC exams in 2026 — syllabus strategy, study plans, MCQs, past papers, and revision tips that actually work.",
     category: "KPPSC Preparation",

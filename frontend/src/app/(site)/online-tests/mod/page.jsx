@@ -5,9 +5,9 @@ import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { modOnlineTestFaqs } from "@/data/modOnlineTestFaqs";
 
-const title = "MOD Online Test – Free Timed Mock Test for Ministry of Defence Preparation";
+const title = "MOD Online Test – Free Timed Mock Test";
 const description =
-  "Practice with a free MOD online mock test — timed, exam-style questions to build speed and accuracy for the Ministry of Defence screening test. Track your progress before test day.";
+  "Take a free MOD online mock test — timed, exam-style questions to build speed and accuracy for the Ministry of Defence screening test.";
 
 export const metadata = {
   title,

@@ -924,8 +924,8 @@ export default function KppscExamPrepContent() {
                       }`}
                     />
                   </button>
-                  {open && (
-                    <div className="px-5 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
+                  {(
+                    <div style={!open ? { display: "none" } : undefined} className="px-5 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
                       {faq.a}
                     </div>
                   )}

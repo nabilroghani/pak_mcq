@@ -402,6 +402,14 @@ export default function EteaPillar() {
               for many provincial posts. ETEA, by contrast, more often functions as a testing service engaged
               by individual departments and institutions for specific recruitment or admission needs.
             </p>
+            <p>
+              Outside ETEA, private testing services such as{" "}
+              <Link href="/government-exams/ots" className="font-bold text-[#1565C0] hover:underline">
+                OTS (Open Testing Service)
+              </Link>{" "}
+              also run recruitment tests for departments that hire them, so check which body your
+              advertisement names before you prepare.
+            </p>
           </Prose>
         </Section>
 
@@ -905,8 +913,8 @@ export default function EteaPillar() {
                     }`}
                   />
                 </button>
-                {openFaq === index && (
-                  <div className="px-5 pb-4 pt-0">
+                {(
+                  <div style={openFaq !== index ? { display: "none" } : undefined} className="px-5 pb-4 pt-0">
                     <p className="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
                   </div>
                 )}
