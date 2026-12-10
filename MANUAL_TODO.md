@@ -262,3 +262,11 @@ Static text: `data/studyResources/studyNotes.js`. PDF: `public/downloads/study-n
 - **Empty banks (hidden until they have questions):** Pakistan current affairs, world current affairs, English, computer science, maths, Urdu.
 - **Claims to verify:** none factual; method advice only.
 - **Task:** if you want real notes listed, add a notes collection/API (title, subject, exam tag, date, file) and connect it in `lib/studyResources.js`.
+
+## /study-resources/preparation-guides
+
+Static text: `data/studyResources/preparationGuides.js`. PDF: `public/downloads/preparation-guides-tracker.pdf`.
+
+- **Real guides in the database: 0.** Listed instead (all real site content): 6 guide pages (CSS, PMS, KPPSC preparation, KPPSC eligibility, matric jobs, OTS), 7 blog posts and 6 guide PDFs, plus this page's PDF: 20 items (2 pages).
+- **Outdated:** `fpsc-written-test-october-2026-preparation-guide`, `fpsc-october-2026-test-subject-wise-preparation-hub` and `kppsc-pms-officer-written-exam-2026-schedule-preparation` refer to tests whose dates have passed.
+- **Claims to verify:** none beyond the linked guides' own MANUAL_TODO sections.
