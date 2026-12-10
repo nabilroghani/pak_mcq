@@ -1,14 +1,14 @@
-"use client";
-
 import Link from "next/link";
-import { FaChevronRight, FaArrowRight } from "react-icons/fa";
+import { FaChevronRight, FaArrowRight, FaChevronDown } from "react-icons/fa";
 
 /**
- * Reusable topical-authority hub page.
- * Pass a section object from siteStructure.js
+ * Reusable topical-authority hub page (server component).
+ * Pass a section object from siteStructure.js and optional editorial `content`
+ * ({ introTitle, intro[], howTo[], faqs[] }) from data/hubContent.js.
  */
-const SectionHub = ({ section }) => {
+const SectionHub = ({ section, content = {} }) => {
   if (!section) return null;
+  const { intro = [], howTo = [], faqs = [] } = content;
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -70,6 +70,45 @@ const SectionHub = ({ section }) => {
             ))}
           </div>
         </div>
+
+        {intro.length > 0 && (
+          <section className="mt-6 bg-white rounded-2xl border border-slate-100 p-5 sm:p-8 shadow-sm">
+            <h2 className="text-lg md:text-xl font-black text-slate-900 mb-4">{content.introTitle}</h2>
+            <div className="space-y-4 text-sm md:text-[15px] text-slate-600 leading-relaxed">
+              {intro.map((p) => (
+                <p key={p.slice(0, 40)}>{p}</p>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {howTo.length > 0 && (
+          <section className="mt-6 bg-white rounded-2xl border border-slate-100 p-5 sm:p-8 shadow-sm">
+            <h2 className="text-lg md:text-xl font-black text-slate-900 mb-4">How to Use This Section</h2>
+            <ol className="list-decimal pl-5 space-y-2 text-sm md:text-[15px] text-slate-600 leading-relaxed">
+              {howTo.map((step) => (
+                <li key={step.slice(0, 40)}>{step}</li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {faqs.length > 0 && (
+          <section className="mt-6 bg-white rounded-2xl border border-slate-100 p-5 sm:p-8 shadow-sm">
+            <h2 className="text-lg md:text-xl font-black text-slate-900 mb-4">Frequently Asked Questions</h2>
+            <div className="space-y-2">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group border border-slate-100 rounded-xl overflow-hidden">
+                  <summary className="flex items-center justify-between gap-3 px-4 py-3.5 bg-slate-50 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <span className="text-sm font-bold text-slate-900">{faq.q}</span>
+                    <FaChevronDown size={12} className="text-slate-400 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <p className="px-4 py-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         {section.related?.length > 0 && (
           <div className="mt-8">

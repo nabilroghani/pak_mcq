@@ -96,10 +96,10 @@ Phase 4 notes:
 
 | # | URLs | Fix | Risk | Type | Status |
 |---|------|-----|------|------|--------|
-| 5.1 | `/mcqs/{fpsc,ppsc,etea,nts,spsc,bpsc}`, `/past-papers/{etea,nts,spsc,bpsc}`, `/online-tests/*`, `/current-affairs/*`, `/study-resources/*`, `/mcqs`, `/past-papers`, `/online-tests` | 150–250 word intro, "How to use this section", links to exam hub / MCQs / past papers / tests / subjects, 3-question FAQ (no invented facts) | M | Code | |
-| 5.2 | `/government-exams/css`, `/ots`, `/pms`, `/kppsc/eligibility`, `/kppsc/preparation` | Overview, stages, subjects, roadmap, FAQ with general safe info; factual claims listed in MANUAL_TODO | M | Code + Manual verify | |
-| 5.3 | `/` | Server-rendered "Latest Updates" (5 jobs + 5 blog/current-affairs, visible dates) | L | Code | |
-| 5.4 | Category, exam, MCQ, past-paper, online-test pages | "Related" link blocks; every important page ≤ 3 clicks from home | L | Code | |
+| 5.1 | `/mcqs/{fpsc,ppsc,etea,nts,spsc,bpsc}`, `/past-papers/{etea,nts,spsc,bpsc}`, `/online-tests/*`, `/current-affairs/*`, `/study-resources/*`, `/mcqs`, `/past-papers`, `/online-tests` | 150–250 word intro, "How to use this section", links to exam hub / MCQs / past papers / tests / subjects, 3-question FAQ (no invented facts) | M | Code || Done |
+| 5.2 | `/government-exams/css`, `/ots`, `/pms`, `/kppsc/eligibility`, `/kppsc/preparation` | Overview, stages, subjects, roadmap, FAQ with general safe info; factual claims listed in MANUAL_TODO | M | Code + Manual verify || Done (by the parallel content session — see note) |
+| 5.3 | `/` | Server-rendered "Latest Updates" (5 jobs + 5 blog/current-affairs, visible dates) | L | Code || Done |
+| 5.4 | Category, exam, MCQ, past-paper, online-test pages | "Related" link blocks; every important page ≤ 3 clicks from home | L | Code || Done |
 
 ---
 
@@ -179,4 +179,18 @@ Homepage "Most Important and Repeated MCQs" links now point at populated pages o
 | `/blog/bps-pay-scale-2026-pakistan-explained` | BPS Pay Scale 2026 Pakistan – What Changed and What It Means for Job Seekers \| PakLearners (90) | BPS Pay Scale 2026 Pakistan – What Changed \| PakLearners (56) | Pakistan's Basic Pay Scales were revised in 2026. Here's what actually changed, how the BPS grading system works, and what it means if you're preparing for a government job. (173) | Pakistan's Basic Pay Scales were revised in 2026. What changed, how the BPS grading system works, and what it means if you're preparing for a government job. (157) |
 | `/blog/fpsc-october-2026-test-subject-wise-preparation-hub` | FPSC October 2026 Test – Subject-Wise Preparation Hub (MCQs, Past Papers & Syllabus) \| PakLearners (98) | FPSC October 2026 Test – Subject-Wise Prep Hub \| PakLearners (60) | Preparing for the FPSC October 2026 test? This subject-wise FPSC preparation hub links you to General Knowledge, Pakistan Studies, Current Affairs, and more MCQs, past papers, and mock tests. (191) | Subject-wise FPSC October 2026 preparation hub: General Knowledge, Pakistan Studies, Current Affairs and more MCQs, past papers and mock tests. (143) |
 | `/blog/how-to-prepare-for-kppsc-exams-2026` | How to Prepare for KPPSC Exams in 2026 \| Complete Guide \| PakLearners (69) | How to Prepare for KPPSC Exams in 2026 \| PakLearners (52) | — | unchanged |
+
+Phase 5 notes:
+- 30 hubs now carry a 154–198-word intro, a "How to Use This Section" list and a 3-question FAQ (FAQPage JSON-LD
+  matches the visible text): `/mcqs/{ppsc,etea,nts,spsc,bpsc}`, `/past-papers/{bpsc,etea,nts,spsc}`,
+  `/online-tests/{ajkpsc,bpsc,etea,fpsc,nts,ppsc,spsc}`, 4 `/current-affairs/*` and 5 `/study-resources/*` topic hubs,
+  and the 5 section hubs (`/mcqs`, `/past-papers`, `/online-tests`, `/current-affairs`, `/study-resources`).
+  Copy lives in `src/data/hubContent.js`; it contains no dates, fees, age limits, marks, seats or syllabus details.
+- 5.2: `/government-exams/css`, `/pms`, `/ots`, `/kppsc/eligibility` and `/kppsc/preparation` were rewritten by the
+  parallel content session (commits 900dfef, 2cb2809, b571c47 and its KPPSC guide work). By the owner's decision
+  this session did not edit those pages; their factual claims are listed in MANUAL_TODO.md by that session.
+- 5.3: the homepage "Latest Updates" block is server-rendered with visible dates: 5 newest blog posts + newest jobs
+  (the database currently holds 1 job advert).
+- 5.4: all 99 sitemap URLs are ≤ 3 clicks from `/` (76 at depth 1, 21 at depth 2, 1 at depth 3). Hubs and category
+  pages carry "Related" link blocks.
 

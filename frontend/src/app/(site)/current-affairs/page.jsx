@@ -1,4 +1,6 @@
 import BreadcrumbSchema from "@/seo/BreadcrumbSchema";
+import FaqSchema from "@/seo/FaqSchema";
+import { getSectionContent } from "@/data/hubContent";
 import { CurrentAffairsHub } from "@/views/HubPages";
 import { buildPageMetadata } from "@/seo/buildPageMetadata";
 import { siteSections } from "@/data/siteStructure";
@@ -15,6 +17,7 @@ export default function Page() {
   return (
     <>
       <BreadcrumbSchema id="current-affairs" trail={[{ name: "Current Affairs", path: "/current-affairs" }]} />
+      <FaqSchema id="schema-faq-section-current-affairs" faqs={getSectionContent("current-affairs").faqs} />
       <CurrentAffairsHub />
     </>
   );

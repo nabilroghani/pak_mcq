@@ -25,6 +25,7 @@ const GUIDES = [
   { name: "CSS Exam in Pakistan – PDF guide", path: "/downloads/css-exam-in-pakistan-guide.pdf", page: "/government-exams/css" },
   { name: "FPSC MCQs Practice Guide – PDF", path: "/downloads/fpsc-mcqs-practice-guide.pdf", page: "/mcqs/fpsc" },
   { name: "Daily Current Affairs Study Plan – PDF", path: "/downloads/daily-current-affairs-study-plan.pdf", page: "/current-affairs/daily" },
+  { name: "PMS Exam in Pakistan – PDF guide", path: "/downloads/pms-exam-pakistan-guide.pdf", page: "/government-exams/pms" },
 ];
 
 export default async function Page() {

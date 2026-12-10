@@ -1,22 +1,13 @@
 import SectionHub from "./SectionHub";
 import { siteSections } from "../data/siteStructure";
+import { getSectionContent } from "../data/hubContent";
 
 export { default as GovernmentExams } from "@/Components/GovernmentExamsPillar";
 
-export const McqsHub = () => <SectionHub section={siteSections.mcqs} />;
+const hub = (slug) => <SectionHub section={siteSections[slug]} content={getSectionContent(slug)} />;
 
-export const OnlineTestsHub = () => (
-  <SectionHub section={siteSections["online-tests"]} />
-);
-
-export const PastPapersHub = () => (
-  <SectionHub section={siteSections["past-papers"]} />
-);
-
-export const CurrentAffairsHub = () => (
-  <SectionHub section={siteSections["current-affairs"]} />
-);
-
-export const StudyResourcesHub = () => (
-  <SectionHub section={siteSections["study-resources"]} />
-);
+export const McqsHub = () => hub("mcqs");
+export const OnlineTestsHub = () => hub("online-tests");
+export const PastPapersHub = () => hub("past-papers");
+export const CurrentAffairsHub = () => hub("current-affairs");
+export const StudyResourcesHub = () => hub("study-resources");

@@ -126,3 +126,98 @@ Content: `frontend/src/data/otsGuide.js` (page, FAQ JSON-LD and the PDF `public/
 - [ ] Removed from the old page (not verified): the "Common OTS test types" list (banking/corporate, health and technical departments, university admissions) and "Most OTS tests use objective MCQs" stated as a rule.
 
 **Empty categories:** `/category/english` has 0 MCQs in the database; the link works but the page stays empty until questions are added.
+
+## /government-exams/kppsc/eligibility
+
+Content: `frontend/src/data/kppscEligibilityGuide.js` (page, FAQ JSON-LD and the PDF `public/downloads/kppsc-eligibility-checklist.pdf`; regenerate the PDF after edits). Rendered by the new static route `kppsc/eligibility/page.jsx` with `Components/KppscGuidePillar.jsx`; the `[topic]` route no longer prerenders this slug.
+
+**Your task:**
+- [ ] Add a verified summary table of recent KPPSC advertisements (post, qualification, age as printed in the ad, source link).
+
+**Official domain (checked 10 Dec 2026):**
+- [x] https://www.kppsc.gov.pk loads with the title "Khyber Pakhtunkhwa Public Service Commission". Linked in the body, FAQ and disclaimer.
+
+**Factual claims to verify:**
+- [ ] Each KPPSC post has its own qualification, age range, experience and domicile condition, printed in the advertisement.
+- [ ] Some posts require a minimum division/grade and/or professional registration.
+- [ ] Age relaxation exists for specific categories under government rules (no figures given).
+- [ ] Most posts ask for a KP domicile, and some ask for a particular district or zone.
+- [ ] Applicants must be Pakistani citizens and meet the character and health conditions.
+- [ ] Age is counted on a date specified in the advertisement.
+- [ ] Ads are published as PDFs on kppsc.gov.pk with corrigenda and test schedules, and are also printed in newspapers.
+- [ ] Awaited results are accepted only where the ad allows it.
+- [ ] KPPSC sometimes extends closing dates by notice.
+- [ ] Document list: CNIC, domicile, degrees and transcripts, matric certificate for date of birth, photographs, experience certificates, fee proof.
+
+**Note:** the other session had added `extraSections`/`faqs` for `eligibility` in `data/kppscSubPages.js` (uncommitted, "Phase 5"). The new static route takes over this URL, so that data is no longer shown here. Merge or remove it.
+
+## /government-exams/kppsc/preparation
+
+Content: `frontend/src/data/kppscPreparationGuide.js` (page, FAQ JSON-LD and the PDF `public/downloads/kppsc-8-week-study-plan.pdf`; regenerate the PDF after edits). Rendered by the new static route `kppsc/preparation/page.jsx` with `Components/KppscGuidePillar.jsx`.
+
+**Your task:**
+- [ ] Add a verified summary table of recent KPPSC advertisements (post, qualification, age as printed in the ad, source link). Shared with the eligibility page.
+
+**Official domain:** [x] https://www.kppsc.gov.pk (see above).
+
+**Factual claims to verify:**
+- [ ] General posts usually get an objective screening test; PMS-type posts have long written papers; technical/department posts add job-subject questions.
+- [ ] Core subjects shared by most general KPPSC tests: GK, Pakistan Studies, Islamic Studies, current affairs, English, everyday science, maths and computer for some posts, KP affairs.
+- [ ] KP affairs questions appear in KPPSC tests, and interview panels may ask about the candidate's district and province.
+- [ ] Advice figures (opinion, not official): about 3 hours a day, 2–3 months for a general post, 50–100 MCQs a day, the 8-week plan.
+- [ ] The blog post summaries in "More guides" match the posts.
+
+**Empty categories:** `/category/english`, `/category/math` and `/category/computer-science` have 0 MCQs; the links work but those pages stay empty. The KP affairs online test (`/government-exams/kppsc/online-tests/subject/kp-affairs`) should be checked for real questions.
+
+**Note:** the other session's uncommitted `preparation` `extraSections`/`faqs` in `data/kppscSubPages.js` are no longer shown on this URL. Merge or remove them.
+
+## SEO fix (phases 1–5) — owner actions
+
+Things code cannot do, and claims to check. Each item says where it is used.
+
+**Deployment and hosting (blocking — the fixes only reach Google after these):**
+- [ ] Set `NEXT_PUBLIC_API_BASE_URL=https://paklearners.com/api` (or the internal API URL) in the production build
+      and runtime environment. Without it, server-rendered pages, `sitemap.xml` and category pages fall back to
+      `http://localhost:5000/api` and render without MCQs (local verification used the public API).
+- [ ] Deploy, then confirm the live `https://paklearners.com/robots.txt` lists the `Disallow` lines
+      (the old static `public/robots.txt` that hid them has been removed).
+- [ ] Add a host-level 301 from `www.paklearners.com` to `https://paklearners.com` (middleware also does it, but
+      only for requests that reach Next.js) and make sure HTTP → HTTPS is forced.
+- [ ] After deploy, submit `https://paklearners.com/sitemap.xml` in Google Search Console.
+
+**Official websites linked from exam hubs (`src/lib/hubData.js` → `OFFICIAL_SITES`) — confirm each URL opens:**
+- [ ] fpsc.gov.pk · ppsc.gop.pk · kppsc.gov.pk · etea.edu.pk · nts.org.pk · spsc.gov.pk · bpsc.gov.pk ·
+      ajkpsc.gov.pk · ots.org.pk · mod.gov.pk
+
+**Commission descriptions used in hub intros (`src/data/hubContent.js` → `PROFILES`, `FOCUS`) — quick check:**
+- [ ] FPSC: recruits for federal ministries, departments and attached organisations; conducts CSS.
+- [ ] PPSC: recruits for Punjab government departments, "from lecturers and tehsildars to assistants and inspectors".
+- [ ] ETEA: runs recruitment tests for many KP government departments as well as admission tests.
+- [ ] NTS: conducts recruitment tests for many public and private organisations, as well as academic tests.
+- [ ] SPSC: recruits for Sindh government posts and conducts the CCE.
+- [ ] BPSC / AJKPSC: recruit for Balochistan / AJK government posts.
+- [ ] `/mcqs/*`, `/online-tests/*` FAQs say "PakLearners is not affiliated with <body>" and "All MCQs, answers and
+      online tests on PakLearners are free to use" — confirm both are true.
+
+**Existing copy that makes claims (not written in this fix, flagged for review):**
+- [ ] `/about`: says MCQs cover "physics, chemistry, biology … computer science" — those categories have 0 MCQs today.
+- [ ] `/government-exams/kppsc/eligibility` hero intro (old `kppscSubPages.js` copy, used only if the new static page is removed).
+
+**Database / content gaps (live API, 10 Dec 2026):**
+- [ ] Only 6 of 116 categories have MCQs (general-knowledge 3,404; islamic-studies 2,151; pak-study 2,086;
+      everyday-science 2,000; plus the two duplicate "1000" sets now redirected). English, Urdu, Computer Science,
+      Maths, Biology, Chemistry, Physics, Pakistan/World Current Affairs and the other "(1000)" collections are
+      empty → their pages are live but `noindex` and absent from the sitemap until questions are added.
+- [ ] Duplicate DB categories `pak-study-1000-mcqs`, `pakstudy-1000-mcqs`, `islamic-study-1000-mcqs` now 301 to the
+      main banks. Consider merging or hiding them in the admin so new questions go into one place.
+- [ ] Quiz of the Day (`/api/quizzes/latest`) has 0 questions → `/online-tests/start` shows "No live quiz".
+- [ ] Jobs collection has 1 advert (deadline 25 May 2026, passed); the books collection has 1 item titled "CV" —
+      looks like test data on a public page (`/study-resources/books`).
+- [ ] 40 KPPSC post cards on `/category/kppsc-exams` now link to their online tests; 9 posts without a test
+      (Audit Officer, Planning Officer, Research Officer, Agriculture Officer, Engineer, Lecturer, Subject
+      Specialist, PE Teacher, Librarian) link to the KPPSC tests hub.
+
+**Search Console after deploy:**
+- [ ] Use "Validate fix" on the Page indexing report for "Crawled – currently not indexed" and "Duplicate" groups.
+- [ ] Request indexing for the 10 URLs listed in the final report.
+
