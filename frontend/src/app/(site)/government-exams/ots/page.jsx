@@ -3,33 +3,37 @@ import JsonLd from "@/seo/JsonLd";
 import FaqSchema from "@/seo/FaqSchema";
 import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { absoluteUrl, siteConfig } from "@/data/siteConfig";
-import { otsFaqs } from "@/data/otsFaqs";
+import { otsGuideMeta, otsGuideFaqs } from "@/data/otsGuide";
+
+const { path, h1, title, description, datePublished, dateModified } = otsGuideMeta;
 
 export const metadata = {
-  title: "OTS Tests in Pakistan – Jobs, Syllabus & MCQs Preparation",
-  description:
-    "Complete OTS guide — what Open Testing Service tests cover, how they compare to NTS, registration process and MCQs preparation strategy.",
-  alternates: { canonical: "/government-exams/ots" },
+  // Layout template appends " | PakLearners" (total stays under 60 chars).
+  title,
+  description,
+  alternates: { canonical: path },
   openGraph: {
-    title: "OTS Tests in Pakistan – Jobs, Syllabus & Preparation | PakLearners",
-    description:
-      "Guide to OTS tests in Pakistan — test types, syllabus, registration and effective MCQs preparation.",
-    url: "/government-exams/ots",
+    title: `${title} | PakLearners`,
+    description,
+    url: path,
     type: "article",
+    siteName: siteConfig.name,
+    locale: "en_PK",
   },
   twitter: {
     card: "summary_large_image",
-    title: "OTS Test Preparation Guide | PakLearners",
-    description: "OTS tests explained — syllabus, registration, MCQs practice and comparison with NTS.",
+    title: `${title} | PakLearners`,
+    description,
   },
 };
 
-const pageUrl = absoluteUrl("/government-exams/ots");
+const pageUrl = absoluteUrl(path);
 const breadcrumbs = [
   { name: "Home", path: "/" },
   { name: "Government Exams", path: "/government-exams" },
-  { name: "OTS", path: "/government-exams/ots" },
+  { name: "OTS", path },
 ];
+const author = { "@type": "Organization", name: "PakLearners Editorial Team" };
 
 export default function OtsExamPage() {
   return (
@@ -39,9 +43,12 @@ export default function OtsExamPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "OTS Tests in Pakistan – Jobs, Syllabus & MCQs Preparation",
+          name: h1,
           url: pageUrl,
-          about: { "@type": "Thing", name: "OTS Tests in Pakistan" },
+          description,
+          inLanguage: "en",
+          dateModified,
+          about: { "@type": "Thing", name: "OTS Test in Pakistan" },
           isPartOf: { "@id": absoluteUrl("/#organization") },
         }}
       />
@@ -50,20 +57,39 @@ export default function OtsExamPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: "OTS Tests in Pakistan – Jobs, Syllabus & MCQs Preparation",
-          author: { "@type": "Organization", name: "PakLearners Editorial Team" },
+          headline: h1,
+          description,
+          author,
           publisher: {
             "@type": "Organization",
             name: siteConfig.name,
             url: absoluteUrl("/"),
             logo: { "@type": "ImageObject", url: absoluteUrl(siteConfig.logoPath) },
           },
-          dateModified: "2026-08-01",
+          datePublished,
+          dateModified,
+          inLanguage: "en",
           mainEntityOfPage: pageUrl,
+          about: "OTS Test in Pakistan",
+        }}
+      />
+      <JsonLd
+        id="schema-learningresource-ots"
+        data={{
+          "@context": "https://schema.org",
+          "@type": "LearningResource",
+          name: h1,
+          description,
+          learningResourceType: "Guide",
+          educationalLevel: "Adult education",
+          inLanguage: "en",
+          url: pageUrl,
+          author,
+          dateModified,
         }}
       />
       <JsonLd id="schema-breadcrumb-ots" data={buildBreadcrumbSchema(breadcrumbs)} />
-      <FaqSchema id="schema-faq-ots" faqs={otsFaqs} />
+      <FaqSchema id="schema-faq-ots" faqs={otsGuideFaqs} />
       <OtsPillar />
     </>
   );

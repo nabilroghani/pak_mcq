@@ -105,3 +105,24 @@ Content: `frontend/src/data/pmsGuide.js` (page, FAQ JSON-LD and the PDF `public/
 
 **Consistency:**
 - [ ] The KPPSC PMS blog post (`/blog/kppsc-pms-officer-written-exam-2026-schedule-preparation`) states 6 compulsory papers and a 14–31 Oct 2026 written exam. Those dates have passed, so update the post when results or the next cycle are announced. The PMS page itself gives no numbers or dates.
+
+## /government-exams/ots
+
+Content: `frontend/src/data/otsGuide.js` (page, FAQ JSON-LD and the PDF `public/downloads/ots-test-pakistan-guide.pdf`; regenerate the PDF after edits).
+
+**Full name and official domain (checked 10 Dec 2026):**
+- [x] The old page already said "Open Testing Service", so it was kept. https://ots.org.pk loads with the title "Open Testing Service | Jobs, Tests and Recruitment", which confirms both the name and the domain. (`OFFICIAL_SITES.ots` in `lib/hubData.js` uses `www.ots.org.pk`, which also works.)
+
+**Factual claims to verify:**
+- [ ] OTS is a private testing service, not a government department or commission, and does not appoint candidates itself.
+- [ ] OTS handles applications, roll number slips, test centres, papers and results for the organisations that hire it.
+- [ ] The hiring organisation decides the post, eligibility and test content, so patterns differ by test.
+- [ ] Comparison table: NTS is a testing service; ETEA is a testing body of the Khyber Pakhtunkhwa government; PPSC/KPPSC are provincial public service commissions that use the result in their own selection.
+- [ ] General flow: ad by the organisation, apply (often online) with a test fee, roll number slip, usually an objective written test, result shared with the organisation, then interview/document check/merit list where required.
+- [ ] Subjects usually covered: English, Urdu, GK and current affairs, Pakistan Studies, Islamiat (or Ethics where the ad allows), basic maths, analytical ability, subject portion for technical posts.
+- [ ] FAQ: applications are usually an online form on the OTS website plus a test fee.
+- [ ] Hub card: "Open Testing Service" in the CTS / OTS / PTS card (now linked to this page).
+- [ ] Advice figures: 30 minutes a day on English/Urdu, 30–40 MCQs a day, timed tests in the last two weeks.
+- [ ] Removed from the old page (not verified): the "Common OTS test types" list (banking/corporate, health and technical departments, university admissions) and "Most OTS tests use objective MCQs" stated as a rule.
+
+**Empty categories:** `/category/english` has 0 MCQs in the database; the link works but the page stays empty until questions are added.
