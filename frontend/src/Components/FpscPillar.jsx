@@ -323,7 +323,7 @@ export default function FpscPillar() {
               { name: "FPSC Past Papers", path: "/past-papers/fpsc" },
               { name: "Online Tests", path: "/online-tests/fpsc" },
               { name: "Latest Jobs", path: "/jobs" },
-              { name: "Current Affairs", path: "/current-affairs" },
+              { name: "Daily Current Affairs", path: "/current-affairs/daily" },
               { name: "Study Resources", path: "/study-resources" },
             ].map((link) => (
               <Link

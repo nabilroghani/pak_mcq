@@ -36,3 +36,24 @@ Source: `frontend/src/data/fpscMcqsPage.js` (visible content and FAQ JSON-LD). R
 - [ ] DB data quality: 0 MCQs are tagged FPSC. Some DB answers are wrong (e.g. "Which Surah is considered as 1/4 of the Holy Quran?" → stored "Nass"; "Ibn-e-Maja wrote ___ book?" → stored "Kitab al Tafsir"; "FPSC is governed by?" has broken options). Audit the bank.
 - [ ] `/category/english`, `/category/computer-science` and `/category/pak-current-affairs` currently have **0 approved MCQs** in the DB but are linked from the subject grid. Add questions or remove those links.
 - [ ] The `/online-tests/fpsc` link to `/mcqs/fpsc` only exists through the generic pillar/nav. Once the in-progress ResourceHub work lands, confirm it has a descriptive "FPSC MCQs" link.
+
+## /current-affairs/daily
+
+Static text: `frontend/src/data/dailyCurrentAffairsPage.js`. Live list: `frontend/src/lib/dailyCurrentAffairs.js` (route `app/(site)/current-affairs/daily/page.jsx`).
+
+**Data status (checked 10 Dec 2026 against the live API):**
+- [ ] **No current affairs content exists in the database.** All 19 current-affairs categories (`pak-current-affairs`, `world-current-affairs`, `pak-world-affairs-1000-mcqs`, and children such as `current-federal-ministers`, `current-world-leaders`, `current-chief-justices`, …) have 0 approved MCQs, and there are 0 pending ones. Until you add some, the page shows an amber note ("No daily current affairs MCQs have been published here yet. New updates are added regularly.") and falls back to the newest **General Knowledge** MCQs, clearly labelled as GK (max 100, 20 per page).
+- [ ] **The newest item in the whole MCQ bank is 21 July 2026** (about 5 months old). All 12,273 approved MCQs were created 1–21 July 2026. The GK fallback's newest item is **4 July 2026**, so the visible "Last updated" currently reads 4 July 2026 (labelled "newest question added to the bank"). It's honest, but looks stale for a "daily" page. The first pages of the fallback all share that date because the GK bank was bulk-uploaded.
+- [ ] Other dated content is also old: the only quiz ("QUIZ OF THE DAY...") is from 25 Apr 2026 and has 0 MCQs; the only job post is from 25 Apr 2026.
+- [ ] The GK fallback uses the DB's own wording, which has typos and some wrong answers (see the `/mcqs/fpsc` notes). Audit the newest GK items, since they are now shown first.
+- [ ] Set `NEXT_PUBLIC_API_BASE_URL` in the production build environment. Without it the server fetches `http://localhost:5000/api`, and the page shows "could not be loaded".
+
+**Sitemap:**
+- [x] `/current-affairs/daily` is in the sitemap, with `lastModified` = date of the newest item the page lists (added in `app/sitemap.js`, same pattern as `/jobs`). Today that is 4 July 2026 (GK fallback).
+
+**Claims to verify (general, no numbers given):**
+- [ ] Current affairs overlaps with GK and Pakistan Studies in most general recruitment tests.
+- [ ] In CSS and PMS, current affairs is a full written paper.
+- [ ] Organisations named as examples: UN, SCO, OIC, SAARC.
+- [ ] FAQ: the page list refreshes every hour (true for the code: `revalidate = 3600`, data cache 1 h).
+- [ ] FAQ: "half an hour a day is plenty" for most tests (advice, not a fact).

@@ -1,5 +1,6 @@
 import { absoluteUrl } from "@/data/siteConfig";
 import { getPublicSitemapPaths } from "@/seo/getPublicSitemapPaths";
+import { getDailyFeed } from "@/lib/dailyCurrentAffairs";
 import { blogPostList } from "@/data/blogPosts";
 import { examCategoryMap } from "@/data/siteStructure";
 import { redirectSources } from "@/data/redirects.mjs";
@@ -10,6 +11,7 @@ import { redirectSources } from "@/data/redirects.mjs";
  * - blog posts with their dateModified
  * - /category/* pages that have published MCQs (lowercase slugs), lastModified = newest MCQ
  * - /jobs with the newest job date
+ * - /current-affairs/daily with the date of the newest item it lists
  * Excluded: auth/account pages, noindex pages, redirect sources, 404s.
  * The protocol limit is 50,000 URLs; if this list ever passes MAX_URLS, split it with
  * generateSitemaps(). The build logs a warning when that happens.
@@ -71,7 +73,11 @@ async function categoryEntries() {
 }
 
 export default async function sitemap() {
-  const [categories, jobs] = await Promise.all([categoryEntries(), getJson("/jobs/all")]);
+  const [categories, jobs, dailyFeed] = await Promise.all([
+    categoryEntries(),
+    getJson("/jobs/all"),
+    getDailyFeed().catch(() => null),
+  ]);
   const jobDates = Array.isArray(jobs?.data) ? jobs.data.map((j) => j.updatedAt || j.createdAt) : [];
 
   const entries = [
@@ -83,6 +89,7 @@ export default async function sitemap() {
   const byPath = new Map();
   for (const e of entries) {
     if (e.path === "/jobs") e.lastModified = maxDate(jobDates) || e.lastModified;
+    if (e.path === "/current-affairs/daily") e.lastModified = maxDate([dailyFeed?.newest].filter(Boolean)) || e.lastModified;
     byPath.set(e.path, { ...byPath.get(e.path), ...e, lastModified: e.lastModified || byPath.get(e.path)?.lastModified });
   }
 

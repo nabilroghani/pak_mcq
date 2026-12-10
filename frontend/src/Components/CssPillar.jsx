@@ -74,7 +74,7 @@ const quickLinks = [
   { name: "FPSC MCQs", path: "/mcqs/fpsc" },
   { name: "FPSC past papers", path: "/past-papers/fpsc" },
   { name: "FPSC online tests", path: "/online-tests/fpsc" },
-  { name: "Current affairs", path: "/current-affairs" },
+  { name: "Daily current affairs", path: "/current-affairs/daily" },
   { name: "PMS preparation", path: "/government-exams/pms" },
   { name: "Study resources", path: "/study-resources" },
 ];

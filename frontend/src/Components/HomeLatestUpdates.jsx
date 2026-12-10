@@ -82,6 +82,13 @@ export default function HomeLatestUpdates({ jobs = [] }) {
           </ul>
         </div>
       </div>
+      <p className="mt-5 text-sm text-slate-600 leading-relaxed">
+        Revising for a test? Keep up with the news through our{" "}
+        <Link href="/current-affairs/daily" className="font-bold text-[#1565C0] hover:underline">
+          daily current affairs MCQs
+        </Link>
+        , listed newest first with dates.
+      </p>
     </section>
   );
 }

@@ -12,7 +12,10 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Object.keys(currentAffairsPillars).map((topicSlug) => ({ topicSlug }));
+  // /current-affairs/daily has its own route (app/(site)/current-affairs/daily/page.jsx).
+  return Object.keys(currentAffairsPillars)
+    .filter((topicSlug) => topicSlug !== "daily")
+    .map((topicSlug) => ({ topicSlug }));
 }
 
 export async function generateMetadata({ params }) {
