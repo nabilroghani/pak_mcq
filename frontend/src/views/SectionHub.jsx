@@ -6,6 +6,19 @@ import { FaChevronRight, FaArrowRight, FaChevronDown } from "react-icons/fa";
  * Pass a section object from siteStructure.js and optional editorial `content`
  * ({ introTitle, intro[], howTo[], faqs[] }) from data/hubContent.js.
  */
+/** Renders "[anchor](/path)" inside hub intro paragraphs as internal links. */
+const withLinks = (text) =>
+  text.split(/(\[[^\]]+\]\(\/[^)]*\))/g).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
+    return m ? (
+      <Link key={i} href={m[2]} className="font-bold text-[#1565C0] hover:underline">
+        {m[1]}
+      </Link>
+    ) : (
+      part
+    );
+  });
+
 const SectionHub = ({ section, content = {} }) => {
   if (!section) return null;
   const { intro = [], howTo = [], faqs = [] } = content;
@@ -76,7 +89,7 @@ const SectionHub = ({ section, content = {} }) => {
             <h2 className="text-lg md:text-xl font-black text-slate-900 mb-4">{content.introTitle}</h2>
             <div className="space-y-4 text-sm md:text-[15px] text-slate-600 leading-relaxed">
               {intro.map((p) => (
-                <p key={p.slice(0, 40)}>{p}</p>
+                <p key={p.slice(0, 40)}>{withLinks(p)}</p>
               ))}
             </div>
           </section>

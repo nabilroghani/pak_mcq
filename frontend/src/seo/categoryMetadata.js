@@ -1,4 +1,5 @@
 import { buildPageMetadata } from "@/seo/buildPageMetadata";
+import { gkPage } from "@/data/gkCategoryContent";
 
 /** Max length of the page-specific part of the title; the layout appends " | PakLearners" (14 chars). */
 const TITLE_BASE_MAX = 46;
@@ -16,12 +17,10 @@ const n = (count) => count.toLocaleString("en-US");
  * compete with their full parent banks.
  */
 const CATEGORY_META = {
+  // Main GK hub; copy lives in data/gkCategoryContent.js. Page N falls back to "General Knowledge MCQs – Page N".
   "general-knowledge": {
-    title: "General Knowledge MCQs with Answers",
-    description: (t) =>
-      t > 0
-        ? `General Knowledge MCQs with answers: ${n(t)} questions on world, Pakistan, science and events for FPSC, PPSC, KPPSC and NTS tests.`
-        : null,
+    title: gkPage.title,
+    description: (t) => (t > 0 ? gkPage.description(t) : null),
   },
   "general-knowledge-1000-mcqs": {
     title: "General Knowledge 1000 MCQs – Revision Set",

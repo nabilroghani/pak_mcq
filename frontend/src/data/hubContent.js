@@ -398,7 +398,7 @@ export const sectionContent = {
   mcqs: {
     introTitle: "How MCQs on PakLearners Are Organised",
     intro: [
-      "PakLearners MCQs are organised two ways. Exam-wise pages group practice by commission or testing body — FPSC, PPSC, KPPSC, ETEA, NTS, SPSC, BPSC, AJKPSC and MOD — and explain which subjects to focus on for each. Subject banks hold the questions themselves: General Knowledge, Pakistan Studies, Islamic Studies, Everyday Science and more, each with the correct answer under every question.",
+      "PakLearners MCQs are organised two ways. Exam-wise pages group practice by commission or testing body — FPSC, PPSC, KPPSC, ETEA, NTS, SPSC, BPSC, AJKPSC and MOD — and explain which subjects to focus on for each. Subject banks hold the questions themselves: [Pakistan general knowledge MCQs](/category/general-knowledge), Pakistan Studies, Islamic Studies, Everyday Science and more, each with the correct answer under every question.",
       "Start with the exam page for the body you are applying to, then work through the subject banks it points to. Read each set of 20 questions with answers visible, retake it in quiz mode, and keep a list of the questions you miss for weekly revision. When a subject feels solid, add past papers for question style and timed online tests for speed.",
       "Every exam page links to the official website of its commission. Dates, eligibility and syllabus change with each advertisement, so always confirm them there. Each subject bank shows how many questions it holds, so you can plan how many sets to cover each week.",
     ],

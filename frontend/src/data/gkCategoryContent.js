@@ -1,90 +1,145 @@
-/** SEO content and FAQ data for the General Knowledge category page */
+/**
+ * Static text for /category/general-knowledge (the main GK hub).
+ * MCQs, counts and dates come from the database at render time; nothing here states
+ * an office-holder, date or statistic. Factual claims are listed in MANUAL_TODO.md.
+ *
+ * Inline links: [anchor](/path). Bold: **text**.
+ */
 
-export const gkCategoryFaqs = [
+export const gkPage = {
+  path: "/category/general-knowledge",
+  h1: "Pakistan General Knowledge MCQs for Government Jobs",
+  // Layout template appends " | PakLearners" (page 1 total: 59 chars).
+  title: "Pakistan GK MCQs: Free Practice for Govt Jobs",
+  description: (total) =>
+    `Pakistan general knowledge MCQs with answers: ${total.toLocaleString("en-US")} free questions on Pakistan, the world, organisations and science for govt job tests.`,
+  pdfPath: "/downloads/pakistan-gk-mcqs-practice-set.pdf",
+};
+
+/** {count} is replaced with the live number of MCQs. */
+export const gkIntro =
+  "This page gives you {count} general knowledge MCQs with answers, 20 per page, for FPSC, PPSC, KPPSC, NTS and other recruitment tests. It helps anyone preparing for a government job in Pakistan, from matric-level posts to CSS screening. Read the questions with the key shown, then switch to quiz mode and test yourself.";
+
+export const gkSections = [
   {
-    q: "Is General Knowledge the same as Current Affairs?",
-    a: "No, though they overlap. General Knowledge usually refers to broader, more static facts (geography, organizations, historical achievements), while Current Affairs focuses on recent developments and events. Many exams test both, sometimes within the same paper.",
+    id: "what-counts-as-gk",
+    title: "What counts as GK in government tests",
+    blocks: [
+      {
+        type: "p",
+        text: "General knowledge in a government test is not one subject. It is a mix of small areas, and examiners pick a few questions from each:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Pakistan:** geography, history, national symbols and institutions. This overlaps with [Pakistan Studies](/category/pak-study).",
+          "**World geography:** countries, capitals, currencies, rivers, mountains and borders.",
+          "**Organisations:** the UN and its agencies, regional bodies, and where they are based.",
+          "**Awards and sports:** major prizes, tournaments and their governing bodies.",
+          "**Important days:** national and international days.",
+          "**Basic science:** inventions, discoveries and simple facts, close to [everyday science](/category/everyday-science).",
+          "**Current events:** recent national and world news, covered in [daily current affairs](/current-affairs/daily).",
+        ],
+      },
+      {
+        type: "p",
+        text: "You do not need to master every area. You need to cover each one well enough to collect the easy marks, then go deeper where your syllabus points.",
+      },
+    ],
   },
   {
-    q: "Which exams include General Knowledge MCQs?",
-    a: "Most major Pakistani competitive exams — including FPSC, PPSC, KPPSC, and NTS — include General Knowledge in some form, though the exact weightage and topic focus vary by post and advertisement. Always confirm from your specific exam's syllabus.",
+    id: "how-to-study",
+    title: "How to study GK without drowning in facts",
+    blocks: [
+      {
+        type: "ul",
+        items: [
+          "**Pick one subtopic per day.** Monday capitals, Tuesday organisations. Random reading feels busy but leaves little behind.",
+          "**Learn in groups.** Capitals of one region together, UN agencies together. Your memory holds patterns better than single facts.",
+          "**Revise with MCQs the same day.** Read in the morning, test yourself on this page in the evening.",
+          "**Keep a short note of wrong answers.** Five lines a day. Read that notebook every Sunday.",
+          "**Ask whether a fact can change.** A river's length does not change. A minister does. Treat the two differently.",
+          "**Do not cram random lists.** A list of 500 facts in one night is gone by the test date. Steady daily practice works better.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A realistic target: one subtopic a day, 30 to 50 MCQs on it, and ten minutes with your wrong-answer notebook. Keep that up for a month and GK stops feeling endless.",
+      },
+    ],
   },
   {
-    q: "How many General Knowledge questions typically appear in a paper?",
-    a: "This depends entirely on the specific exam and post — some papers dedicate a large portion to General Knowledge, others include only a handful of questions alongside other subjects. Check your official syllabus or past papers for your specific test.",
+    id: "facts-that-change",
+    title: "Facts that change",
+    blocks: [
+      {
+        type: "p",
+        text: "Some GK answers have a shelf life. Office-holders, ministers, heads of organisations, record holders and many statistics change over time. An MCQ that was correct when it was written can be wrong a year later.",
+      },
+      {
+        type: "p",
+        text: "So check the date of any MCQ that names a person in an office or gives a number that can move. Then confirm it from an official website or a trusted newspaper. For people in office, use our [current federal ministers MCQs](/category/current-federal-ministers) and [Pakistan current affairs MCQs](/category/pak-current-affairs) as a starting point, and still verify before the exam.",
+      },
+    ],
   },
   {
-    q: "What's the best way to start preparing General Knowledge from scratch?",
-    a: "Start broad rather than deep — get familiar with major topics (world capitals, key international organizations, well-known achievements) before narrowing into detail. Build the habit of regular, short practice sessions rather than one long study block.",
+    id: "common-mistakes",
+    title: "Common mistakes",
+    blocks: [
+      {
+        type: "ul",
+        items: [
+          "**Memorising answers without understanding.** The same fact can be asked in a different way, and a memorised option does not help then.",
+          "**Using outdated MCQs.** Old question banks still name people who left office years ago.",
+          "**Skipping revision.** Facts you saw once are gone within weeks unless you see them again.",
+          "**Practising only easy topics.** If capitals feel comfortable, spend more time on organisations and awards instead.",
+        ],
+      },
+    ],
   },
   {
-    q: "Do General Knowledge questions repeat across different exams?",
-    a: "Some commonly tested facts (major organizations, well-known geographic details) do reappear across different exams and years, though this isn't guaranteed for every topic. Reviewing past papers for your specific exam is the most reliable way to spot genuine patterns.",
-  },
-  {
-    q: "How is General Knowledge different from Pakistan Studies?",
-    a: "Pakistan Studies focuses specifically on Pakistan's history, constitutional development, and national institutions, usually in more depth and structure. General Knowledge is broader and often international in scope, though the two do overlap on Pakistan-specific facts.",
-  },
-  {
-    q: "Should I prioritize General Knowledge over subject-specific preparation?",
-    a: "Neither should be neglected — the right balance depends on your target post's syllabus and weightage. For general recruitment posts, General Knowledge often carries meaningful weight; for technical or subject-specialist posts, subject-specific knowledge usually matters more. Check your specific advertisement to allocate study time accordingly.",
-  },
-  {
-    q: "Is this page's content official exam material?",
-    a: "No. This page and its MCQs are practice resources compiled by PakLearners for exam preparation, not official content from FPSC, PPSC, KPPSC, or any other commission. Always verify exam-specific requirements from the relevant official source.",
+    id: "where-next",
+    title: "Where to go next",
+    blocks: [
+      {
+        type: "ul",
+        items: [
+          "[General Knowledge (1000) revision set](/category/general-knowledge-1000-mcqs) for the most repeated questions, once it is filled",
+          "[Countries and capitals MCQs](/category/countries-and-capitals)",
+          "[Pakistan Studies MCQs](/category/pak-study), [Islamic Studies MCQs](/category/islamic-studies) and [everyday science MCQs](/category/everyday-science)",
+          "[Pakistan current affairs MCQs](/category/pak-current-affairs) and [daily current affairs](/current-affairs/daily)",
+          "[MCQs by exam](/mcqs), including [FPSC MCQs](/mcqs/fpsc) and [KPPSC MCQs](/mcqs/kppsc)",
+          "[Past papers](/past-papers) and timed [online tests](/online-tests)",
+          "[CSS exam guide](/government-exams/css) and [matric level jobs guide](/government-exams/matric-level-jobs)",
+        ],
+      },
+    ],
   },
 ];
 
-export const gkTopicAreas = [
+/** Visible FAQ. FAQPage JSON-LD uses this exact array. */
+export const gkFaqs = [
   {
-    title: "World Geography",
-    desc: "Countries, capitals, borders, physical features (rivers, mountains, deserts).",
+    q: "Is GK important in government job tests?",
+    a: "Yes. Most written tests for general posts include a general knowledge portion, and many screening tests lean on it heavily. The share differs by post and commission, so check your syllabus. Even a small GK portion is worth preparing, because these marks come quickly once the facts are revised.",
   },
   {
-    title: "International Organizations",
-    desc: "UN bodies, regional alliances, and their roles.",
+    q: "How many GK MCQs should I practise daily?",
+    a: "Start with 30 to 50 a day and check every wrong answer. That is one or two pages here. Once your accuracy is steady, increase the number. Doing 200 quickly without reviewing mistakes teaches far less than 40 done carefully.",
   },
   {
-    title: "Notable Achievements & Records",
-    desc: "World firsts, landmark events, and recognized records.",
+    q: "How do I remember capitals and dates?",
+    a: "Group them. Learn the capitals of one region in a sitting, and link dates to events you already know. Write the ones you miss on a small card and look at it for a minute each day. Repeating a few facts often works better than reading many facts once.",
   },
   {
-    title: "Sports",
-    desc: "Major tournaments, governing bodies, and general sports awareness.",
+    q: "Are these MCQs updated?",
+    a: "The question bank is added to over time, and the page shows when the newest question was added. Individual questions are not re-checked every day, so treat anything about office-holders or figures with care and confirm it from an official or trusted source before your test.",
   },
   {
-    title: "Awards & Honors",
-    desc: "Well-known international and national recognitions.",
-  },
-  {
-    title: "General Science Awareness",
-    desc: "Basic scientific facts relevant to everyday understanding (closely related to, but distinct from, Everyday Science as a subject).",
-  },
-  {
-    title: "Pakistan-Specific GK",
-    desc: "National symbols, institutions, and basic facts, which often overlaps with Pakistan Studies.",
+    q: "Which GK topics should I start with?",
+    a: "Begin with Pakistan basics and world geography, because they come up in almost every paper and do not change often. Move to organisations, awards and important days next. Keep current events as a daily habit alongside, rather than a topic you finish once.",
   },
 ];
 
-export const gkPreparationTips = [
-  {
-    title: "Practice by topic, not randomly",
-    desc: "Working through world geography one session and international organizations the next makes it easier to notice which specific areas you're weak in.",
-  },
-  {
-    title: "Revisit wrong answers, not just right ones",
-    desc: "If you guessed correctly but weren't sure why, treat that as a gap worth closing — exams often phrase the same fact differently than you expect.",
-  },
-  {
-    title: "Pair static GK with Current Affairs",
-    desc: "Some General Knowledge questions overlap with recent developments (award winners, new organizational appointments, and similar). Keeping half an eye on Current Affairs alongside static GK practice covers both angles.",
-  },
-  {
-    title: "Use past papers to calibrate difficulty",
-    desc: "If you're preparing for a specific exam, past papers show you the actual style and depth expected — useful context that a general MCQ bank alone can't give you.",
-  },
-  {
-    title: "Don't neglect it in favor of 'bigger' subjects",
-    desc: "Because General Knowledge feels open-ended, some candidates deprioritize it. In practice, it often carries similar weightage to more clearly bounded subjects, so it deserves proportional study time.",
-  },
-];
+export const gkDisclaimer =
+  "PakLearners is a study aid, not an official exam source. Some GK facts change over time, so verify important facts, especially office-holders and figures, from official or trusted sources.";

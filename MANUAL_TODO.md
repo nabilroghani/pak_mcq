@@ -304,3 +304,35 @@ Static text: `data/studyResources/examTips.js`. PDF: `public/downloads/exam-day-
 - **Real tips items in the database: 0.** Listed: KPPSC preparation, OTS, FPSC MCQs and daily current affairs pages, 2 practice-method blog posts and this page's checklist PDF: 7 items.
 - **Claims (general, no exam-specific rules):** negative marking is mentioned only as "if the paper has negative marking"; the reporting time and allowed items come from the roll number slip.
 - **Outdated:** `fpsc-written-test-october-2026-preparation-guide` refers to a past test date.
+
+## /category/general-knowledge
+
+Static text: `data/gkCategoryContent.js`, rendered by `Components/GkCategoryContent.jsx`. PDF: `public/downloads/pakistan-gk-mcqs-practice-set.pdf` (100 MCQs from the bank with an answer key; time-sensitive questions and questions with a broken key were left out). Decision kept from SEO_FIX_PLAN.md: this is the main GK hub; `/category/general-knowledge-1000-mcqs` stays a separate noindex revision set (0 MCQs).
+
+- **MCQs:** 3,404 in the database, all tagged `general-knowledge` (none in the 13 GK subtopic categories, no topic tags). 20 rendered per page, 171 pages. All `createdAt` dates are 4 Jul 2026, which is the visible "Last updated". The 13 empty subtopic links were removed from the GK page; add a "Browse by topic" block once MCQs are moved into those subcategories.
+- **38 MCQs whose stored answer matches none of their options** (the page shows no answer for these). Most are Excel date serials (e.g. 46102 = 21 Mar) or numbers without commas / percentages as decimals. Fix `correctAnswer` in the DB: #50, #134, #264, #362, #373, #516, #661, #737, #790, #957, #966, #1170, #1173, #1238, #1547, #1571, #1636, #1676, #1738, #1826, #1909, #1974, #2052, #2099, #2213, #2221, #2355, #2541, #2665, #2879, #2884, #3100, #3115, #3135, #3267, #3302, #3346, #3365 (#N = position in the bank; page = ceil(N/20)).
+- **Look outdated (office-holders, dates, statistics), check and update or delete:**
+  - #111 "Current Director General of International Organization of Migration"
+  - #892 and #3173 "Current UN Secretary-General belongs to"
+  - #1271 "Dean Barrow is the prime minister of"
+  - #2121 "The current senior-most parliamentarian in Pakistan" (answer also misspelt)
+  - #3196 "How many seats presently FATA has in National Assembly" (FATA was merged into KP)
+  - #2702 "NATO Summit 2025 will be held in"
+  - #766 and #1579 "how many Pakistanis / Muslims in British Parliament"
+  - #846 and #925 "the recent leap year"
+  - #783 "recently rolled out the first hydrogen train", #60 "recently new continent", #2393 "recently UNGA session" (question text has "2107")
+  - #3150 "currently largest number of tigers", #3274 "presently members of NAM", #3305 "Muslim countries in G20", #1238 "share of world trade carried by ships"
+  - About 377 questions mention words like president, minister, chairman, population, record or a year; review them in batches.
+- **14 duplicate questions** in the bank; remove the extra copies.
+- **10 page-1 MCQs to verify manually** (page 1 is the most visible):
+  1. #2 Pakistan officially joined the UN on → 30 September 1947
+  2. #3 District of Kalabagh Dam → Mianwali
+  3. #7 Georgia, Uzbekistan and Turkmenistan joined the UN in → 1992
+  4. #8 First Winter Olympics (1924) held in → France
+  5. #9 First Asma Jahangir scholarship given to → Sana Gul
+  6. #10 Country with the longest national anthem → Greece
+  7. #13 Green Park is located in → England (ambiguous: there is also a Green Park in Delhi)
+  8. #14 First democratically elected female president in Africa → Liberia
+  9. #19 World's highest lake → Lake Titicaca (usually "highest navigable lake"; wording may need fixing)
+  10. #20 How many vowels does Arabic have → 3
+- **Claims in static text (general, no figures):** office-holders, ministers and statistics change over time; "Most written tests for general posts include a general knowledge portion".

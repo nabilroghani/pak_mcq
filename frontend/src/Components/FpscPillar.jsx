@@ -125,6 +125,7 @@ const syllabusItems = [
   {
     title: "General Knowledge",
     text: "Covers geography, international organizations, notable achievements, and general awareness topics. Preparation strategy: build broad, consistent familiarity through regular MCQs practice rather than last-minute cramming, since this subject rewards accumulated exposure over time.",
+    link: { href: "/category/general-knowledge", label: "Practise Pakistan general knowledge MCQs" },
   },
   {
     title: "Pakistan Affairs",
@@ -661,6 +662,11 @@ export default function FpscPillar() {
               <article key={item.title} className="rounded-xl border border-slate-100 bg-slate-50/70 p-4">
                 <h3 className="text-base font-black text-slate-900 mb-2">{item.title}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{item.text}</p>
+                {item.link ? (
+                  <Link href={item.link.href} className="inline-block mt-2 text-sm font-bold text-[#1565C0] hover:underline">
+                    {item.link.label} →
+                  </Link>
+                ) : null}
               </article>
             ))}
           </div>
