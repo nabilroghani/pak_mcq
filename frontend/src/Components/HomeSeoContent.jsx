@@ -224,6 +224,13 @@ const HomeSeoContent = () => {
           </Link>
         </div>
         <p className="mt-6 text-sm text-slate-600 max-w-3xl leading-relaxed">
+          Applying to KPPSC? Check the{" "}
+          <Link href="/government-exams/kppsc/eligibility" className="font-bold text-[#1565C0] hover:underline">
+            KPPSC eligibility criteria
+          </Link>{" "}
+          for your post before you apply.
+        </p>
+        <p className="mt-6 text-sm text-slate-600 max-w-3xl leading-relaxed">
           The approach that works best: know the syllabus, practice topic-wise MCQs, attempt timed online tests, and
           review past papers for recurring patterns. Our{" "}
           <Link href="/government-exams/fpsc" className="font-bold text-[#1565C0] hover:underline">

@@ -319,7 +319,12 @@ export default function KppscExamPrepContent() {
             <p>
               Strong KPPSC prep usually layers four things: the official syllabus for your post, past
               papers for realism, MCQs for subject depth, and timed mocks for exam behaviour. Use them
-              in that order rather than jumping straight to mock tests.
+              in that order rather than jumping straight to mock tests. Not sure you qualify for a post?
+              Check the{" "}
+              <Link href="/government-exams/kppsc/eligibility" className="font-bold text-[#1565C0] hover:underline">
+                KPPSC eligibility criteria
+              </Link>{" "}
+              before you start.
             </p>
           </Prose>
 

@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
   return Object.keys(kppscSubPages)
-    .filter((topic) => !["syllabus", "past-papers", "mcqs", "jobs", "test-schedule"].includes(topic))
+    .filter((topic) => !["syllabus", "past-papers", "mcqs", "jobs", "test-schedule", "eligibility", "preparation"].includes(topic))
     .map((topic) => ({ topic }));
 }
 

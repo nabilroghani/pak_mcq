@@ -58,6 +58,7 @@ export default async function Page() {
               { name: "Online tests", path: "/online-tests", note: "Timed practice tests" },
               { name: "Current affairs", path: "/current-affairs", note: "Pakistan and world updates" },
               { name: "Matric level jobs guide", path: "/government-exams/matric-level-jobs", note: "Posts and tests for 10th class candidates" },
+              { name: "KPPSC eligibility guide", path: "/government-exams/kppsc/eligibility", note: "Check qualification, age and domicile" },
             ]}
           />
         </Card>
