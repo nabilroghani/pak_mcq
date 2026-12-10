@@ -170,5 +170,16 @@ export const dailyCaFaqs = [
   },
 ];
 
+/** Weekly notes sheet (same as the printable sheet in the PDF study plan). */
+export const dailyCaNotesSheet = {
+  id: "notes-sheet",
+  title: "Weekly Current Affairs Notes Sheet",
+  intro: "Copy this sheet into your notebook or print it from the PDF. Fill one row a day, then use the Sunday line for your weekly MCQ revision.",
+  columns: ["Day", "Pakistan", "International", "Economy", "Sports", "Appointments", "Awards", "Science & Tech"],
+  days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  weekLabel: "Week of: ____________",
+  footer: "Sunday revision: MCQs solved ____ · Wrong answers ____ · Topics to revisit: ____________",
+};
+
 export const dailyCaDisclaimer =
   "PakLearners is a study aid, not a news agency or an official commission website. Questions are prepared for exam practice. Before a test, verify important facts such as names, posts and dates from official websites or trusted news sources.";

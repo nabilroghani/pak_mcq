@@ -9,6 +9,7 @@ import {
   dailyCaSections,
   dailyCaFaqs,
   dailyCaDisclaimer,
+  dailyCaNotesSheet,
 } from "@/data/dailyCurrentAffairsPage";
 import { formatDate } from "@/lib/dailyCurrentAffairs";
 
@@ -193,6 +194,7 @@ export default function DailyCurrentAffairsContent({ feed, page }) {
     { id: "latest", title: listTitle },
     ...dailyCaSections.map((s) => ({ id: s.id, title: s.title })),
     { id: "faq", title: "Daily current affairs FAQs" },
+    { id: dailyCaNotesSheet.id, title: dailyCaNotesSheet.title },
   ];
 
   return (
@@ -329,6 +331,41 @@ export default function DailyCurrentAffairsContent({ feed, page }) {
               </details>
             ))}
           </div>
+        </section>
+
+        <section
+          id={dailyCaNotesSheet.id}
+          className="bg-white rounded-2xl border border-slate-100 p-6 md:p-8 shadow-sm scroll-mt-24"
+        >
+          <h2 className="text-xl md:text-2xl font-black text-slate-900 mb-3">{dailyCaNotesSheet.title}</h2>
+          <p className="text-sm md:text-[15px] text-slate-600 leading-relaxed mb-4">{dailyCaNotesSheet.intro}</p>
+          <p className="text-sm font-bold text-slate-800 mb-3">{dailyCaNotesSheet.weekLabel}</p>
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full min-w-[640px] text-xs md:text-sm border-collapse">
+              <thead className="bg-slate-50">
+                <tr>
+                  {dailyCaNotesSheet.columns.map((c) => (
+                    <th key={c} scope="col" className="border-b border-slate-200 px-3 py-2.5 text-left font-black text-slate-800">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {dailyCaNotesSheet.days.map((d) => (
+                  <tr key={d} className="even:bg-slate-50/60">
+                    <th scope="row" className="border-t border-slate-100 px-3 py-4 text-left font-bold text-slate-700">
+                      {d}
+                    </th>
+                    {dailyCaNotesSheet.columns.slice(1).map((c) => (
+                      <td key={c} className="border-t border-l border-slate-100 px-3 py-4" />
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-slate-600 mt-4">{dailyCaNotesSheet.footer}</p>
         </section>
 
         <section
