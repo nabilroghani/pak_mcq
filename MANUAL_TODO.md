@@ -186,8 +186,9 @@ Things code cannot do, and claims to check. Each item says where it is used.
 - [ ] After deploy, submit `https://paklearners.com/sitemap.xml` in Google Search Console.
 
 **Official websites linked from exam hubs (`src/lib/hubData.js` → `OFFICIAL_SITES`) — confirm each URL opens:**
-- [ ] fpsc.gov.pk · ppsc.gop.pk · kppsc.gov.pk · etea.edu.pk · nts.org.pk · spsc.gov.pk · bpsc.gov.pk ·
-      ajkpsc.gov.pk · ots.org.pk · mod.gov.pk
+- [ ] fpsc.gov.pk · etea.edu.pk · nts.org.pk · ajkpsc.gov.pk · mod.gov.pk (not yet checked)
+- [x] ppsc.gop.pk · kppsc.gov.pk · spsc.gov.pk · bpsc.gob.pk · ots.org.pk (checked by the content session; BPSC was
+      corrected from the non-resolving bpsc.gov.pk)
 
 **Commission descriptions used in hub intros (`src/data/hubContent.js` → `PROFILES`, `FOCUS`) — quick check:**
 - [ ] FPSC: recruits for federal ministries, departments and attached organisations; conducts CSS.
@@ -202,10 +203,12 @@ Things code cannot do, and claims to check. Each item says where it is used.
 **Existing copy that makes claims (not written in this fix, flagged for review):**
 - [ ] `/about`: says MCQs cover "physics, chemistry, biology … computer science" — those categories have 0 MCQs today.
 - [ ] `/government-exams/kppsc/eligibility` hero intro (old `kppscSubPages.js` copy, used only if the new static page is removed).
+- [x] The `extraSections`/`faqs` mentioned in the two KPPSC notes above were removed from `kppscSubPages.js` before
+      commit, so there is nothing to merge.
 
 **Database / content gaps (live API, 10 Dec 2026):**
-- [ ] Only 6 of 116 categories have MCQs (general-knowledge 3,404; islamic-studies 2,151; pak-study 2,086;
-      everyday-science 2,000; plus the two duplicate "1000" sets now redirected). English, Urdu, Computer Science,
+- [ ] Only four subject banks have MCQs (general-knowledge 3,404; islamic-studies 2,151; pak-study 2,086;
+      everyday-science 2,000), plus the three duplicate "1000" sets that now redirect to them. English, Urdu, Computer Science,
       Maths, Biology, Chemistry, Physics, Pakistan/World Current Affairs and the other "(1000)" collections are
       empty → their pages are live but `noindex` and absent from the sitemap until questions are added.
 - [ ] Duplicate DB categories `pak-study-1000-mcqs`, `pakstudy-1000-mcqs`, `islamic-study-1000-mcqs` now 301 to the
