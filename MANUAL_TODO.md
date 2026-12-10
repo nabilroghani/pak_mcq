@@ -21,3 +21,18 @@ After editing `cssGuide.js`, regenerate `frontend/public/downloads/css-exam-in-p
 - [ ] Linked blog post `/blog/css-mpt-2027-date-format-preparation-guide` says MPT 2027 was held on 10 Oct 2026. That date has now passed, so update the blog when the CSS 2028 MPT notice is out.
 - [ ] Article `datePublished` set to 2026-08-20 (date the page was first committed to git); change it if the real publish date is different.
 - [ ] Removed from the old FAQ (unverified): "age limit typically between 21 and 30 years" and "second-division Bachelor's degree". The same claim still appears in `GovernmentExamsPillar.jsx` (CSS card eligibility), so verify it there or soften it.
+
+## /mcqs/fpsc
+
+Source: `frontend/src/data/fpscMcqsPage.js` (visible content and FAQ JSON-LD). Route: `frontend/src/app/(site)/mcqs/fpsc/page.jsx`.
+
+- [ ] Most general FPSC recruitment tests draw on: general knowledge, Pakistan Studies, Islamic Studies, current affairs, English, everyday science, and computer basics for IT-related posts.
+- [ ] Many FPSC posts have a job-specific subject part (e.g. accounts, law, engineering).
+- [ ] Subjects, number of questions and marks are set per post in each FPSC advertisement (page gives no numbers).
+- [ ] FAQ: all MCQs, subject banks and sample questions on the page are free to use.
+- [ ] FAQ / disclaimer: these are practice MCQs from the PakLearners bank, not official or leaked FPSC questions.
+- [ ] Sample MCQs: 10 real items copied from the DB (`/api/mcqs/all`, approved, pulled 10 Dec 2026). MongoDB `_id`s are in the data file. I checked the answers myself (Singapore → Malaysia, Red Sea → Arabia and Africa, Amnesty HQ → London, KP old name → NWFP, Quaid-e-Azam Solar Park → Bahawalpur, Nili-Ravi → Buffalo, Badr → 2 AH, 2nd Islamic month → Safar, ozone → ultraviolet, photoreceptors → retina). Please re-check them.
+- [ ] Sample MCQ wording is the DB's own text (only whitespace normalised). It has minor grammar issues ("Red sea is between?", "Situated in which City?"). Fix the wording in the DB if you want, then update the data file.
+- [ ] DB data quality: 0 MCQs are tagged FPSC. Some DB answers are wrong (e.g. "Which Surah is considered as 1/4 of the Holy Quran?" → stored "Nass"; "Ibn-e-Maja wrote ___ book?" → stored "Kitab al Tafsir"; "FPSC is governed by?" has broken options). Audit the bank.
+- [ ] `/category/english`, `/category/computer-science` and `/category/pak-current-affairs` currently have **0 approved MCQs** in the DB but are linked from the subject grid. Add questions or remove those links.
+- [ ] The `/online-tests/fpsc` link to `/mcqs/fpsc` only exists through the generic pillar/nav. Once the in-progress ResourceHub work lands, confirm it has a descriptive "FPSC MCQs" link.

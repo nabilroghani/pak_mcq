@@ -5,7 +5,10 @@ import { mcqExamPillars } from "@/data/siteStructure";
 import { modMcqsFaqs } from "@/data/modMcqsFaqs";
 
 export function generateStaticParams() {
-  return Object.keys(mcqExamPillars).map((examSlug) => ({ examSlug }));
+  // /mcqs/fpsc has its own static route (app/(site)/mcqs/fpsc/page.jsx).
+  return Object.keys(mcqExamPillars)
+    .filter((examSlug) => examSlug !== "fpsc")
+    .map((examSlug) => ({ examSlug }));
 }
 
 export async function generateMetadata({ params }) {

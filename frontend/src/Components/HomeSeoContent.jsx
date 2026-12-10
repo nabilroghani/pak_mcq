@@ -224,7 +224,11 @@ const HomeSeoContent = () => {
           <Link href="/government-exams/fpsc" className="font-bold text-[#1565C0] hover:underline">
             FPSC Preparation
           </Link>{" "}
-          hub is built around that method.
+          hub is built around that method, and you can start right away with subject-wise{" "}
+          <Link href="/mcqs/fpsc" className="font-bold text-[#1565C0] hover:underline">
+            FPSC MCQs with answers
+          </Link>
+          .
         </p>
       </Section>
 
