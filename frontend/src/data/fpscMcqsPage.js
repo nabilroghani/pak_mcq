@@ -15,6 +15,7 @@ export const fpscMcqsMeta = {
     "Free FPSC MCQs with answers in GK, Pakistan Studies, Islamiat, everyday science and English, plus practice tips and links to FPSC past papers and tests.",
   dateModified: "2026-12-10",
   dateModifiedLabel: "10 December 2026",
+  pdfPath: "/downloads/fpsc-mcqs-practice-guide.pdf",
 };
 
 export const fpscMcqsIntro = [

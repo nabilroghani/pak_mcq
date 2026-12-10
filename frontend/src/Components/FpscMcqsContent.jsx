@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaArrowLeft, FaArrowRight, FaCheck, FaChevronDown } from "react-icons/fa";
+import { FaArrowLeft, FaArrowRight, FaCheck, FaChevronDown, FaFilePdf } from "react-icons/fa";
 import Breadcrumbs from "@/Components/Breadcrumbs";
 import {
   fpscMcqsMeta,
@@ -194,6 +194,13 @@ export default function FpscMcqsContent() {
           ))}
           <div className="flex flex-wrap gap-3">
             <a
+              href={fpscMcqsMeta.pdfPath}
+              download
+              className="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-bold px-5 py-3 rounded-xl hover:bg-orange-600"
+            >
+              <FaFilePdf size={13} aria-hidden="true" /> Download FPSC MCQs (PDF)
+            </a>
+            <a
               href="#sample-mcqs"
               className="inline-flex items-center gap-2 bg-white text-[#1565C0] text-sm font-bold px-5 py-3 rounded-xl hover:bg-blue-50"
             >
@@ -267,6 +274,25 @@ export default function FpscMcqsContent() {
               </details>
             ))}
           </div>
+        </section>
+
+        <section
+          id="download"
+          className="bg-blue-50 rounded-2xl border border-blue-100 p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div>
+            <p className="text-base font-black text-slate-900">Practise offline with the PDF</p>
+            <p className="text-sm text-slate-600">
+              Download this page with all 10 sample MCQs and an answer key at the end. Free to print.
+            </p>
+          </div>
+          <a
+            href={fpscMcqsMeta.pdfPath}
+            download
+            className="inline-flex items-center justify-center gap-2 bg-[#1565C0] text-white text-sm font-bold px-5 py-3 rounded-xl hover:bg-[#0d47a1] shrink-0"
+          >
+            <FaFilePdf size={13} aria-hidden="true" /> Download PDF
+          </a>
         </section>
 
         <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900 leading-relaxed">
