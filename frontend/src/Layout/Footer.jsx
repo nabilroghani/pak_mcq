@@ -5,8 +5,6 @@ import logo from "../assets/logo.webp";
 import Link from "next/link";
 import {
   FaFacebookF,
-  FaTwitter,
-  FaInstagram,
   FaWhatsapp,
   FaEnvelope,
   FaPhoneAlt,
@@ -17,10 +15,16 @@ import { imgSrc } from "../utils/imgSrc";
 
 const Footer = () => {
   const socialLinks = [
-    { icon: FaFacebookF, url: "https://www.facebook.com/share/18P9BbsVuz/" },
-    { icon: FaTwitter, url: "#" },
-    { icon: FaInstagram, url: "#" },
-    { icon: FaWhatsapp, url: siteConfig.whatsappChannel },
+    {
+      icon: FaFacebookF,
+      url: "https://www.facebook.com/share/18P9BbsVuz/",
+      label: "PakLearners on Facebook",
+    },
+    {
+      icon: FaWhatsapp,
+      url: siteConfig.whatsappChannel,
+      label: "PakLearners WhatsApp channel",
+    },
   ];
 
   return (
@@ -28,10 +32,12 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div className="space-y-6 text-center md:text-left">
-            <Link href="/">
+            <Link href="/" aria-label="PakLearners home">
               <img
                 src={imgSrc(logo) || "/images/logo.webp"}
-                alt="Pak Learners Logo"
+                alt="PakLearners logo"
+                width={typeof logo === "object" ? logo.width : 500}
+                height={typeof logo === "object" ? logo.height : 500}
                 className="w-48 h-auto object-contain brightness-0 invert mx-auto md:mx-0"
               />
             </Link>
@@ -42,10 +48,11 @@ const Footer = () => {
             <div className="flex justify-center md:justify-start gap-4">
               {socialLinks.map((social, i) => (
                 <a
-                  key={i}
+                  key={social.label}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={social.label}
                   className="w-10 h-10 bg-white/10 hover:bg-white hover:text-blue-600 rounded-xl flex items-center justify-center transition-all group"
                 >
                   <social.icon className="group-hover:scale-110 text-lg" />

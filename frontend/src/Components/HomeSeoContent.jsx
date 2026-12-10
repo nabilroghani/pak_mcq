@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import {
   FaChevronDown,
@@ -12,6 +9,7 @@ import {
   FaShieldAlt,
   FaArrowRight,
 } from "react-icons/fa";
+import { homeFaqs } from "@/data/homeFaqs";
 
 const exams = [
   {
@@ -44,7 +42,7 @@ const exams = [
 const mcqSubjects = [
   { name: "General Knowledge", path: "/category/general-knowledge", note: "Geography, world affairs, dates & orgs" },
   { name: "Pakistan Studies", path: "/category/pak-study", note: "History, constitution, geography" },
-  { name: "Current Affairs", path: "/category/Pak-Current-Affairs", note: "National & international updates" },
+  { name: "Current Affairs", path: "/category/pak-current-affairs", note: "National & international updates" },
   { name: "Islamic Studies", path: "/category/islamic-studies", note: "Seerah, basics & history" },
   { name: "Computer", path: "/category/computer", note: "Digital literacy for offices" },
   { name: "English", path: "/category/english", note: "Grammar, vocab & comprehension" },
@@ -66,69 +64,6 @@ const roadmap = [
   { step: "4", title: "Attempt Online Tests", text: "Timed tests for speed, pressure and weak-area spotting." },
   { step: "5", title: "Analyze Mistakes", text: "Review wrong answers — patterns matter more than the score." },
   { step: "6", title: "Revise Past Papers", text: "Final days: past papers reinforce what is most likely to reappear." },
-];
-
-const faqs = [
-  {
-    q: "How can I prepare for government jobs in Pakistan?",
-    a: "Start by identifying your exam body — FPSC, PPSC, KPPSC, ETEA or NTS. Build a foundation in general knowledge, Pakistan Studies, current affairs, Islamic Studies and English. Combine regular MCQs with solved past papers, and use timed online tests before exam day. Consistency beats last-minute cramming.",
-  },
-  {
-    q: "How can I prepare for FPSC exams?",
-    a: "First understand the syllabus for your post. Then practice MCQs in GK, current affairs, Pakistan Studies and English, and review solved past papers for FPSC-style phrasing. Timed tests in the final weeks convert knowledge into exam-day speed.",
-  },
-  {
-    q: "What subjects are covered in PPSC MCQs?",
-    a: "PPSC MCQs generally cover GK, Pakistan Studies, Islamic Studies, current affairs and basic English, plus post-specific technical topics. Exact mix varies by post — past papers show how PPSC typically frames questions.",
-  },
-  {
-    q: "How should I prepare for KPPSC exams?",
-    a: "Combine GK and current affairs with KP-focused general knowledge. Also practice Pakistan Studies and Islamic Studies. Solved past papers help you learn KPPSC’s style compared with other provincial commissions.",
-  },
-  {
-    q: "What is the best way to prepare for ETEA tests?",
-    a: "ETEA is often time-pressured. Pair topic-wise MCQs with timed online tests that simulate the format, and review past papers for difficulty and question style.",
-  },
-  {
-    q: "Are NTS MCQs the same for every department?",
-    a: "No — content varies by hiring body. Most NTS tests still share GK, analytical ability and English, with technical questions added per post. Confirm your pattern, then strengthen the common core.",
-  },
-  {
-    q: "Are online MCQ tests helpful for exam preparation?",
-    a: "Yes. Timed tests simulate real conditions, build pacing, and show weak subjects early so revision becomes targeted instead of random.",
-  },
-  {
-    q: "Why are past papers important for competitive exams?",
-    a: "They reveal phrasing, repeated topics and realistic difficulty that a syllabus alone cannot show. Reviewing several years of papers helps you calibrate preparation for FPSC, PPSC, KPPSC, ETEA or NTS.",
-  },
-  {
-    q: "How can I improve my general knowledge for competitive exams?",
-    a: "Use structured MCQs on geography, organizations, sports and awareness topics that appear across major commissions. Past papers show which GK themes each body repeats.",
-  },
-  {
-    q: "How should I prepare for current affairs MCQs?",
-    a: "Treat current affairs as ongoing practice with recently updated MCQs — not a one-time review of outdated material. Pair MCQs with a light review of major recent news.",
-  },
-  {
-    q: "What is the best website for MCQs preparation in Pakistan?",
-    a: "It depends on your goal. For FPSC, PPSC, KPPSC, ETEA or NTS, a platform organized by exam body — with subject MCQs, updated current affairs and past papers — is more efficient than general education sites.",
-  },
-  {
-    q: "How many hours should I study for government exams?",
-    a: "It depends on your level and timeline. Consistent daily study — even two to three focused hours — usually beats irregular long sessions. Add more timed tests in the final weeks.",
-  },
-  {
-    q: "Which subjects are most important for government job tests?",
-    a: "Across FPSC, PPSC, KPPSC and NTS, six subjects appear often: General Knowledge, Pakistan Studies, Current Affairs, Islamic Studies, Computer basics and English. Technical posts add specialized content on top of this core.",
-  },
-  {
-    q: "Where can I find solved past papers with answers?",
-    a: "Use organized government-exam platforms that keep papers by body, year and post category. Prefer updated, clearly labeled collections over incomplete dumps.",
-  },
-  {
-    q: "How can PakLearners help in my exam preparation?",
-    a: "PakLearners focuses on subject-wise MCQs, past papers and online tests for FPSC, PPSC, KPPSC, ETEA and NTS — not Matric/Intermediate clutter. You get exam-pattern resources and timed practice in one place.",
-  },
 ];
 
 const CtaButtons = ({ primary, secondary }) => (
@@ -159,8 +94,6 @@ const Section = ({ children, className = "", id }) => (
 );
 
 const HomeSeoContent = () => {
-  const [openFaq, setOpenFaq] = useState(0);
-
   return (
     <div className="bg-white text-slate-800">
       {/* SEO Hero copy under banner */}
@@ -317,7 +250,7 @@ const HomeSeoContent = () => {
             </Link>
           ))}
         </div>
-        <p className="mt-5 text-sm text-slate-600">
+        <p className="mt-5 text-sm text-slate-600 leading-relaxed">
           Start with{" "}
           <Link href="/category/general-knowledge" className="font-bold text-[#1565C0] hover:underline">
             General Knowledge MCQs
@@ -326,7 +259,23 @@ const HomeSeoContent = () => {
           <Link href="/category/pak-study" className="font-bold text-[#1565C0] hover:underline">
             Pakistan Studies MCQs
           </Link>
-          .
+          . Then practise{" "}
+          <Link href="/category/pak-current-affairs" className="font-bold text-[#1565C0] hover:underline">
+            Pakistan Current Affairs MCQs
+          </Link>
+          ,{" "}
+          <Link href="/category/islamic-studies" className="font-bold text-[#1565C0] hover:underline">
+            Islamic Studies MCQs for competitive exams
+          </Link>
+          ,{" "}
+          <Link href="/category/computer" className="font-bold text-[#1565C0] hover:underline">
+            basic Computer MCQs
+          </Link>{" "}
+          and{" "}
+          <Link href="/category/english" className="font-bold text-[#1565C0] hover:underline">
+            English grammar and vocabulary MCQs
+          </Link>
+          . These six subjects appear together on most FPSC, PPSC, KPPSC and NTS papers.
         </p>
         <div className="mt-8 p-6 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
@@ -536,34 +485,24 @@ const HomeSeoContent = () => {
       <Section className="!pt-0">
         <h2 className="text-xl md:text-2xl font-black text-slate-900 mb-6">Frequently Asked Questions</h2>
         <div className="max-w-3xl space-y-2">
-          {faqs.map((faq, i) => {
-            const open = openFaq === i;
-            return (
-              <div
-                key={faq.q}
-                className={`border rounded-xl overflow-hidden transition-colors ${
-                  open ? "border-[#1565C0] bg-blue-50/40" : "border-slate-100 bg-white"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(open ? -1 : i)}
-                  className="w-full flex items-center justify-between gap-4 text-left px-4 py-4"
-                >
-                  <span className="text-sm font-bold text-slate-900">{faq.q}</span>
-                  <FaChevronDown
-                    size={12}
-                    className={`text-slate-400 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
-                  />
-                </button>
-                {open && (
-                  <div className="px-4 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                    {faq.a}
-                  </div>
-                )}
+          {homeFaqs.map((faq, i) => (
+            <details
+              key={faq.q}
+              className="group border rounded-xl overflow-hidden border-slate-100 bg-white open:border-[#1565C0] open:bg-blue-50/40"
+              {...(i === 0 ? { open: true } : {})}
+            >
+              <summary className="w-full flex items-center justify-between gap-4 text-left px-4 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <span className="text-sm font-bold text-slate-900">{faq.q}</span>
+                <FaChevronDown
+                  size={12}
+                  className="text-slate-400 shrink-0 transition-transform group-open:rotate-180"
+                />
+              </summary>
+              <div className="px-4 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                {faq.a}
               </div>
-            );
-          })}
+            </details>
+          ))}
         </div>
       </Section>
     </div>

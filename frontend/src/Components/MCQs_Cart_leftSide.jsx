@@ -223,9 +223,11 @@ export default function MCQs_Cart_leftSide({
   quizMode: externalQuizMode,
   setQuizMode: externalSetQuizMode,
   hideModeBar = false,
+  initialMcqs,
 }) {
-  const [mcqs, setMcqs] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const hasInitial = Array.isArray(initialMcqs);
+  const [mcqs, setMcqs] = useState(hasInitial ? initialMcqs : []);
+  const [loading, setLoading] = useState(!hasInitial);
   const [currentPage, setCurrentPage] = useState(1);
   const [activeCommentId, setActiveCommentId] = useState(null);
   const [internalQuizMode, setInternalQuizMode] = useState(false);
@@ -259,7 +261,7 @@ export default function MCQs_Cart_leftSide({
   useEffect(() => {
     const fetchMCQs = async () => {
       try {
-        setLoading(true);
+        if (!hasInitial) setLoading(true);
         setFetchError("");
         const params = {};
 
@@ -274,14 +276,16 @@ export default function MCQs_Cart_leftSide({
         }
       } catch (err) {
         console.error(err);
-        setFetchError("Could not load MCQs. Make sure the backend server is running.");
-        setMcqs([]);
+        if (!hasInitial) {
+          setFetchError("Could not load MCQs. Make sure the backend server is running.");
+          setMcqs([]);
+        }
       } finally {
         setLoading(false);
       }
     };
     fetchMCQs();
-  }, [categoryName, categorySlug, categoryKey, searchQuery]);
+  }, [categoryName, categorySlug, categoryKey, searchQuery, hasInitial]);
 
   const handleOptionClick = (mcqId, label) => {
     if (!quizMode || userAnswers[mcqId]) return;

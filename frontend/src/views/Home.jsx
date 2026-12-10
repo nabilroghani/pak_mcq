@@ -1,21 +1,37 @@
-"use client";
-
-import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 import MCQS_cart from "../Components/MCQS_cart";
 import HomeSeoContent from "../Components/HomeSeoContent";
-import Link from "next/link";
+import HomeLatestUpdates from "../Components/HomeLatestUpdates";
 import WhatsappBtn from "../Components/WhatsappBtn";
 
-export default function Home() {
+const importantMcqs = [
+  { name: "Pak Study (1000) MCQs", path: "/category/pak-study-1000-mcqs" },
+  { name: "General Knowledge (1000) MCQs", path: "/category/general-knowledge-1000-mcqs" },
+  { name: "Everyday Science Important MCQs", path: "/category/everyday-science-important-1000-mcqs" },
+  { name: "Islamic Study (1000) MCQs", path: "/category/islamic-study-1000-mcqs" },
+  { name: "Pak & World Affairs (1000) MCQs", path: "/category/pak-world-affairs-1000-mcqs" },
+  { name: "Computer Science (1000) MCQs", path: "/category/computer-science-1000-mcqs" },
+];
+
+export default function Home({
+  subCategories = [],
+  subjectTree = [],
+  categoriesLabel = "",
+  jobs = [],
+  initialMcqs = [],
+}) {
   return (
     <div className="min-h-screen bg-gray-50/30 pb-10">
       <div className="max-w-7xl mx-auto px-0 pt-0">
-        {/* Hero banner */}
         <div className="w-full mb-2 px-0 md:px-0 -mt-3 md:mt-0">
           <div className="relative overflow-hidden shadow-lg border-b-4 border-emerald-600 rounded-none md:rounded-[2rem] bg-white group">
-            <img
+            <Image
               src="/images/home1.png"
-              alt="FPSC PPSC KPPSC government jobs preparation Pakistan"
+              alt="Young professionals and uniformed officers standing in front of Faisal Mosque, with the Pakistan flag behind them."
+              width={1200}
+              height={400}
+              priority
               className="w-full h-auto min-h-[140px] aspect-[16/7] sm:h-[200px] md:h-[280px] lg:h-[320px] object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
@@ -29,18 +45,18 @@ export default function Home() {
         <WhatsappBtn />
       </div>
 
-      {/* Urdu info banner & MCQs list moved here, after the Hero section */}
       <div className="max-w-6xl mx-auto mb-12 px-0 md:px-6">
-        {/* Urdu info banner — desktop */}
         <div className="hidden md:block max-w-6xl mx-auto mb-12 px-2 md:px-0">
           <div className="bg-white border-y-4 border-emerald-500 shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-2xl md:rounded-[2.5rem] overflow-hidden relative">
             <div className="absolute top-0 right-0 w-32 h-full bg-emerald-500/5 -skew-x-12" />
             <div className="absolute top-0 left-0 w-1.5 h-full bg-blue-600" />
             <div className="relative px-4 py-4 md:px-10 md:py-6 flex flex-col md:flex-row-reverse items-center justify-between gap-6">
               <div className="flex-1 flex justify-center md:justify-end">
-                <img
+                <Image
                   src="/images/fonts.png"
-                  alt="Urdu Information"
+                  alt="Urdu lines saying the most important past-paper MCQs are collected here for quizzes."
+                  width={862}
+                  height={198}
                   className="w-full max-w-[800px] h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
                 />
               </div>
@@ -62,28 +78,20 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Important / repeated MCQs */}
         <div className="mb-10 overflow-hidden rounded-none md:rounded-3xl border-x-0 md:border border-blue-100 bg-white shadow-lg">
           <div className="bg-gradient-to-r from-cyan-500 to-blue-600 p-5 text-center">
-            <h2 className="text-white font-black text-xl md:text-2xl uppercase tracking-wide">
+            <p className="text-white font-black text-xl md:text-2xl uppercase tracking-wide">
               Most Important and Repeated MCQS From Past Papers
-            </h2>
+            </p>
           </div>
           <div className="p-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {[
-                { name: "Pak Study (1000) MCQs", path: "/category/pak-study-1000-mcqs" },
-                { name: "General Knowledge (1000) MCQs", path: "/category/general-knowledge-1000-mcqs" },
-                { name: "Everyday Science Important MCQs", path: "/category/everyday-science-important-1000-mcqs" },
-                { name: "Islamic Study (1000) MCQs", path: "/category/islamic-study-1000-mcqs" },
-                { name: "Pak & World Affairs (1000) MCQs", path: "/category/pak-world-affairs-1000-mcqs" },
-                { name: "Computer Science (1000) MCQs", path: "/category/computer-science-1000-mcqs" },
-              ].map((item, index) => {
+              {importantMcqs.map((item, index) => {
                 const colors = ["bg-emerald-500", "bg-orange-500", "bg-blue-600"];
                 const dotColor = colors[index % 3];
                 return (
                   <Link
-                    key={index}
+                    key={item.path}
                     href={item.path}
                     className="flex items-center justify-between p-3 border-2 border-slate-50 rounded-full hover:bg-blue-50 hover:border-blue-400 hover:shadow-md transition-all group bg-white"
                   >
@@ -114,11 +122,19 @@ export default function Home() {
         </div>
       </div>
 
-      {/* SEO homepage sections (v3) — cards, CTAs, FAQs */}
       <HomeSeoContent />
 
+      <HomeLatestUpdates jobs={jobs} />
+
       <div className="max-w-6xl mx-auto mb-12 px-0 md:px-6">
-        <MCQS_cart defaultSlug="pak-current-affairs" />
+        <MCQS_cart
+          defaultSlug="pak-current-affairs"
+          headingAs="h2"
+          initialSubCats={subCategories}
+          initialSubjects={subjectTree}
+          categoriesLabel={categoriesLabel}
+          initialMcqs={initialMcqs}
+        />
       </div>
     </div>
   );

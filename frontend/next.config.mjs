@@ -24,6 +24,9 @@ const nextConfig = {
     ];
   },
   async redirects() {
+    // Uppercase /category/Pak-Current-Affairs is redirected in src/middleware.js.
+    // A next.config source for that path also matches the lowercase URL on
+    // case-insensitive hosts and redirects it onto itself.
     const examRedirects = [
       "fpsc",
       "ppsc",

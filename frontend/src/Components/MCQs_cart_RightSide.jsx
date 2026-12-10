@@ -8,10 +8,11 @@ import { mainSubjectFallback } from "../data/kppscExamCategories";
 
 const idStr = (id) => (id ? String(id) : null);
 
-export default function MCQs_cart_RightSide({ className = "" }) {
-  const [mcqDataCategory, setMcqDataCategory] = useState([]);
+export default function MCQs_cart_RightSide({ className = "", initialCategories }) {
+  const hasInitial = Array.isArray(initialCategories) && initialCategories.length > 0;
+  const [mcqDataCategory, setMcqDataCategory] = useState(hasInitial ? initialCategories : []);
   const [openMenu, setOpenMenu] = useState({});
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!hasInitial);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -123,24 +124,22 @@ export default function MCQs_cart_RightSide({ className = "" }) {
                   )}
                 </div>
 
-                {(openMenu[category.name] || isDesktop) && (
-                  <div className="mt-2 flex flex-col gap-0.5 border-l-2 border-blue-100 ml-4">
-                    {category.subCategories.length > 0 ? (
-                      category.subCategories.map((sub) => (
-                        <Link
-                          key={sub.id}
-                          href={`/category/${sub.slug || (sub.name || "").replace(/\s+/g, "-").toLowerCase()}`}
-                          onClick={() => {
-                            if (!isDesktop) setIsMobileMenuOpen(false);
-                          }}
-                          className="px-4 py-2 text-gray-600 text-[12px] font-bold hover:text-[#1565C0] hover:bg-blue-50 rounded-r-lg transition-all border-l-2 border-transparent hover:border-[#1565C0]"
-                        >
-                          {sub.name}
-                        </Link>
-                      ))
-                    ) : (
-                      <p className="text-[10px] text-gray-400 px-4 py-1 italic">No sub-topics</p>
-                    )}
+                {category.subCategories.length > 0 && (
+                  <div
+                    className={`${openMenu[category.name] ? "flex" : "hidden"} lg:flex mt-2 flex-col gap-0.5 border-l-2 border-blue-100 ml-4`}
+                  >
+                    {category.subCategories.map((sub) => (
+                      <Link
+                        key={sub.id}
+                        href={`/category/${sub.slug || (sub.name || "").replace(/\s+/g, "-").toLowerCase()}`}
+                        onClick={() => {
+                          if (!isDesktop) setIsMobileMenuOpen(false);
+                        }}
+                        className="px-4 py-2 text-gray-600 text-[12px] font-bold hover:text-[#1565C0] hover:bg-blue-50 rounded-r-lg transition-all border-l-2 border-transparent hover:border-[#1565C0]"
+                      >
+                        {sub.name}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>

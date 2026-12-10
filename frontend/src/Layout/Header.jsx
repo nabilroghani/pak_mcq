@@ -186,7 +186,9 @@ const Header = () => {
     <header className="bg-white text-gray-800 shadow-md sticky top-16 md:top-[64px] z-[900] border-b border-gray-100">
       <div className="w-full px-3 sm:px-4 h-16 flex items-center gap-2 xl:gap-3">
         <button
+          type="button"
           onClick={() => setIsMenuOpen(true)}
+          aria-label="Open menu"
           className="xl:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors shrink-0"
         >
           <FaBars size={22} />
@@ -256,7 +258,9 @@ const Header = () => {
               className="bg-gray-100 border border-gray-200 text-sm rounded-full py-2.5 pl-4 pr-11 focus:outline-none focus:border-blue-500 w-full transition-all shadow-inner"
             />
             <button
+              type="button"
               onClick={handleSearch}
+              aria-label="Search"
               className="absolute right-2 top-1/2 -translate-y-1/2 bg-blue-600 p-2 rounded-full text-white hover:bg-blue-700 transition-colors"
             >
               <FaSearch size={12} />
@@ -286,7 +290,9 @@ const Header = () => {
               </span>
             </div>
             <button
+              type="button"
               onClick={() => setIsMenuOpen(false)}
+              aria-label="Close menu"
               className="p-2 bg-white/10 rounded-full"
             >
               <FaTimes size={18} />

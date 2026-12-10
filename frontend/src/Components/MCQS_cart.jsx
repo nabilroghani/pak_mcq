@@ -249,10 +249,19 @@ function GKSeoContent() {
   );
 }
 
-export default function MCQS_cart({ defaultSlug, suppressHeading = false }) {
+export default function MCQS_cart({
+  defaultSlug,
+  suppressHeading = false,
+  headingAs = "h1",
+  initialSubCats,
+  initialSubjects,
+  categoriesLabel = "",
+  initialMcqs,
+}) {
   const { categoryName } = useParams();
-  const [subCats, setSubCats] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const hasInitialSubCats = Array.isArray(initialSubCats);
+  const [subCats, setSubCats] = useState(hasInitialSubCats ? initialSubCats : []);
+  const [loading, setLoading] = useState(!hasInitialSubCats);
   const [quizMode, setQuizMode] = useState(false);
 
   const activeSlug = categoryName || defaultSlug || "pak-current-affairs";
@@ -310,7 +319,7 @@ export default function MCQS_cart({ defaultSlug, suppressHeading = false }) {
         return;
       }
 
-      setLoading(true);
+      if (!hasInitialSubCats) setLoading(true);
 
       try {
         const res = await api.get("/categories/all");
@@ -329,20 +338,20 @@ export default function MCQS_cart({ defaultSlug, suppressHeading = false }) {
             );
           }
 
-          setSubCats(filtered);
-        } else {
+          if (filtered.length > 0 || !hasInitialSubCats) setSubCats(filtered);
+        } else if (!hasInitialSubCats) {
           setSubCats([]);
         }
       } catch (err) {
         console.error(err);
-        setSubCats([]);
+        if (!hasInitialSubCats) setSubCats([]);
       }
 
       setLoading(false);
     };
 
     fetchSubCategories();
-  }, [activeSlug]);
+  }, [activeSlug, hasInitialSubCats]);
 
   return (
     <div className="min-h-screen bg-slate-50 w-full">
@@ -353,8 +362,10 @@ export default function MCQS_cart({ defaultSlug, suppressHeading = false }) {
           {bannerImage ? (
             <img
               src={imgSrc(bannerImage)}
+              width={typeof bannerImage === "object" ? bannerImage.width : 1200}
+              height={typeof bannerImage === "object" ? bannerImage.height : 400}
               className={`w-full h-full object-cover ${isExamCategory ? "object-top" : "object-center"}`}
-              alt={`${subjectName} banner`}
+              alt={`Illustrated banner for ${subjectName} MCQ practice.`}
               loading="eager"
             />
           ) : (
@@ -373,11 +384,21 @@ export default function MCQS_cart({ defaultSlug, suppressHeading = false }) {
                   <Breadcrumbs items={breadcrumbItems} variant="light" />
                 </div>
               )}
-              {!bannerHasTitle && !suppressHeading && (
+              {!bannerHasTitle && !suppressHeading && headingAs !== "h2" && (
                 <>
                   <h1 className="text-white text-2xl md:text-5xl font-black drop-shadow-2xl uppercase tracking-tight leading-tight">
                     {subjectName}
                   </h1>
+                  <p className="text-white/75 text-xs md:text-sm font-bold uppercase tracking-[0.15em] mt-2">
+                    {getHeroSubtitle()}
+                  </p>
+                </>
+              )}
+              {!bannerHasTitle && !suppressHeading && headingAs === "h2" && (
+                <>
+                  <h2 className="text-white text-2xl md:text-5xl font-black drop-shadow-2xl uppercase tracking-tight leading-tight">
+                    {subjectName}
+                  </h2>
                   <p className="text-white/75 text-xs md:text-sm font-bold uppercase tracking-[0.15em] mt-2">
                     {getHeroSubtitle()}
                   </p>
@@ -425,7 +446,11 @@ export default function MCQS_cart({ defaultSlug, suppressHeading = false }) {
                       <LuBookOpen className="text-[#1565C0]" size={20} />
                     </div>
                     <h2 className="text-slate-800 font-black uppercase tracking-wide text-sm md:text-base truncate">
-                      {examContext ? `${examContext.label} Exam Categories` : `${subjectName} Categories`}
+                      {categoriesLabel
+                        ? categoriesLabel
+                        : examContext
+                          ? `${examContext.label} Exam Categories`
+                          : `${subjectName} Categories`}
                     </h2>
                   </div>
                   {isExamCategory && (
@@ -504,6 +529,7 @@ export default function MCQS_cart({ defaultSlug, suppressHeading = false }) {
                   quizMode={quizMode}
                   setQuizMode={setQuizMode}
                   hideModeBar={isExamCategory}
+                  initialMcqs={initialMcqs}
                 />
               </div>
             )}
@@ -514,7 +540,7 @@ export default function MCQS_cart({ defaultSlug, suppressHeading = false }) {
 
 
           <div className="lg:col-span-4 w-full lg:sticky lg:top-[100px] px-0 md:px-0">
-            <MCQs_cart_RightSide />
+            <MCQs_cart_RightSide initialCategories={initialSubjects} />
           </div>
         </div>
       </div>

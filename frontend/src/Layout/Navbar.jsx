@@ -56,6 +56,7 @@ const Navbar = () => {
                 href="https://www.facebook.com/share/18P9BbsVuz/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="PakLearners on Facebook"
                 className="text-white hover:brightness-110 transition-all"
               >
                 <FaFacebook size={24} />
@@ -64,6 +65,7 @@ const Navbar = () => {
                 href="https://whatsapp.com/channel/0029VbCMkBc9RZATvADmza08"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="PakLearners WhatsApp channel"
                 className="text-[#25D366] hover:brightness-110 transition-all"
               >
                 <FaWhatsapp size={24} />
