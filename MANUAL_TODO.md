@@ -336,3 +336,40 @@ Static text: `data/gkCategoryContent.js`, rendered by `Components/GkCategoryCont
   9. #19 World's highest lake → Lake Titicaca (usually "highest navigable lake"; wording may need fixing)
   10. #20 How many vowels does Arabic have → 3
 - **Claims in static text (general, no figures):** office-holders, ministers and statistics change over time; "Most written tests for general posts include a general knowledge portion".
+
+## /government-exams
+
+Content: `frontend/src/data/governmentExamsPillar.js` (page text, comparison table, FAQ and FAQPage JSON-LD). Rendered by `Components/GovernmentExamsPillar.jsx` (now a server component). Audit: `PILLAR_AUDIT.docx`.
+
+**Removed from the page and FAQ (unverified; confirm before adding any back):**
+- [ ] CSS "Bachelor's degree, minimum 2nd division or equivalent CGPA" (card, comparison table, eligibility section, FAQ).
+- [ ] CSS/PMS "age typically 21–30" / "around 21–30 years" / "between 21 and 30" (card, eligibility section, 2 FAQs).
+- [ ] PMS "age limits similar to CSS" and "Bachelor's degree" as the PMS qualification.
+- [ ] MOD "BS-1 to BS-18" (comparison table) and "negative marking reported in at least one recent large advertisement".
+- [ ] "Most posts require at least a Bachelor's degree" (contradicted matric-level posts).
+- [ ] "Most successful aspirants dedicate several months to a full year" (CSS FAQ).
+- [ ] "Intermediate to Master's" as the minimum qualification for every commission (comparison table).
+- [ ] "PCS (Provincial Civil Service, where applicable)" section: no spoke page states this name for any province.
+- [ ] "CTS" and "PTS" (Punjab Testing Service) as testing services: no spoke page covers them. Add them back only with a verified source and a page.
+- [ ] Lecturer/specialist/research-post statements in the old "after Master's degree" section.
+
+**Claims on the new page to verify (general, no figures):**
+- [ ] Commissions advertise, test, interview and recommend; testing services (NTS, OTS, ETEA) only run the test and the hiring organisation appoints.
+- [ ] ETEA runs recruitment tests for KP departments and also admission tests.
+- [ ] OTS is a private testing service and does not appoint anyone.
+- [ ] MOD advertises civilian posts itself, separate from armed forces enlistment.
+- [ ] SPSC runs the Combined Competitive Examination (CCE); in Sindh and Balochistan the provincial service exam is usually advertised as a combined competitive examination (same wording as `/government-exams/pms`).
+- [ ] CSS stages: screening test (MPT), written exam, medical, psychological assessment, interview; CSS has a limit on the number of attempts (FAQ).
+- [ ] CSS and PMS compulsory papers cover similar ground (English essay and precis, current affairs, Pakistan affairs, Islamic studies).
+- [ ] Some senior provincial posts use subjective papers.
+- [ ] Provincial commissions normally ask for their own province's domicile; some posts ask for a district or zone; federal ads may divide posts by region.
+- [ ] Matric-level posts include clerical/support jobs, drivers, constables and field staff.
+- [ ] Safety advice: commissions do not ask for money on WhatsApp or through agents; pay fees only through the method printed in the ad.
+
+**Data behind "Latest updates" (live API, 10 Dec 2026):**
+- [ ] Newest job advert: "Senior Clerk", posted 25 Apr 2026, deadline 25 May 2026 (the only job in the database, already expired).
+- [ ] Newest blog post: 30 Sep 2026. No current affairs MCQs exist, so the block links to daily current affairs instead of listing items.
+
+**Other:**
+- [ ] `PILLAR_AUDIT.md` was found empty on 10 Dec 2026 (0 bytes) after the audit was written; the full audit is in `PILLAR_AUDIT.docx`.
+- [ ] PDF download for this page was skipped by decision; add later if wanted.

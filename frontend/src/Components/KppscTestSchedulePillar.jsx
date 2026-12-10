@@ -195,6 +195,7 @@ const relatedLinks = [
   { name: "KPPSC past papers", path: "/past-papers/kppsc" },
   { name: "KPPSC online tests", path: "/government-exams/kppsc/online-tests" },
   { name: "KPPSC syllabus", path: "/government-exams/kppsc/syllabus" },
+  { name: "All government exams in Pakistan", path: "/government-exams" },
 ];
 
 export default function KppscTestSchedulePillar() {

@@ -1,5 +1,6 @@
 "use client";
 
+import PillarBackLink from "@/Components/PillarBackLink";
 import { useState } from "react";
 import Link from "next/link";
 import { FaChevronDown, FaCheck, FaArrowRight, FaArrowLeft } from "react-icons/fa";
@@ -446,6 +447,8 @@ export default function AsfPillar() {
         <Section id="mistakes" title="Common Mistakes to Avoid">
           <CheckList items={mistakes} />
         </Section>
+
+        <PillarBackLink lead="ASF is one of many federal recruitment routes." />
 
         <section id="faq" className="bg-white rounded-2xl border border-slate-100 p-6 md:p-8 shadow-sm scroll-mt-24">
           <h2 className="text-xl md:text-2xl font-black text-slate-900 mb-4">Frequently Asked Questions</h2>

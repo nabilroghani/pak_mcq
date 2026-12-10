@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PillarBackLink from "@/Components/PillarBackLink";
 import { FaChevronDown, FaCheck, FaArrowRight, FaArrowLeft, FaFilePdf } from "react-icons/fa";
 import Breadcrumbs from "@/Components/Breadcrumbs";
 import {
@@ -287,6 +288,8 @@ export default function PmsPillar() {
             <FaFilePdf size={13} aria-hidden="true" /> Download PDF
           </a>
         </section>
+
+        <PillarBackLink lead="PMS is one of several routes into government service." />
 
         <aside
           id="disclaimer"

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PillarBackLink from "@/Components/PillarBackLink";
 import { FaChevronDown, FaCheck, FaArrowRight, FaArrowLeft, FaFilePdf } from "react-icons/fa";
 import Breadcrumbs from "@/Components/Breadcrumbs";
 
@@ -272,6 +273,8 @@ export default function KppscGuidePillar({ guide }) {
             <FaFilePdf size={13} aria-hidden="true" /> Download PDF
           </a>
         </section>
+
+        <PillarBackLink lead="KPPSC is only one route into government service." />
 
         <aside
           id="disclaimer"

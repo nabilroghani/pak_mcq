@@ -133,6 +133,7 @@ const relatedLinks = [
   { name: "KPPSC Syllabus", path: "/government-exams/kppsc/syllabus" },
   { name: "KPPSC Preparation Guide", path: "/government-exams/kppsc/preparation" },
   { name: "KPPSC MCQs", path: "/government-exams/kppsc/mcqs" },
+  { name: "All government exams in Pakistan", path: "/government-exams" },
 ];
 
 export default function KppscOnlineTestsPillar() {

@@ -1,5 +1,6 @@
 "use client";
 
+import PillarBackLink from "@/Components/PillarBackLink";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -943,6 +944,11 @@ export default function KppscExamPrepContent() {
             })}
           </div>
         </Section>
+
+        <PillarBackLink
+          lead="Applying outside Khyber Pakhtunkhwa as well?"
+          tail="to see FPSC, PPSC, CSS, PMS and the testing services in one table."
+        />
 
         <section
           id="start-kppsc-preparation"

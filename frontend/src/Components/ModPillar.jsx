@@ -1,5 +1,6 @@
 "use client";
 
+import PillarBackLink from "@/Components/PillarBackLink";
 import { useState } from "react";
 import Link from "next/link";
 import { FaChevronDown, FaCheck, FaArrowRight, FaArrowLeft } from "react-icons/fa";
@@ -379,6 +380,8 @@ export default function ModPillar() {
             ))}
           </ul>
         </Section>
+
+        <PillarBackLink lead="MOD civilian posts are one of many federal routes." />
 
         <section id="faq" className="bg-white rounded-2xl border border-slate-100 p-6 md:p-8 shadow-sm scroll-mt-24">
           <h2 className="text-xl md:text-2xl font-black text-slate-900 mb-4">Frequently Asked Questions</h2>
