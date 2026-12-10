@@ -3,10 +3,12 @@ import { hub } from "./hub";
 import { studyNotes } from "./studyNotes";
 import { preparationGuides } from "./preparationGuides";
 import { interviewPreparation } from "./interviewPreparation";
+import { books } from "./books";
 
 export const studyResourcePages = {
   hub,
   "study-notes": studyNotes,
   "preparation-guides": preparationGuides,
   "interview-preparation": interviewPreparation,
+  books,
 };

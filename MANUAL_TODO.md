@@ -278,3 +278,12 @@ Static text: `data/studyResources/interviewPreparation.js`. PDF: `public/downloa
 - **Real interview items in the database: 0.** Listed: the CSS and PMS guides (both describe an interview stage) and this page's checklist PDF: 3 items.
 - **Claims to verify (general advice, no commission-specific rules):** interviews are usually a conversation with a small panel; call letters list the documents to bring (usually originals, copies and CNIC).
 - **Task:** add real interview material (e.g. a verified interview guide per commission) when available.
+
+## /study-resources/books
+
+Static text: `data/studyResources/books.js`. PDF: `public/downloads/books-study-planner.pdf`. The page is now server-rendered: it always has an h1 and the list in raw HTML (before, it rendered nothing when the books API failed at build time).
+
+- **Book records in the database: 1**: title "CV", author "Nabil Ahmad", category "CV", created 25 Apr 2026 (Google Drive file). It looks like a **personal CV, not study material**, so it is **hidden** by `isStudyBook()` in `lib/studyResources.js`. **Delete it from the database** (it is publicly downloadable through `/api/books/all`).
+- **Listed instead:** 15 PakLearners PDFs from `public/downloads` (2 pages).
+- **Copyright:** no external download links were added. Any future DB book links to Google Drive; check you have the right to share each file before adding it.
+- **Claims to verify:** "Every PDF is a guide written for this site"; "We do not list scanned copies of commercial books".
