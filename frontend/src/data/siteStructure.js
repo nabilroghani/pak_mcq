@@ -319,7 +319,7 @@ export const mcqExamPillars = {
     description:
       "Practice 50 KPPSC MCQs with answers covering Pakistan Studies, General Knowledge, Islamic Studies, Everyday Science, English and Computer. Free KPPSC MCQ practice with explanations.",
     metaDescription:
-      "Practice 50 KPPSC MCQs with answers on Pakistan Studies, GK, Islamic Studies, Everyday Science, English and Computer. Free KPPSC practice with explanations.",
+      "Practice 50 KPPSC MCQs with answers on Pakistan Studies, GK, Islamiat, Everyday Science, English and Computer. Free KPPSC practice with explanations.",
   },
   etea: {
     slug: "etea",

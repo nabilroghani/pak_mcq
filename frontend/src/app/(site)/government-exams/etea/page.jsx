@@ -5,7 +5,7 @@ import { absoluteUrl, siteConfig } from "@/data/siteConfig";
 import { eteaFaqs } from "@/data/eteaFaqs";
 
 export const metadata = {
-  title: "ETEA Exams – Complete Guide & Preparation",
+  title: "ETEA Test 2026: Pattern, Syllabus & Preparation",
   description:
     "Complete guide to ETEA exams in Pakistan — eligibility, syllabus, test pattern, recruitment process, past papers and preparation strategy in one place.",
   alternates: {

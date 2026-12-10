@@ -1,5 +1,6 @@
 "use client";
 
+import PastEventNotice from "@/Components/PastEventNotice";
 import { useState } from "react";
 import Link from "next/link";
 import { FaChevronDown, FaArrowRight, FaArrowLeft } from "react-icons/fa";
@@ -233,6 +234,7 @@ export default function KppscTestSchedulePillar() {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 md:px-6 -mt-8 pb-16 space-y-8">
+        <PastEventNotice officialName="KPPSC" officialUrl="https://www.kppsc.gov.pk/" className="relative z-10 shadow-sm" />
         <section className="bg-white rounded-2xl border border-slate-100 p-6 md:p-8 shadow-sm">
           <Prose>
             <p>

@@ -7,13 +7,16 @@ const scheduleTableProps = {
 
 export const kppscPmsOfficerWrittenExam2026 = {
   slug: "kppsc-pms-officer-written-exam-2026-schedule-preparation",
-  title: "PMS Officer Written Exam 2026 – Schedule, Syllabus & How to Prepare",
+  pastEvent: { officialName: "KPPSC", officialUrl: "https://www.kppsc.gov.pk/" },
+  title:
+    "KPPSC PMS Officer Written Exam 2026 – Past Schedule & Preparation",
   headline: "PMS Officer Written Exam 2026 – Schedule, Syllabus & How to Prepare",
   excerpt:
-    "KPPSC's PMS Officer Written Exam 2026 runs 14–31 October. Get the full paper-wise schedule, compulsory and optional subjects, and a practical preparation strategy.",
-  metaTitle: "KPPSC PMS Written Exam 2026 – Schedule & Prep",
+    "KPPSC's PMS Officer Written Exam 2026 was scheduled for 14–31 October 2026, and those dates have passed. Review the paper-wise schedule, subjects and preparation strategy.",
+  metaTitle:
+    "KPPSC PMS Written Exam 2026: Past Schedule",
   metaDescription:
-    "KPPSC's PMS Officer Written Exam 2026 runs 14–31 October. Paper-wise schedule, compulsory and optional subjects, and a practical preparation strategy.",
+    "KPPSC's PMS Officer Written Exam 2026 was scheduled for 14–31 October 2026. Review the paper-wise schedule, subjects and a preparation strategy.",
   category: "KPPSC Preparation",
   tags: ["KPPSC", "PMS", "Written Exam", "Test Schedule", "Exam Strategy"],
   datePublished: "2026-09-30",

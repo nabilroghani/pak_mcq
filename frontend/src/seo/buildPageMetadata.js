@@ -6,21 +6,24 @@ export function buildPageMetadata({
   ogType = "website",
   robots,
 }) {
+  // A title that already names the brand is used as-is, so "| PakLearners" is never added twice.
+  const hasBrand = /PakLearners/i.test(title);
+  const fullTitle = hasBrand ? title : `${title} | PakLearners`;
   const metadata = {
-    title,
+    title: hasBrand ? { absolute: title } : title,
     description,
     alternates: {
       canonical: path,
     },
     openGraph: {
-      title: `${title} | PakLearners`,
+      title: fullTitle,
       description,
       url: path,
       type: ogType,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | PakLearners`,
+      title: fullTitle,
       description,
     },
   };
@@ -33,9 +36,9 @@ export function buildPageMetadata({
 }
 
 /** Metadata for exam-style pillar pages (/mcqs/:slug, /past-papers/:slug, etc.). */
-export function buildExamPillarMetadata(exam, basePath, titleLabel) {
+export function buildExamPillarMetadata(exam, basePath, titleLabel, titleOverride) {
   return buildPageMetadata({
-    title: exam.seoTitle ?? `${exam.name} ${titleLabel}`,
+    title: titleOverride ?? exam.seoTitle ?? `${exam.name} ${titleLabel}`,
     description: exam.metaDescription ?? exam.description,
     path: `${basePath}/${exam.slug}`,
   });

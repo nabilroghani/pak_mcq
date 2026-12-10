@@ -7,7 +7,7 @@ import { kppscTestScheduleFaqs } from "@/data/kppscTestScheduleFaqs";
 
 const title = "KPPSC Test Schedule 2026 – Written & Interview";
 const description =
-  "Track KPPSC test schedules 2026 — physical test, written exam and interview dates by post, advertisement and case number, updated as KPPSC announces them.";
+  "Track KPPSC test schedules 2026 by post and advertisement. The dates listed here have passed; check the official KPPSC website for new schedules.";
 const headline = "KPPSC Test Schedule 2026 – Physical, Written & Interview Dates";
 const canonical = "/government-exams/kppsc/test-schedule";
 

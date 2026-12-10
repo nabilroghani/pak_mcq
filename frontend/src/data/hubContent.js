@@ -537,6 +537,21 @@ export const sectionContent = {
   },
 };
 
+/**
+ * <title> text (without " | PakLearners") for generic exam hubs: "<Exam> <Type>: <benefit>", 45–60 chars in full.
+ */
+export const hubSeoTitles = {
+  ...Object.fromEntries(
+    ["ppsc", "etea", "nts", "spsc", "bpsc"].map((s) => [`mcqs/${s}`, `${NAMES[s]} MCQs: Subject-Wise Practice with Answers`])
+  ),
+  ...Object.fromEntries(
+    ["fpsc", "ppsc", "etea", "nts", "spsc", "bpsc", "ajkpsc"].map((s) => [
+      `online-tests/${s}`,
+      `${NAMES[s]} Online Test: Free Timed Practice MCQs`,
+    ])
+  ),
+};
+
 export function getHubContent(kind, slug) {
   return hubContent[`${kind}/${slug}`] || {};
 }

@@ -8,7 +8,7 @@ import { buildExamPillarMetadata } from "@/seo/buildPageMetadata";
 import { mcqExamPillars } from "@/data/siteStructure";
 import { modMcqsFaqs } from "@/data/modMcqsFaqs";
 import { getExamHubData } from "@/lib/hubData";
-import { getHubContent } from "@/data/hubContent";
+import { getHubContent, hubSeoTitles } from "@/data/hubContent";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
   const { examSlug } = await params;
   const exam = mcqExamPillars[examSlug?.toLowerCase()];
   if (!exam) return {};
-  return buildExamPillarMetadata(exam, "/mcqs", "MCQs – Practice");
+  return buildExamPillarMetadata(exam, "/mcqs", "MCQs – Practice", hubSeoTitles[`mcqs/${exam.slug}`]);
 }
 
 export default async function Page({ params }) {

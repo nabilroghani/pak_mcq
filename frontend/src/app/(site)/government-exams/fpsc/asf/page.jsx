@@ -7,7 +7,7 @@ import { asfFaqs } from "@/data/asfFaqs";
 
 const title = "ASF Jobs via FPSC – Eligibility & Test Pattern";
 const description =
-  "Guide to ASF (Airport Security Force) recruitment through FPSC — Assistant Director and Inspector eligibility, physical standards, test pattern and preparation.";
+  "ASF (Airport Security Force) jobs via FPSC: Assistant Director and Inspector eligibility, physical standards, test pattern and preparation.";
 const headline =
   "ASF (Airport Security Force) Jobs via FPSC – Eligibility, Test Pattern & Preparation";
 

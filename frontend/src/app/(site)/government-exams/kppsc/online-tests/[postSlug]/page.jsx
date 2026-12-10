@@ -19,9 +19,12 @@ export async function generateMetadata({ params }) {
   // "Assistant Superintendent of Police (ASP) Online Test" → "ASP Online Test" when the full name is too long.
   const short = test.post.length > 38 ? test.post.replace(/^.*\(([^)]+)\)(.*)$/, "$1$2") : test.post;
   const title = `KPPSC ${short}`;
-  const fullDescription = `Free KPPSC ${short} practice for recruitment exams. ${test.focus}`.trim();
-  const description =
-    fullDescription.length <= 160 ? fullDescription : `Free KPPSC ${short} with practice MCQs and answers for KPPSC recruitment exams.`;
+  const focus = test.focus.replace(/\.$/, "");
+  let description = `Free KPPSC ${short} practice: ${focus}.`;
+  if (description.length < 120) description += " Practise online on PakLearners before the written test.";
+  if (description.length > 155) {
+    description = `Free KPPSC ${short} practice with MCQs for KPPSC recruitment written tests. Practise online on PakLearners before your written test.`;
+  }
   const path = `/government-exams/kppsc/online-tests/${test.slug}`;
 
   return {

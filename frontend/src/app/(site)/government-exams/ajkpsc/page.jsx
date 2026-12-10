@@ -7,7 +7,7 @@ import { ajkpscFaqs } from "@/data/ajkpscFaqs";
 export const metadata = {
   title: "AJKPSC Jobs, Syllabus & Preparation Guide 2026",
   description:
-    "Complete AJKPSC guide — jobs, online apply, eligibility, syllabus, past papers, roll number slip, result and preparation strategy, all in one place.",
+    "AJKPSC guide: jobs, eligibility, syllabus, past papers and preparation, plus how to confirm every date and rule on the official AJKPSC website.",
   alternates: {
     canonical: "/government-exams/ajkpsc",
   },

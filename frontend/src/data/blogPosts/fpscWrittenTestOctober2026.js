@@ -2,14 +2,16 @@
 
 export const fpscWrittenTestOctober2026 = {
   slug: "fpsc-written-test-october-2026-preparation-guide",
-  title: "FPSC Written Test October 2026 – Prep Guide",
+  pastEvent: { officialName: "FPSC", officialUrl: "https://www.fpsc.gov.pk/" },
+  title:
+    "FPSC Written Test October 2026 – Prep Guide (Past Test)",
   headline: "FPSC Written Test October 2026 – Complete Preparation Guide",
   excerpt:
-    "Preparing for the FPSC written test in October 2026? Here's a practical, time-based preparation plan covering exam pattern, priority subjects, past papers, and common mistakes to avoid.",
+    "This guide was written for the FPSC written test of October 2026, which has now passed. Its exam pattern notes, priority subjects and common mistakes still help future tests.",
   metaTitle:
-    "FPSC Written Test October 2026 – Prep Guide",
+    "FPSC Written Test Prep Guide (Oct 2026 Cycle)",
   metaDescription:
-    "Preparing for the FPSC written test in October 2026? A time-based plan covering exam pattern, priority subjects, past papers and common mistakes to avoid.",
+    "Guide written for the October 2026 FPSC written test: exam pattern, priority subjects, past papers and common mistakes to avoid in future FPSC tests.",
   category: "FPSC Preparation",
   tags: [
     "FPSC",

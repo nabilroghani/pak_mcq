@@ -224,3 +224,23 @@ Things code cannot do, and claims to check. Each item says where it is used.
 - [ ] Use "Validate fix" on the Page indexing report for "Crawled – currently not indexed" and "Duplicate" groups.
 - [ ] Request indexing for the 10 URLs listed in the final report.
 
+
+## Metadata round 2 — stale posts (exam dates already passed)
+
+Each page below now has a past-tense title/description and a visible amber note at the top ("This exam date has passed. Check the official website for results and the next schedule" + official link, component `Components/PastEventNotice.jsx`). **The body text was not changed** — it still describes the exam as upcoming in places. No new dates or results were added. Update each one with real information, then remove its `pastEvent` field (blog posts) or the `<PastEventNotice>` line (test schedule).
+
+- [ ] `/blog/css-mpt-2027-date-format-preparation-guide` (`data/blogPosts/cssMpt2027.js`): MPT 2027 was scheduled for 10 Oct 2026. Body, FAQ and "at a glance" table still say "is on 10 October 2026". Add the MPT 2027 result link and the CSS 2028 MPT notice from fpsc.gov.pk.
+- [ ] `/blog/fpsc-october-2026-test-subject-wise-preparation-hub` (`data/blogPosts/fpscOctober2026SubjectHub.js`): written for the FPSC October 2026 test; body still says "preparing for the October 2026 test". Retarget to the next FPSC test cycle once announced.
+- [ ] `/blog/fpsc-written-test-october-2026-preparation-guide` (`data/blogPosts/fpscWrittenTestOctober2026.js`): same as above; also check the time-based plan ("weeks before the test") wording.
+- [ ] `/blog/kppsc-pms-officer-written-exam-2026-schedule-preparation` (`data/blogPosts/kppscPmsOfficerWrittenExam2026.js`): written exam was scheduled 14–31 Oct 2026; intro ("your E-Letters are now uploaded") and FAQ ("runs from 14 October…") are still present tense. Add the result/interview status from kppsc.gov.pk.
+- [ ] `/government-exams/kppsc/test-schedule` (`Components/KppscTestSchedulePillar.jsx`): every listed date (latest 31 Oct 2026) has passed; the page still says "Last updated: September 2026". Add new KPPSC schedules from kppsc.gov.pk.
+- [ ] Link text still pointing at these posts as upcoming: "CSS MPT 2027 date & preparation" in `Components/CssPillar.jsx`, "CSS MPT 2027 date, format and preparation guide" in `data/cssGuide.js` (CSS page + PDF), and the FPSC written test link in `data/studyResources/preparationGuides.js` (parallel session's file).
+- [ ] Not marked as stale, but dated "Last Updated: July/August 2026" in the exam pillars (AJKPSC, BPSC, ETEA, FPSC, KPPSC, NTS, PPSC, SPSC, government-exams hub). Refresh those dates only after re-checking the content.
+
+## Metadata round 2 — not applied
+
+- [ ] Study-resources titles requested in round 2 were not applied because the parallel session is rebuilding these pages (`Components/StudyResourcePage.jsx`, `data/studyResources/*`, uncommitted). Apply once that work lands (45–60 chars incl. " | PakLearners"):
+  - `/study-resources/preparation-guides` → "Exam Preparation Guides: Step-by-Step Plans | PakLearners"
+  - `/study-resources/interview-preparation` → "Interview Preparation: Tips for Job Panels | PakLearners"
+  - `/study-resources/books` → "Exam Books & PDFs: Free Study Downloads | PakLearners"
+- [ ] `/government-exams/etea` title is exactly the requested "ETEA Test 2026: Pattern, Syllabus & Preparation | PakLearners" = 61 characters (1 over the 60 target). Kept as requested; shorten "Preparation" to "Prep" if you want ≤60.

@@ -2,16 +2,17 @@
 
 export const fpscOctober2026SubjectHub = {
   slug: "fpsc-october-2026-test-subject-wise-preparation-hub",
+  pastEvent: { officialName: "FPSC", officialUrl: "https://www.fpsc.gov.pk/" },
   title:
-    "FPSC October 2026 Test – Subject-Wise Prep Hub",
+    "FPSC October 2026 Test – Subject-Wise Prep Hub (Past Test)",
   headline:
     "FPSC October 2026 Test – Complete Subject-Wise Preparation Hub",
   excerpt:
-    "Preparing for the FPSC October 2026 test? This subject-wise FPSC preparation hub links you to General Knowledge, Pakistan Studies, Current Affairs, and more MCQs, past papers, and mock tests.",
+    "This subject-wise FPSC hub was written for the October 2026 test, which has now passed. Its General Knowledge, Pakistan Studies and Current Affairs links still help future tests.",
   metaTitle:
-    "FPSC October 2026 Test – Subject-Wise Prep Hub",
+    "FPSC Subject-Wise Prep Hub (Oct 2026 Test)",
   metaDescription:
-    "Subject-wise FPSC October 2026 preparation hub: General Knowledge, Pakistan Studies, Current Affairs and more MCQs, past papers and mock tests.",
+    "Subject-wise FPSC prep hub first written for the October 2026 test: GK, Pakistan Studies and Current Affairs MCQs, past papers and mock tests.",
   category: "FPSC Preparation",
   tags: [
     "FPSC",

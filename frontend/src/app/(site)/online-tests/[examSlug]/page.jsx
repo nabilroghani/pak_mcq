@@ -6,7 +6,7 @@ import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { buildExamPillarMetadata } from "@/seo/buildPageMetadata";
 import { onlineTestPillars } from "@/data/siteStructure";
 import { getExamHubData } from "@/lib/hubData";
-import { getHubContent } from "@/data/hubContent";
+import { getHubContent, hubSeoTitles } from "@/data/hubContent";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
   const { examSlug } = await params;
   const exam = onlineTestPillars[examSlug?.toLowerCase()];
   if (!exam) return {};
-  return buildExamPillarMetadata(exam, "/online-tests", "Online Tests");
+  return buildExamPillarMetadata(exam, "/online-tests", "Online Tests", hubSeoTitles[`online-tests/${exam.slug}`]);
 }
 
 export default async function Page({ params }) {

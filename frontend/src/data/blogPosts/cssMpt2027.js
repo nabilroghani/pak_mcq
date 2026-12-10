@@ -2,14 +2,17 @@
 
 export const cssMpt2027 = {
   slug: "css-mpt-2027-date-format-preparation-guide",
-  title: "CSS MPT 2027 – Date, Format, Pass Marks & How to Prepare",
-  headline: "CSS MPT 2027 – Date, Format, Pass Marks & How to Prepare",
+  pastEvent: { officialName: "FPSC", officialUrl: "https://www.fpsc.gov.pk/" },
+  title:
+    "CSS MPT 2027 Recap – Format, Pass Marks & Preparation",
+  headline:
+    "CSS MPT 2027 Recap – Format, Pass Marks & Preparation",
   excerpt:
-    "CSS MPT 2027 is now on 10 October 2026. Get the revised date, test format (200 MCQs, 200 minutes), pass marks, what to carry, and a practical last-days preparation plan.",
+    "CSS MPT 2027 was scheduled for 10 October 2026, and that date has passed. Review the test format (200 MCQs, 200 minutes), pass marks and a preparation plan.",
   metaTitle:
-    "CSS MPT 2027 – Date, Pass Marks & Preparation",
+    "CSS MPT 2027 Recap: Format, Pass Marks & Prep",
   metaDescription:
-    "CSS MPT 2027 is on 10 October 2026. Revised date, test format (200 MCQs, 200 minutes), pass marks, what to carry and a last-days preparation plan.",
+    "CSS MPT 2027 was scheduled for 10 October 2026. Review the format (200 MCQs, 200 minutes), pass marks and preparation tips for the next MPT.",
   category: "FPSC Preparation",
   tags: [
     "CSS",

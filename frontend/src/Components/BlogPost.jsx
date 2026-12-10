@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import PastEventNotice from "@/Components/PastEventNotice";
 import Link from "next/link";
 import {
   FaChevronDown,
@@ -292,6 +293,13 @@ export default function BlogPost({ post }) {
       </header>
 
       <div className="max-w-3xl mx-auto px-4 md:px-6 py-10 md:py-14">
+        {post.pastEvent && (
+          <PastEventNotice
+            officialName={post.pastEvent.officialName}
+            officialUrl={post.pastEvent.officialUrl}
+            className="mb-8"
+          />
+        )}
         {/* Intro */}
         <div className="relative bg-white rounded-3xl border border-slate-100 shadow-lg p-6 md:p-8 mb-8 overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1565C0] via-indigo-500 to-sky-400" />
