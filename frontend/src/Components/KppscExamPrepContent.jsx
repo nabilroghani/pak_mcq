@@ -324,7 +324,11 @@ export default function KppscExamPrepContent() {
               <Link href="/government-exams/kppsc/eligibility" className="font-bold text-[#1565C0] hover:underline">
                 KPPSC eligibility criteria
               </Link>{" "}
-              before you start.
+              before you start, then follow our week-by-week{" "}
+              <Link href="/government-exams/kppsc/preparation" className="font-bold text-[#1565C0] hover:underline">
+                KPPSC preparation guide
+              </Link>
+              .
             </p>
           </Prose>
 

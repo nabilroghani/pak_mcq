@@ -59,6 +59,7 @@ export default async function Page() {
               { name: "Current affairs", path: "/current-affairs", note: "Pakistan and world updates" },
               { name: "Matric level jobs guide", path: "/government-exams/matric-level-jobs", note: "Posts and tests for 10th class candidates" },
               { name: "KPPSC eligibility guide", path: "/government-exams/kppsc/eligibility", note: "Check qualification, age and domicile" },
+              { name: "KPPSC preparation guide", path: "/government-exams/kppsc/preparation", note: "8-week study plan and subjects" },
             ]}
           />
         </Card>

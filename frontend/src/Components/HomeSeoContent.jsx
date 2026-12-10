@@ -228,7 +228,11 @@ const HomeSeoContent = () => {
           <Link href="/government-exams/kppsc/eligibility" className="font-bold text-[#1565C0] hover:underline">
             KPPSC eligibility criteria
           </Link>{" "}
-          for your post before you apply.
+          for your post, then follow the 8-week{" "}
+          <Link href="/government-exams/kppsc/preparation" className="font-bold text-[#1565C0] hover:underline">
+            KPPSC preparation guide
+          </Link>
+          .
         </p>
         <p className="mt-6 text-sm text-slate-600 max-w-3xl leading-relaxed">
           The approach that works best: know the syllabus, practice topic-wise MCQs, attempt timed online tests, and

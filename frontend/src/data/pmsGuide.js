@@ -213,6 +213,7 @@ export const pmsGuideSections = [
           "[PPSC exam guide](/government-exams/ppsc) and [PPSC past papers](/past-papers/ppsc)",
           "[KPPSC exam guide](/government-exams/kppsc) and [KPPSC past papers](/past-papers/kppsc)",
           "[KPPSC eligibility criteria](/government-exams/kppsc/eligibility), to check you qualify before applying",
+          "[KPPSC preparation guide](/government-exams/kppsc/preparation) for the objective tests",
           "[SPSC exam guide](/government-exams/spsc)",
           "[BPSC exam guide](/government-exams/bpsc)",
           "[KPPSC MCQs](/mcqs/kppsc) and [KPPSC PMS online tests](/government-exams/kppsc/online-tests/pms)",
