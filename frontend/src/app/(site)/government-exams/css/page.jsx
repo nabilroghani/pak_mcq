@@ -3,33 +3,37 @@ import JsonLd from "@/seo/JsonLd";
 import FaqSchema from "@/seo/FaqSchema";
 import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { absoluteUrl, siteConfig } from "@/data/siteConfig";
-import { cssFaqs } from "@/data/cssFaqs";
+import { cssGuideMeta, cssFaqs } from "@/data/cssGuide";
+
+const { path, h1, title, description, datePublished, dateModified } = cssGuideMeta;
 
 export const metadata = {
-  title: "CSS Exam in Pakistan – Syllabus, Eligibility & Preparation",
-  description:
-    "Complete CSS exam guide — eligibility, compulsory and optional subjects, exam stages, preparation strategy and how CSS compares to PMS.",
-  alternates: { canonical: "/government-exams/css" },
+  // Layout template appends " | PakLearners" (total stays under 60 chars).
+  title,
+  description,
+  alternates: { canonical: path },
   openGraph: {
-    title: "CSS Exam in Pakistan – Syllabus, Eligibility & Preparation | PakLearners",
-    description:
-      "Everything you need to know about the CSS exam — FPSC eligibility, compulsory subjects, optional papers, exam stages and preparation tips.",
-    url: "/government-exams/css",
+    title: `${title} | PakLearners`,
+    description,
+    url: path,
     type: "article",
+    siteName: siteConfig.name,
+    locale: "en_PK",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSS Exam Preparation Guide | PakLearners",
-    description: "CSS syllabus, eligibility, exam pattern and preparation strategy for Pakistan's premier civil service exam.",
+    title: `${title} | PakLearners`,
+    description,
   },
 };
 
-const pageUrl = absoluteUrl("/government-exams/css");
+const pageUrl = absoluteUrl(path);
 const breadcrumbs = [
   { name: "Home", path: "/" },
   { name: "Government Exams", path: "/government-exams" },
-  { name: "CSS", path: "/government-exams/css" },
+  { name: "CSS", path },
 ];
+const author = { "@type": "Organization", name: "PakLearners Editorial Team" };
 
 export default function CssExamPage() {
   return (
@@ -39,8 +43,11 @@ export default function CssExamPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "CSS Exam in Pakistan – Syllabus, Eligibility & Preparation",
+          name: h1,
           url: pageUrl,
+          description,
+          inLanguage: "en",
+          dateModified,
           about: { "@type": "Thing", name: "CSS Exam in Pakistan" },
           isPartOf: { "@id": absoluteUrl("/#organization") },
         }}
@@ -50,16 +57,35 @@ export default function CssExamPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: "CSS Exam in Pakistan – Syllabus, Eligibility & Preparation",
-          author: { "@type": "Organization", name: "PakLearners Editorial Team" },
+          headline: h1,
+          description,
+          author,
           publisher: {
             "@type": "Organization",
             name: siteConfig.name,
             url: absoluteUrl("/"),
             logo: { "@type": "ImageObject", url: absoluteUrl(siteConfig.logoPath) },
           },
-          dateModified: "2026-08-01",
+          datePublished,
+          dateModified,
+          inLanguage: "en",
           mainEntityOfPage: pageUrl,
+          about: "CSS Exam in Pakistan",
+        }}
+      />
+      <JsonLd
+        id="schema-learningresource-css"
+        data={{
+          "@context": "https://schema.org",
+          "@type": "LearningResource",
+          name: h1,
+          description,
+          learningResourceType: "Guide",
+          educationalLevel: "Adult education",
+          inLanguage: "en",
+          url: pageUrl,
+          author,
+          dateModified,
         }}
       />
       <JsonLd id="schema-breadcrumb-css" data={buildBreadcrumbSchema(breadcrumbs)} />

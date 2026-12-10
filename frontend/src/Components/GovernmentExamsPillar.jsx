@@ -374,13 +374,13 @@ export default function GovernmentExamsPillar() {
                   CSS needs sustained, long-term preparation. Strong essay writing, wide current affairs reading, and
                   well-chosen optionals matter as much as raw knowledge. See our{" "}
                   <Link href="/government-exams/css" className="font-bold text-[#1565C0] hover:underline">
-                    CSS exam
+                    CSS exam in Pakistan guide
                   </Link>{" "}
-                  section for subject-wise guidance and past paper trends.
+                  for exam stages, subjects and a step-by-step preparation roadmap.
                 </>
               }
               link="/government-exams/css"
-              linkLabel="Open CSS page"
+              linkLabel="Read the CSS exam guide"
             />
             <ExamCard
               title="MOD (Ministry of Defence)"

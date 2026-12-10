@@ -20,9 +20,9 @@ const examTypes = [
         involves written papers in compulsory and optional subjects, followed by a psychological
         assessment and interview. See our dedicated{" "}
         <Link href="/government-exams/css" className="font-bold text-[#1565C0] hover:underline">
-          CSS exam guide
+          CSS exam in Pakistan guide
         </Link>{" "}
-        for full details.
+        for stages, subjects and a step-by-step preparation plan.
       </>
     ),
   },
