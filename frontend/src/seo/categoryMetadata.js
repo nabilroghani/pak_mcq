@@ -1,62 +1,41 @@
-import { examCategoryMap } from "@/data/siteStructure";
 import { buildPageMetadata } from "@/seo/buildPageMetadata";
 
-const subjectMap = {
-  "pak-current-affairs": "Pakistan Current Affairs",
-  "general-knowledge": "General Knowledge",
-  gk: "General Knowledge",
-  "islamic-studies": "Islamic Studies",
-  "pak-study": "Pakistan Studies",
-  chemistry: "Chemistry",
-  biology: "Biology",
-  physics: "Physics",
-  "computer-science": "Computer Science",
-  "urdu-mcqs": "Urdu",
-  math: "Mathematics",
-};
+/** Max length of the page-specific part of the title; the layout appends " | PakLearners" (14 chars). */
+const TITLE_BASE_MAX = 46;
 
-/** Custom SEO overrides for specific category slugs */
-const customCategoryMeta = {
-  "general-knowledge": {
-    title: "General Knowledge MCQs – Practice for FPSC, PPSC, KPPSC & NTS Exams",
-    description:
-      "General Knowledge MCQs and topic-wise practice for FPSC, PPSC, KPPSC, NTS and other Pakistan competitive exams — organized by subject to help you study smarter, not longer.",
-  },
-};
-
-function formatSlug(slug) {
-  return slug.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+function fitTitle(...candidates) {
+  return candidates.find((t) => t.length <= TITLE_BASE_MAX) || candidates[candidates.length - 1].slice(0, TITLE_BASE_MAX).trim();
 }
 
-export function getCategoryDisplayName(slug) {
-  const slugLower = slug?.toLowerCase()?.trim();
-  const examContext = examCategoryMap[slugLower];
+/**
+ * Metadata for /category/[slug] built from server data (see lib/categoryPage.js).
+ * Paginated pages are self-canonical; empty categories are noindex,follow.
+ */
+export function buildCategoryMetadata(data) {
+  const { slug, name, page, totalPages, total, perPage, indexable, isExam } = data;
+  const basePath = `/category/${slug}`;
+  const path = page > 1 ? `${basePath}?page=${page}` : basePath;
+  const pageSuffix = page > 1 ? ` – Page ${page}` : "";
 
-  if (examContext) {
-    return `${examContext.label} Exams`;
+  const title = isExam
+    ? fitTitle(`${name} MCQs by Post Category${pageSuffix}`, `${name} MCQs${pageSuffix}`)
+    : fitTitle(`${name} MCQs with Answers${pageSuffix}`, `${name} MCQs${pageSuffix}`, `${name}${pageSuffix}`);
+
+  let description;
+  if (isExam) {
+    description = `${name} MCQs grouped by post category, with links to the exam guide and past papers. Free practice questions on PakLearners.`;
+  } else if (total > 0) {
+    const pageNote = totalPages > 1 ? ` Page ${page} of ${totalPages}.` : "";
+    description = `Practise ${total.toLocaleString("en-US")} ${name} MCQs with answers for FPSC, PPSC, KPPSC, ETEA and NTS tests, ${perPage} per page.${pageNote}`;
+  } else {
+    description = `${name} MCQs for competitive exams in Pakistan. Questions are being added — practise related subject MCQs on PakLearners meanwhile.`;
   }
-
-  return subjectMap[slugLower] || formatSlug(slug);
-}
-
-export function buildCategoryMetadata(categoryName) {
-  const slugLower = categoryName?.toLowerCase()?.trim();
-  const custom = customCategoryMeta[slugLower];
-
-  if (custom) {
-    return buildPageMetadata({
-      title: custom.title,
-      description: custom.description,
-      path: `/category/${categoryName}`,
-    });
-  }
-
-  const displayName = getCategoryDisplayName(categoryName);
-  const path = `/category/${categoryName}`;
+  if (description.length > 160) description = `${description.slice(0, 157).replace(/\s+\S*$/, "")}…`;
 
   return buildPageMetadata({
-    title: `${displayName} MCQs – Practice Questions`,
-    description: `Practice ${displayName} MCQs for FPSC, PPSC, KPPSC, NTS and other Pakistan competitive exams. Free questions updated regularly on PakLearners.`,
+    title,
+    description,
     path,
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
   });
 }

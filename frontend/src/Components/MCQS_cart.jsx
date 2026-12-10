@@ -86,21 +86,19 @@ function getDotColor(index) {
 // ─── General Knowledge SEO Content Section ───────────────────────────────────
 
 function GKSeoContent() {
-  const [openFaq, setOpenFaq] = useState(-1);
-
   return (
     <div className="space-y-6 mt-6">
       {/* Intro */}
       <section className="bg-white rounded-2xl border border-slate-100 p-6 md:p-8 shadow-sm">
         <h2 className="text-xl md:text-2xl font-black text-slate-900 mb-4">
-          General Knowledge MCQs – Practice for Competitive Exams
+          About General Knowledge MCQs for Competitive Exams
         </h2>
         <div className="space-y-4 text-sm md:text-[15px] text-slate-600 leading-relaxed">
           <p>
             General Knowledge is one of the few subjects that shows up in almost every major competitive exam in Pakistan — FPSC, PPSC, KPPSC, NTS, and most other public service commission tests include it in some form, usually as an objective-type paper. What makes it tricky isn&apos;t the difficulty of any single question; it&apos;s the sheer range of topics it can draw from, which is why candidates often either over-prepare narrow areas or under-prepare broad ones.
           </p>
           <p>
-            Browse the categories above to start practicing, or read on for a short breakdown of what General Knowledge actually covers and how to prepare it efficiently.
+            Browse the subtopics and questions above to start practicing, or read on for a short breakdown of what General Knowledge actually covers and how to prepare it efficiently.
           </p>
         </div>
       </section>
@@ -210,32 +208,19 @@ function GKSeoContent() {
           Frequently Asked Questions
         </h2>
         <div className="space-y-2">
-          {gkCategoryFaqs.map((faq, i) => {
-            const open = openFaq === i;
-            return (
-              <div key={faq.q} className="border border-slate-100 rounded-xl overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(open ? -1 : i)}
-                  className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left bg-slate-50 hover:bg-slate-100/80 transition-colors"
-                  aria-expanded={open}
-                >
-                  <span className="text-sm font-bold text-slate-900">
-                    {i + 1}. {faq.q}
-                  </span>
-                  <FaChevronDown
-                    size={12}
-                    className={`text-slate-400 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
-                  />
-                </button>
-                {open && (
-                  <div className="px-4 py-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
-                    {faq.a}
-                  </div>
-                )}
+          {gkCategoryFaqs.map((faq, i) => (
+            <details key={faq.q} className="group border border-slate-100 rounded-xl overflow-hidden">
+              <summary className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left bg-slate-50 hover:bg-slate-100/80 transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <span className="text-sm font-bold text-slate-900">
+                  {i + 1}. {faq.q}
+                </span>
+                <FaChevronDown size={12} className="text-slate-400 shrink-0 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="px-4 py-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
+                {faq.a}
               </div>
-            );
-          })}
+            </details>
+          ))}
         </div>
       </section>
 
@@ -257,6 +242,11 @@ export default function MCQS_cart({
   initialSubjects,
   categoriesLabel = "",
   initialMcqs,
+  subjectTitle,
+  intro,
+  breadcrumbs,
+  pagination,
+  related,
 }) {
   const { categoryName } = useParams();
   const hasInitialSubCats = Array.isArray(initialSubCats);
@@ -271,6 +261,7 @@ export default function MCQS_cart({
   const isExamCategory = Boolean(examContext);
 
   const getSubjectName = () => {
+    if (subjectTitle) return subjectTitle;
     if (examContext) return `${examContext.label} Exams`;
     if (!categoryName && !defaultSlug) return "Latest MCQs";
     const cleanSlug = (categoryName || defaultSlug).toLowerCase().trim();
@@ -296,7 +287,9 @@ export default function MCQS_cart({
   const showMcqSection = !showExamCategoryGrid;
   const bannerHasTitle = isExamCategory && Boolean(bannerImage);
 
-  const breadcrumbItems = examContext
+  const breadcrumbItems = Array.isArray(breadcrumbs) && breadcrumbs.length
+    ? breadcrumbs.map((item, i) => (i === breadcrumbs.length - 1 ? { name: item.name } : item))
+    : examContext
     ? [
         { name: "Home", path: "/" },
         { name: "Government Exams", path: "/government-exams" },
@@ -387,7 +380,7 @@ export default function MCQS_cart({
               {!bannerHasTitle && !suppressHeading && headingAs !== "h2" && (
                 <>
                   <h1 className="text-white text-2xl md:text-5xl font-black drop-shadow-2xl uppercase tracking-tight leading-tight">
-                    {subjectName}
+                    {isExamCategory ? subjectName : `${subjectName} MCQs`}
                   </h1>
                   <p className="text-white/75 text-xs md:text-sm font-bold uppercase tracking-[0.15em] mt-2">
                     {getHeroSubtitle()}
@@ -432,6 +425,12 @@ export default function MCQS_cart({
             </div>
           </div>
         </div>
+
+        {intro && (
+          <section className="mt-6 md:mt-8 bg-white rounded-none md:rounded-2xl border border-x-0 md:border border-slate-100 shadow-sm px-5 py-5 md:px-8 md:py-6">
+            <p className="text-sm md:text-[15px] text-slate-600 leading-relaxed">{intro}</p>
+          </section>
+        )}
 
         {/* Main Layout */}
         <div className="w-full mx-0 px-0 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mt-6 md:mt-10 pb-12">
@@ -530,12 +529,32 @@ export default function MCQS_cart({
                   setQuizMode={setQuizMode}
                   hideModeBar={isExamCategory}
                   initialMcqs={initialMcqs}
+                  pagination={pagination}
                 />
               </div>
             )}
 
             {/* General Knowledge SEO content — renders below MCQs */}
             {slugLower === "general-knowledge" && <GKSeoContent />}
+
+            {Array.isArray(related) && related.length > 0 && (
+              <section className="bg-white rounded-none md:rounded-2xl border border-x-0 md:border border-slate-100 p-6 md:p-8 shadow-sm">
+                <h2 className="text-lg md:text-xl font-black text-slate-900 mb-4">Related MCQs and Resources</h2>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {related.map((link) => (
+                    <li key={link.path}>
+                      <Link
+                        href={link.path}
+                        className="group flex items-center justify-between gap-3 rounded-xl px-4 py-3 bg-slate-50 border border-slate-100 hover:border-blue-200 hover:bg-blue-50/60 transition-all"
+                      >
+                        <span className="text-sm font-bold text-slate-800 group-hover:text-[#1565C0]">{link.name}</span>
+                        {link.note ? <span className="text-[11px] text-slate-500 shrink-0">{link.note}</span> : null}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
 

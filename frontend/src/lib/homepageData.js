@@ -1,4 +1,5 @@
 import { mainSubjectFallback } from "@/data/kppscExamCategories";
+import { getAllCategories, getCategoryMcqs, slimMcq } from "@/lib/mcqData";
 
 const REVALIDATE_SECONDS = 3600;
 
@@ -84,41 +85,48 @@ export function subcategoriesFor(categories, slug) {
   }));
 }
 
-function slimMcq(item) {
-  return {
-    _id: String(item._id),
-    question: item.question || "",
-    options: Array.isArray(item.options) ? item.options.map((option) => String(option)) : [],
-    correctAnswer: item.correctAnswer || "",
-    explanation: item.explanation || "",
-    category: item.category || "",
-  };
-}
 
 export async function getHomepageData() {
-  const [categories, jobs, mcqs] = await Promise.all([
-    fetchJson("/categories/all").catch(() => []),
+  const [categories, jobs, currentAffairs] = await Promise.all([
+    getAllCategories(),
     fetchJson("/jobs/all").catch(() => null),
-    fetchJson("/mcqs/all?category=pak-current-affairs").catch(() => null),
+    getCategoryMcqs("pak-current-affairs"),
   ]);
 
+  // Current affairs is the default homepage practice set; while it has no published
+  // questions, fall back to General Knowledge so the homepage always shows real MCQs.
+  let practiceSlug = "pak-current-affairs";
+  let practiceMcqs = Array.isArray(currentAffairs) ? currentAffairs : [];
+  if (practiceMcqs.length === 0) {
+    const gk = await getCategoryMcqs("general-knowledge");
+    if (Array.isArray(gk) && gk.length > 0) {
+      practiceSlug = "general-knowledge";
+      practiceMcqs = gk;
+    }
+  }
+
   const categoryList = Array.isArray(categories) ? categories : [];
-  const children = subcategoriesFor(categoryList, "pak-current-affairs");
+  const children = subcategoriesFor(categoryList, practiceSlug);
   const usingFallbackCards = children.length === 0;
   const jobList = Array.isArray(jobs?.data) ? jobs.data : [];
 
   return {
+    practiceSlug,
+    practiceTotal: practiceMcqs.length,
     subCategories: usingFallbackCards ? fallbackCategoryCards() : children,
     categoriesLabel: usingFallbackCards ? "Browse categories" : "",
     subjectTree: buildSubjectTree(categoryList),
-    jobs: jobList.slice(0, 5).map((job) => ({
-      id: String(job._id),
-      title: job.jobTitle || "Job update",
-      organization: job.organization || "",
-      location: job.location || "",
-      createdAt: job.createdAt || null,
-      deadline: job.deadline || null,
-    })),
-    initialMcqs: Array.isArray(mcqs?.data) ? mcqs.data.slice(0, 10).map(slimMcq) : [],
+    jobs: [...jobList]
+      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+      .slice(0, 5)
+      .map((job) => ({
+        id: String(job._id),
+        title: (job.jobTitle || "Job update").trim(),
+        organization: (job.organization || "").trim(),
+        location: (job.location || "").trim(),
+        createdAt: job.createdAt || null,
+        deadline: job.deadline || null,
+      })),
+    initialMcqs: practiceMcqs.slice(0, 10).map(slimMcq),
   };
 }

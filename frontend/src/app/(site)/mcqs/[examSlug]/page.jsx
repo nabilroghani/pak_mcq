@@ -1,8 +1,20 @@
+import { notFound } from "next/navigation";
 import McqPillar from "@/views/McqPillar";
+import ResourceHub from "@/Components/ResourceHub";
 import FaqSchema from "@/seo/FaqSchema";
+import JsonLd from "@/seo/JsonLd";
+import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { buildExamPillarMetadata } from "@/seo/buildPageMetadata";
 import { mcqExamPillars } from "@/data/siteStructure";
 import { modMcqsFaqs } from "@/data/modMcqsFaqs";
+import { getExamHubData } from "@/lib/hubData";
+import { getHubContent } from "@/data/hubContent";
+
+export const revalidate = 3600;
+export const dynamicParams = false;
+
+/** Exams with their own full, hand-written MCQ pages. */
+const CUSTOM = new Set(["kppsc", "ajkpsc", "mod"]);
 
 export function generateStaticParams() {
   // /mcqs/fpsc has its own static route (app/(site)/mcqs/fpsc/page.jsx).
@@ -20,12 +32,26 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { examSlug } = await params;
-  const isMod = examSlug?.toLowerCase() === "mod";
+  const slug = examSlug?.toLowerCase();
+
+  if (CUSTOM.has(slug)) {
+    return (
+      <>
+        {slug === "mod" && <FaqSchema id="schema-faq-mod-mcqs" faqs={modMcqsFaqs} />}
+        <McqPillar />
+      </>
+    );
+  }
+
+  const data = await getExamHubData("mcqs", slug);
+  if (!data) notFound();
+  const content = getHubContent("mcqs", slug);
 
   return (
     <>
-      {isMod && <FaqSchema id="schema-faq-mod-mcqs" faqs={modMcqsFaqs} />}
-      <McqPillar />
+      <JsonLd id="schema-breadcrumb-mcqs-exam" data={buildBreadcrumbSchema(data.breadcrumbs)} />
+      {content.faqs?.length ? <FaqSchema id="schema-faq-mcqs-exam" faqs={content.faqs} /> : null}
+      <ResourceHub data={data} content={content} parentLabel="All MCQs" parentPath="/mcqs" />
     </>
   );
 }

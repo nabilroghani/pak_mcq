@@ -299,7 +299,7 @@ export const mcqExamPillars = {
     fullName: "Federal Public Service Commission",
     headline: "FPSC MCQs Practice",
     description:
-      "Practice FPSC multiple-choice questions for federal competitive exams. Content and question banks will be added on this pillar page.",
+      "Practise FPSC MCQs by subject — General Knowledge, Pakistan Studies, Islamic Studies and Everyday Science — with answers, plus links to FPSC past papers and tests.",
   },
   ppsc: {
     slug: "ppsc",
@@ -307,7 +307,7 @@ export const mcqExamPillars = {
     fullName: "Punjab Public Service Commission",
     headline: "PPSC MCQs Practice",
     description:
-      "Practice PPSC MCQs for Punjab government jobs and competitive exams. Question banks will be added here.",
+      "Practise PPSC MCQs for Punjab government jobs by subject, with answers. Links to PPSC past papers, online tests and the full PPSC exam guide.",
   },
   kppsc: {
     slug: "kppsc",
@@ -327,7 +327,7 @@ export const mcqExamPillars = {
     fullName: "Educational Testing & Evaluation Agency",
     headline: "ETEA MCQs Practice",
     description:
-      "Practice ETEA MCQs for entry and recruitment tests. Question banks will be added here.",
+      "Practise ETEA MCQs for KP recruitment tests by subject, with answers. Links to the ETEA exam guide, past papers and online tests.",
   },
   nts: {
     slug: "nts",
@@ -335,7 +335,7 @@ export const mcqExamPillars = {
     fullName: "National Testing Service",
     headline: "NTS MCQs Practice",
     description:
-      "Practice NTS MCQs for national-level tests. Question banks will be added here.",
+      "Practise NTS MCQs by subject with answers for NTS-conducted recruitment tests, plus links to the NTS guide, past papers and online tests.",
   },
   spsc: {
     slug: "spsc",
@@ -343,7 +343,7 @@ export const mcqExamPillars = {
     fullName: "Sindh Public Service Commission",
     headline: "SPSC MCQs Practice",
     description:
-      "Practice SPSC MCQs for Sindh competitive exams. Question banks will be added here.",
+      "Practise SPSC MCQs for Sindh government jobs by subject, with answers. Links to the SPSC exam guide, past papers and online tests.",
   },
   bpsc: {
     slug: "bpsc",
@@ -351,7 +351,7 @@ export const mcqExamPillars = {
     fullName: "Balochistan Public Service Commission",
     headline: "BPSC MCQs Practice",
     description:
-      "Practice BPSC MCQs for Balochistan competitive exams. Question banks will be added here.",
+      "Practise BPSC MCQs for Balochistan government jobs by subject, with answers. Links to the BPSC guide, past papers and online tests.",
   },
   mod: {
     slug: "mod",
@@ -406,7 +406,7 @@ export const pastPaperPillars = {
   ...buildExamPillars(
     "Past Papers",
     (e) =>
-      `Download and practice ${e.name} past papers. Paper collections and solved sets will be added on this page.`
+      `How to use ${e.name} past papers for preparation, with subject MCQ banks and links to the ${e.name} exam guide and online tests.`
   ),
   ajkpsc: {
     slug: "ajkpsc",
@@ -438,7 +438,7 @@ export const onlineTestPillars = {
   ...buildExamPillars(
     "Online Tests",
     (e) =>
-      `Attempt ${e.name} online practice tests. Timed quizzes and subject-wise tests will be added on this page.`
+      `Free online practice tests for ${e.name} preparation — timed quizzes, subject MCQ banks with quiz mode, and links to ${e.name} MCQs.`
   ),
   mod: {
     slug: "mod",
@@ -460,35 +460,35 @@ export const currentAffairsPillars = {
     name: "Daily Current Affairs",
     headline: "Daily Current Affairs",
     description:
-      "Daily current affairs updates for competitive exams. Content will be added on this pillar page.",
+      "How to follow daily current affairs for FPSC, PPSC, KPPSC and NTS tests, with Pakistan and world affairs MCQs and the latest exam updates.",
   },
   monthly: {
     slug: "monthly",
     name: "Monthly Current Affairs",
     headline: "Monthly Current Affairs",
     description:
-      "Month-wise current affairs compilations for exam revision. Content will be added here.",
+      "Revise current affairs month by month for competitive exams — a monthly routine, Pakistan and world affairs MCQs, and the latest exam guides.",
   },
   international: {
     slug: "international",
     name: "International Affairs",
     headline: "International Current Affairs",
     description:
-      "World and international affairs for competitive exams. Content will be added here.",
+      "International current affairs for competitive exams — what to track, world affairs MCQs and related general knowledge practice.",
   },
   pakistan: {
     slug: "pakistan",
     name: "Pakistan Affairs",
     headline: "Pakistan Current Affairs",
     description:
-      "Pakistan affairs and national updates for competitive exams. Content will be added here.",
+      "Pakistan current affairs for competitive exams — what to track, Pakistan affairs MCQs and links to related Pakistan Studies practice.",
   },
   "important-mcqs": {
     slug: "important-mcqs",
     name: "Important MCQs",
     headline: "Important Current Affairs MCQs",
     description:
-      "Most important and expected current affairs MCQs. Question banks will be added here.",
+      "Important current affairs MCQs for competitive exams, how to revise them, and the Pakistan and world affairs question banks on PakLearners.",
   },
 };
 
@@ -499,35 +499,35 @@ export const studyResourcePillars = {
     name: "Study Notes",
     headline: "Study Notes",
     description:
-      "Subject-wise study notes for competitive exams. Notes will be added on this page.",
+      "Subject-wise study notes and guides for competitive exams in Pakistan, with links to MCQ banks, past papers and exam guides.",
   },
   "preparation-guides": {
     slug: "preparation-guides",
     name: "Preparation Guides",
     headline: "Preparation Guides",
     description:
-      "Step-by-step preparation guides for government exams. Guides will be added here.",
+      "Step-by-step preparation guides for FPSC, PPSC, KPPSC, CSS and ETEA exams, with study plans and links to practice MCQs.",
   },
   "interview-preparation": {
     slug: "interview-preparation",
     name: "Interview Preparation",
     headline: "Interview Preparation",
     description:
-      "Interview and viva preparation tips. Content will be added on this page.",
+      "Interview and viva preparation for government jobs in Pakistan — how to prepare, common question areas and related exam guides.",
   },
   syllabus: {
     slug: "syllabus",
     name: "Syllabus",
     headline: "Exam Syllabus",
     description:
-      "Syllabus outlines for major competitive exams. Details will be added here.",
+      "Where to find the syllabus for FPSC, PPSC, KPPSC, CSS and ETEA exams, how to read it, and the matching MCQ practice on PakLearners.",
   },
   "exam-tips": {
     slug: "exam-tips",
     name: "Exam Tips",
     headline: "Exam Tips",
     description:
-      "Smart exam tips and preparation strategies. Tips will be added on this page.",
+      "Practical exam tips for MCQ-based government tests in Pakistan — time management, revision routines and test-day habits.",
   },
 };
 

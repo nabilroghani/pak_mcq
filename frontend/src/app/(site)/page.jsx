@@ -29,6 +29,8 @@ export default async function HomePage() {
         categoriesLabel={data.categoriesLabel}
         jobs={data.jobs}
         initialMcqs={data.initialMcqs}
+        practiceSlug={data.practiceSlug}
+        practiceTotal={data.practiceTotal}
       />
     </>
   );

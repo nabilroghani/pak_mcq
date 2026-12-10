@@ -20,6 +20,8 @@ export default function Home({
   categoriesLabel = "",
   jobs = [],
   initialMcqs = [],
+  practiceSlug = "pak-current-affairs",
+  practiceTotal = 0,
 }) {
   return (
     <div className="min-h-screen bg-gray-50/30 pb-10">
@@ -128,13 +130,27 @@ export default function Home({
 
       <div className="max-w-6xl mx-auto mb-12 px-0 md:px-6">
         <MCQS_cart
-          defaultSlug="pak-current-affairs"
+          defaultSlug={practiceSlug}
           headingAs="h2"
           initialSubCats={subCategories}
           initialSubjects={subjectTree}
           categoriesLabel={categoriesLabel}
           initialMcqs={initialMcqs}
+          pagination={{
+            page: 1,
+            totalPages: 1,
+            total: practiceTotal,
+            perPage: initialMcqs.length || 10,
+            basePath: `/category/${practiceSlug}`,
+          }}
         />
+        {practiceTotal > initialMcqs.length ? (
+          <p className="mt-4 text-center text-sm">
+            <Link href={`/category/${practiceSlug}`} className="font-bold text-[#1565C0] hover:underline">
+              See all {practiceTotal.toLocaleString("en-US")} questions in this set →
+            </Link>
+          </p>
+        ) : null}
       </div>
     </div>
   );

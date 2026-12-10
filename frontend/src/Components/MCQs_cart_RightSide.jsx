@@ -9,7 +9,8 @@ import { mainSubjectFallback } from "../data/kppscExamCategories";
 const idStr = (id) => (id ? String(id) : null);
 
 export default function MCQs_cart_RightSide({ className = "", initialCategories }) {
-  const hasInitial = Array.isArray(initialCategories) && initialCategories.length > 0;
+  // Server pages pass the subject tree (possibly empty → fallback list), so no "Loading" state in HTML.
+  const hasInitial = Array.isArray(initialCategories);
   const [mcqDataCategory, setMcqDataCategory] = useState(hasInitial ? initialCategories : []);
   const [openMenu, setOpenMenu] = useState({});
   const [loading, setLoading] = useState(!hasInitial);

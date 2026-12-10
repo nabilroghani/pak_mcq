@@ -1,22 +1,16 @@
-import ExamPillar from "@/views/ExamPillar";
-import { buildPageMetadata } from "@/seo/buildPageMetadata";
-import { governmentExamPillars } from "@/data/siteStructure";
+import { notFound } from "next/navigation";
+
+/**
+ * Every government exam has its own static route (/government-exams/fpsc, /css, …),
+ * so this catch-all only receives unknown slugs. Return a real 404 instead of the
+ * old client-side "Redirecting…" placeholder (soft 404).
+ */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return Object.keys(governmentExamPillars).map((examSlug) => ({ examSlug }));
-}
-
-export async function generateMetadata({ params }) {
-  const { examSlug } = await params;
-  const exam = governmentExamPillars[examSlug?.toLowerCase()];
-  if (!exam) return {};
-  return buildPageMetadata({
-    title: exam.headline,
-    description: exam.description,
-    path: `/government-exams/${exam.slug}`,
-  });
+  return [];
 }
 
 export default function Page() {
-  return <ExamPillar />;
+  notFound();
 }
