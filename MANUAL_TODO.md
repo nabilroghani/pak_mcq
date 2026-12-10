@@ -244,3 +244,12 @@ Each page below now has a past-tense title/description and a visible amber note 
   - `/study-resources/interview-preparation` → "Interview Preparation: Tips for Job Panels | PakLearners"
   - `/study-resources/books` → "Exam Books & PDFs: Free Study Downloads | PakLearners"
 - [ ] `/government-exams/etea` title is exactly the requested "ETEA Test 2026: Pattern, Syllabus & Preparation | PakLearners" = 61 characters (1 over the 60 target). Kept as requested; shorten "Preparation" to "Prep" if you want ≤60.
+
+## /study-resources
+
+Static text: `frontend/src/data/studyResources/hub.js`; items: `frontend/src/lib/studyResources.js` (real items only); layout: `Components/StudyResourcePage.jsx`. PDF: `public/downloads/study-resources-guide.pdf` (regenerate after text edits).
+
+- **Real items found (10 Dec 2026):** 33 items listed (3 pages of 12): 8 guide pages, 2 syllabus pages, 8 blog posts, 15 PakLearners PDFs. Database study records: **1 book record**, which is a personal CV and is hidden (see /study-resources/books). The database has no collections for notes, guides, syllabus, interview or tips.
+- **Outdated:** blog posts about the October 2026 FPSC test and the 14–31 Oct 2026 KPPSC PMS exam describe past dates; refresh or mark them.
+- **Claims to verify:** "free to read and download, no account needed"; "most guides have a free PDF version with a printable sheet".
+- **To add:** real notes, books or syllabus records in the database will appear automatically only after a list/collection exists for them (currently only `/api/books/all`).

@@ -1,6 +1,8 @@
 import { absoluteUrl } from "@/data/siteConfig";
 import { getPublicSitemapPaths } from "@/seo/getPublicSitemapPaths";
 import { getDailyFeed } from "@/lib/dailyCurrentAffairs";
+import { getStudyItems } from "@/lib/studyResources";
+import { studyResourcePages } from "@/data/studyResources";
 import { blogPostList } from "@/data/blogPosts";
 import { examCategoryMap } from "@/data/siteStructure";
 import { redirectSources } from "@/data/redirects.mjs";
@@ -78,6 +80,12 @@ export default async function sitemap() {
     getJson("/jobs/all"),
     getDailyFeed().catch(() => null),
   ]);
+  // /study-resources pages: lastModified = newest real item on the page.
+  const studyNewest = Object.fromEntries(
+    await Promise.all(
+      Object.entries(studyResourcePages).map(async ([slug, cfg]) => [cfg.path, (await getStudyItems(slug).catch(() => null))?.newest])
+    )
+  );
   const jobDates = Array.isArray(jobs?.data) ? jobs.data.map((j) => j.updatedAt || j.createdAt) : [];
 
   const entries = [
@@ -90,6 +98,7 @@ export default async function sitemap() {
   for (const e of entries) {
     if (e.path === "/jobs") e.lastModified = maxDate(jobDates) || e.lastModified;
     if (e.path === "/current-affairs/daily") e.lastModified = maxDate([dailyFeed?.newest].filter(Boolean)) || e.lastModified;
+    if (studyNewest[e.path]) e.lastModified = maxDate([studyNewest[e.path]]) || e.lastModified;
     byPath.set(e.path, { ...byPath.get(e.path), ...e, lastModified: e.lastModified || byPath.get(e.path)?.lastModified });
   }
 

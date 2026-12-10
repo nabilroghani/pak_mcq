@@ -1,24 +1,11 @@
-import BreadcrumbSchema from "@/seo/BreadcrumbSchema";
-import FaqSchema from "@/seo/FaqSchema";
-import { getSectionContent } from "@/data/hubContent";
-import { StudyResourcesHub } from "@/views/HubPages";
-import { buildPageMetadata } from "@/seo/buildPageMetadata";
-import { siteSections } from "@/data/siteStructure";
+import StudyResourcePage, { studyResourceMetadata } from "@/Components/StudyResourcePage";
 
-const section = siteSections["study-resources"];
+export const revalidate = 3600;
 
-export const metadata = buildPageMetadata({
-  title: section.headline,
-  description: section.description,
-  path: "/study-resources",
-});
+export function generateMetadata({ searchParams }) {
+  return studyResourceMetadata("hub", searchParams);
+}
 
-export default function Page() {
-  return (
-    <>
-      <BreadcrumbSchema id="study-resources" trail={[{ name: "Study Resources", path: "/study-resources" }]} />
-      <FaqSchema id="schema-faq-section-study-resources" faqs={getSectionContent("study-resources").faqs} />
-      <StudyResourcesHub />
-    </>
-  );
+export default function Page({ searchParams }) {
+  return <StudyResourcePage slug="hub" searchParams={searchParams} />;
 }

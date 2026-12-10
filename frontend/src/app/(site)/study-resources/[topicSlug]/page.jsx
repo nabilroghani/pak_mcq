@@ -7,6 +7,8 @@ import { buildTopicPillarMetadata } from "@/seo/buildPageMetadata";
 import { studyResourcePillars } from "@/data/siteStructure";
 import { getTopicHubData } from "@/lib/hubData";
 import { getHubContent } from "@/data/hubContent";
+import { studyResourcePages } from "@/data/studyResources";
+import StudyResourcePage, { studyResourceMetadata } from "@/Components/StudyResourcePage";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -15,15 +17,20 @@ export function generateStaticParams() {
   return Object.keys(studyResourcePillars).map((topicSlug) => ({ topicSlug }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params, searchParams }) {
   const { topicSlug } = await params;
+  if (studyResourcePages[topicSlug?.toLowerCase()]) return studyResourceMetadata(topicSlug.toLowerCase(), searchParams);
   const item = studyResourcePillars[topicSlug?.toLowerCase()];
   if (!item) return {};
   return buildTopicPillarMetadata(item, "/study-resources");
 }
 
-export default async function Page({ params }) {
+export default async function Page({ params, searchParams }) {
   const { topicSlug } = await params;
+  // Upgraded pages: server-rendered list of real items + static guidance (see @/data/studyResources).
+  if (studyResourcePages[topicSlug?.toLowerCase()]) {
+    return <StudyResourcePage slug={topicSlug.toLowerCase()} searchParams={searchParams} />;
+  }
   const data = await getTopicHubData("study-resources", topicSlug?.toLowerCase());
   if (!data) notFound();
   const content = getHubContent("study-resources", data.slug);
