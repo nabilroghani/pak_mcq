@@ -4,6 +4,7 @@ import { studyNotes } from "./studyNotes";
 import { preparationGuides } from "./preparationGuides";
 import { interviewPreparation } from "./interviewPreparation";
 import { books } from "./books";
+import { syllabus } from "./syllabus";
 
 export const studyResourcePages = {
   hub,
@@ -11,4 +12,5 @@ export const studyResourcePages = {
   "preparation-guides": preparationGuides,
   "interview-preparation": interviewPreparation,
   books,
+  syllabus,
 };

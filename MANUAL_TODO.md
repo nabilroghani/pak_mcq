@@ -287,3 +287,12 @@ Static text: `data/studyResources/books.js`. PDF: `public/downloads/books-study-
 - **Listed instead:** 15 PakLearners PDFs from `public/downloads` (2 pages).
 - **Copyright:** no external download links were added. Any future DB book links to Google Drive; check you have the right to share each file before adding it.
 - **Claims to verify:** "Every PDF is a guide written for this site"; "We do not list scanned copies of commercial books".
+
+## /study-resources/syllabus
+
+Static text: `data/studyResources/syllabus.js`. PDF: `public/downloads/syllabus-tracker.pdf`. No syllabus content, topics or marks were written.
+
+- **Real syllabus items in the database: 0.** Listed: the KPPSC syllabus page, the SPSC CCE guide and this page's tracker PDF: 3 items.
+- **Links:** FPSC, CSS, PPSC, KPPSC (+ KPPSC syllabus), SPSC, BPSC, AJKPSC, PMS, NTS, ETEA and OTS pages on this site.
+- **Claims to verify:** "commissions sometimes issue corrigenda"; "commissions can revise subjects, papers or marks between advertisements".
+- **Task:** add official syllabus PDF links per commission/post only after checking them on the official sites.
