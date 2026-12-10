@@ -253,3 +253,12 @@ Static text: `frontend/src/data/studyResources/hub.js`; items: `frontend/src/lib
 - **Outdated:** blog posts about the October 2026 FPSC test and the 14–31 Oct 2026 KPPSC PMS exam describe past dates; refresh or mark them.
 - **Claims to verify:** "free to read and download, no account needed"; "most guides have a free PDF version with a printable sheet".
 - **To add:** real notes, books or syllabus records in the database will appear automatically only after a list/collection exists for them (currently only `/api/books/all`).
+
+## /study-resources/study-notes
+
+Static text: `data/studyResources/studyNotes.js`. PDF: `public/downloads/study-notes-template.pdf`.
+
+- **Real study notes in the database: 0** (no notes collection exists). The page lists the subject MCQ banks that have questions (4 on 10 Dec 2026: general knowledge, Pakistan Studies, Islamic Studies, everyday science) plus the notes-template PDF: 5 items.
+- **Empty banks (hidden until they have questions):** Pakistan current affairs, world current affairs, English, computer science, maths, Urdu.
+- **Claims to verify:** none factual; method advice only.
+- **Task:** if you want real notes listed, add a notes collection/API (title, subject, exam tag, date, file) and connect it in `lib/studyResources.js`.
