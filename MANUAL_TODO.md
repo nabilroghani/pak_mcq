@@ -270,3 +270,11 @@ Static text: `data/studyResources/preparationGuides.js`. PDF: `public/downloads/
 - **Real guides in the database: 0.** Listed instead (all real site content): 6 guide pages (CSS, PMS, KPPSC preparation, KPPSC eligibility, matric jobs, OTS), 7 blog posts and 6 guide PDFs, plus this page's PDF: 20 items (2 pages).
 - **Outdated:** `fpsc-written-test-october-2026-preparation-guide`, `fpsc-october-2026-test-subject-wise-preparation-hub` and `kppsc-pms-officer-written-exam-2026-schedule-preparation` refer to tests whose dates have passed.
 - **Claims to verify:** none beyond the linked guides' own MANUAL_TODO sections.
+
+## /study-resources/interview-preparation
+
+Static text: `data/studyResources/interviewPreparation.js`. PDF: `public/downloads/interview-preparation-checklist.pdf`.
+
+- **Real interview items in the database: 0.** Listed: the CSS and PMS guides (both describe an interview stage) and this page's checklist PDF: 3 items.
+- **Claims to verify (general advice, no commission-specific rules):** interviews are usually a conversation with a small panel; call letters list the documents to bring (usually originals, copies and CNIC).
+- **Task:** add real interview material (e.g. a verified interview guide per commission) when available.
