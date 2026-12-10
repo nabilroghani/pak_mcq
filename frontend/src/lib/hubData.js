@@ -17,7 +17,7 @@ export const OFFICIAL_SITES = {
   etea: "https://www.etea.edu.pk",
   nts: "https://www.nts.org.pk",
   spsc: "https://www.spsc.gov.pk",
-  bpsc: "https://www.bpsc.gov.pk",
+  bpsc: "https://bpsc.gob.pk",
   ajkpsc: "https://www.ajkpsc.gov.pk",
   ots: "https://www.ots.org.pk",
   mod: "https://www.mod.gov.pk",

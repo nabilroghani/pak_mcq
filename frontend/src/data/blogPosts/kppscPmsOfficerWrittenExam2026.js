@@ -27,6 +27,7 @@ export const kppscPmsOfficerWrittenExam2026 = {
   lead:
     "This guide brings together the complete official schedule, what each paper covers, how the optional subject structure works, and a practical way to use the time you have left.",
   relatedLinks: [
+    { name: "PMS Exam in Pakistan – Provincial Management Service Guide", path: "/government-exams/pms" },
     { name: "KPPSC Exam Guide", path: "/government-exams/kppsc" },
     { name: "KPPSC Test Schedule Tracker", path: "/government-exams/kppsc/test-schedule" },
     { name: "KPPSC MCQs", path: "/mcqs/kppsc" },

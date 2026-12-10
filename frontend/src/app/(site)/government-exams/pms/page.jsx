@@ -3,33 +3,37 @@ import JsonLd from "@/seo/JsonLd";
 import FaqSchema from "@/seo/FaqSchema";
 import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { absoluteUrl, siteConfig } from "@/data/siteConfig";
-import { pmsFaqs } from "@/data/pmsFaqs";
+import { pmsGuideMeta, pmsGuideFaqs } from "@/data/pmsGuide";
+
+const { path, h1, title, description, datePublished, dateModified } = pmsGuideMeta;
 
 export const metadata = {
-  title: "PMS Exam in Pakistan – Syllabus, Eligibility & Preparation",
-  description:
-    "Complete PMS exam guide — provincial management service eligibility, exam pattern, compulsory subjects and preparation strategy for PPSC and KPPSC.",
-  alternates: { canonical: "/government-exams/pms" },
+  // Layout template appends " | PakLearners" (total stays under 60 chars).
+  title,
+  description,
+  alternates: { canonical: path },
   openGraph: {
-    title: "PMS Exam in Pakistan – Syllabus, Eligibility & Preparation | PakLearners",
-    description:
-      "Everything about the PMS exam — eligibility, written papers, interview stage and how PMS compares to CSS.",
-    url: "/government-exams/pms",
+    title: `${title} | PakLearners`,
+    description,
+    url: path,
     type: "article",
+    siteName: siteConfig.name,
+    locale: "en_PK",
   },
   twitter: {
     card: "summary_large_image",
-    title: "PMS Exam Preparation Guide | PakLearners",
-    description: "PMS syllabus, eligibility, exam pattern and preparation tips for provincial competitive exams.",
+    title: `${title} | PakLearners`,
+    description,
   },
 };
 
-const pageUrl = absoluteUrl("/government-exams/pms");
+const pageUrl = absoluteUrl(path);
 const breadcrumbs = [
   { name: "Home", path: "/" },
   { name: "Government Exams", path: "/government-exams" },
-  { name: "PMS", path: "/government-exams/pms" },
+  { name: "PMS", path },
 ];
+const author = { "@type": "Organization", name: "PakLearners Editorial Team" };
 
 export default function PmsExamPage() {
   return (
@@ -39,8 +43,11 @@ export default function PmsExamPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "PMS Exam in Pakistan – Syllabus, Eligibility & Preparation",
+          name: h1,
           url: pageUrl,
+          description,
+          inLanguage: "en",
+          dateModified,
           about: { "@type": "Thing", name: "PMS Exam in Pakistan" },
           isPartOf: { "@id": absoluteUrl("/#organization") },
         }}
@@ -50,20 +57,39 @@ export default function PmsExamPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: "PMS Exam in Pakistan – Syllabus, Eligibility & Preparation",
-          author: { "@type": "Organization", name: "PakLearners Editorial Team" },
+          headline: h1,
+          description,
+          author,
           publisher: {
             "@type": "Organization",
             name: siteConfig.name,
             url: absoluteUrl("/"),
             logo: { "@type": "ImageObject", url: absoluteUrl(siteConfig.logoPath) },
           },
-          dateModified: "2026-08-01",
+          datePublished,
+          dateModified,
+          inLanguage: "en",
           mainEntityOfPage: pageUrl,
+          about: "PMS Exam in Pakistan",
+        }}
+      />
+      <JsonLd
+        id="schema-learningresource-pms"
+        data={{
+          "@context": "https://schema.org",
+          "@type": "LearningResource",
+          name: h1,
+          description,
+          learningResourceType: "Guide",
+          educationalLevel: "Adult education",
+          inLanguage: "en",
+          url: pageUrl,
+          author,
+          dateModified,
         }}
       />
       <JsonLd id="schema-breadcrumb-pms" data={buildBreadcrumbSchema(breadcrumbs)} />
-      <FaqSchema id="schema-faq-pms" faqs={pmsFaqs} />
+      <FaqSchema id="schema-faq-pms" faqs={pmsGuideFaqs} />
       <PmsPillar />
     </>
   );

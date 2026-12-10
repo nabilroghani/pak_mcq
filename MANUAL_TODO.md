@@ -80,3 +80,28 @@ New page. Content: `frontend/src/data/matricJobsGuide.js` (page, FAQ JSON-LD and
 
 **Content gaps:**
 - [ ] Linked categories `/category/english`, `/category/urdu-mcqs`, `/category/computer-science` and `/category/math` have **0 MCQs** in the DB. `/category/urdu` and `/category/computer` (from the brief) do not exist as categories, so the page uses the real slugs `urdu-mcqs` and `computer-science`.
+
+## /government-exams/pms
+
+Content: `frontend/src/data/pmsGuide.js` (page, FAQ JSON-LD and the PDF `public/downloads/pms-exam-pakistan-guide.pdf`; regenerate the PDF after edits).
+
+**Official domains (checked 10 Dec 2026, each loads and names the right commission):**
+- [x] PPSC → https://www.ppsc.gop.pk
+- [x] KPPSC → https://www.kppsc.gov.pk
+- [x] SPSC → https://www.spsc.gov.pk (redirects to spsc.gov.pk)
+- [x] BPSC → **https://bpsc.gob.pk** ("Balochistan Public Service Commission"). The site's `OFFICIAL_SITES` in `lib/hubData.js` had `www.bpsc.gov.pk`, which does not resolve; fixed to `bpsc.gob.pk`. Check if any other page hard-codes the old domain.
+
+**Factual claims to verify:**
+- [ ] PMS = Provincial Management Service, the main entry route to a province's administrative cadre.
+- [ ] Successful PMS candidates usually start as BS-17 officers.
+- [ ] Each province holds its own PMS through its commission: PPSC (Punjab), KPPSC (KP), SPSC (Sindh), BPSC (Balochistan). The page now says the Sindh/Balochistan exam is "usually advertised as a combined competitive examination" and links /government-exams/spsc/cce. Verify the current names used by SPSC and BPSC.
+- [ ] Domicile usually decides which province's PMS a candidate can sit.
+- [ ] Some years a province may not advertise PMS.
+- [ ] Stages (general, order varies): screening/MCQ test where held, written exam, psychological assessment where part of the process, interview.
+- [ ] PMS vs CSS table: conducting body, federal vs provincial service, usual entry grade BS-17 for both, posting area (CSS: anywhere in Pakistan and, for some groups, abroad; PMS: within the province).
+- [ ] Subjects to focus on (general): English essay and precis, current affairs, Pakistan affairs, Islamic Studies, general science and ability, provincial affairs, optional subjects as per the commission.
+- [ ] FAQ: candidates can generally sit both CSS and PMS (subject to each ad's eligibility, age, domicile and attempt rules).
+- [ ] Removed from the old page (not safe to state for every province): "compulsory subjects typically English, Urdu, Islamic Studies, Pakistan Affairs and General Knowledge" and "Bachelor's degree with minimum marks".
+
+**Consistency:**
+- [ ] The KPPSC PMS blog post (`/blog/kppsc-pms-officer-written-exam-2026-schedule-preparation`) states 6 compulsory papers and a 14–31 Oct 2026 written exam. Those dates have passed, so update the post when results or the next cycle are announced. The PMS page itself gives no numbers or dates.
