@@ -296,3 +296,11 @@ Static text: `data/studyResources/syllabus.js`. PDF: `public/downloads/syllabus-
 - **Links:** FPSC, CSS, PPSC, KPPSC (+ KPPSC syllabus), SPSC, BPSC, AJKPSC, PMS, NTS, ETEA and OTS pages on this site.
 - **Claims to verify:** "commissions sometimes issue corrigenda"; "commissions can revise subjects, papers or marks between advertisements".
 - **Task:** add official syllabus PDF links per commission/post only after checking them on the official sites.
+
+## /study-resources/exam-tips
+
+Static text: `data/studyResources/examTips.js`. PDF: `public/downloads/exam-day-checklist.pdf`.
+
+- **Real tips items in the database: 0.** Listed: KPPSC preparation, OTS, FPSC MCQs and daily current affairs pages, 2 practice-method blog posts and this page's checklist PDF: 7 items.
+- **Claims (general, no exam-specific rules):** negative marking is mentioned only as "if the paper has negative marking"; the reporting time and allowed items come from the roll number slip.
+- **Outdated:** `fpsc-written-test-october-2026-preparation-guide` refers to a past test date.
