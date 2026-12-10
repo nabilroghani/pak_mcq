@@ -31,13 +31,24 @@ back to General Knowledge while Pakistan Current Affairs has 0 published MCQs. E
 
 | # | URLs | Fix | Risk | Type | Status |
 |---|------|-----|------|------|--------|
-| 2.1 | `/sitemap.xml` | Dynamic sitemap: static pages + lowercase category pages that have MCQs + kept KPPSC test pages + blog + jobs; real `lastModified`; exclude auth, redirects, noindex, 404; split if > 5,000 | M | Code | |
-| 2.2 | `/robots.txt` | Allow public, disallow `/login /signup /forgot-password /reset-password /admin /api`, sitemap reference | L | Code (+ redeploy = Manual) | |
-| 2.3 | `/login /signup /forgot-password /reset-password/* /admin/*` | `noindex,follow` metadata | L | Code | |
-| 2.4 | `/government-exams/kppsc/online-tests/*` | `noindex,follow` except assistant, section-officer, tehsildar, asp, pms, patwari, subject/{general-knowledge,pakistan-studies,current-affairs,english,kp-affairs}; noindexed ones out of sitemap; nothing deleted | L | Code | |
-| 2.5 | `/category/Pak-Current-Affairs`, `/category/World-Current-Affairs` (any uppercase) | 301 → lowercase (middleware); internal links normalised | L | Code | |
-| 2.6 | Duplicate categories | Data comparison → 301 or differentiate (decision table below) | M | Code | |
-| 2.7 | `www.paklearners.com` | 301 www → non-www (middleware host check; hosting-level redirect recommended) | L | Code + Manual | |
+| 2.1 | `/sitemap.xml` | Dynamic sitemap: static pages + lowercase category pages that have MCQs + kept KPPSC test pages + blog + jobs; real `lastModified`; exclude auth, redirects, noindex, 404; split if > 5,000 | M | Code || Done |
+| 2.2 | `/robots.txt` | Allow public, disallow `/login /signup /forgot-password /reset-password /admin /api`, sitemap reference | L | Code (+ redeploy = Manual) || Done |
+| 2.3 | `/login /signup /forgot-password /reset-password/* /admin/*` | `noindex,follow` metadata | L | Code || Done |
+| 2.4 | `/government-exams/kppsc/online-tests/*` | `noindex,follow` except assistant, section-officer, tehsildar, asp, pms, patwari, subject/{general-knowledge,pakistan-studies,current-affairs,english,kp-affairs}; noindexed ones out of sitemap; nothing deleted | L | Code || Done |
+| 2.5 | `/category/Pak-Current-Affairs`, `/category/World-Current-Affairs` (any uppercase) | 301 → lowercase (middleware); internal links normalised | L | Code || Done |
+| 2.6 | Duplicate categories | Data comparison → 301 or differentiate (decision table below) | M | Code || Done |
+| 2.7 | `www.paklearners.com` | 301 www → non-www (middleware host check; hosting-level redirect recommended) | L | Code + Manual || Done |
+
+Phase 2 notes:
+- Root cause of the live robots.txt mismatch: a static `public/robots.txt` shadowed `app/robots.js` — removed.
+- Sitemap: 98 URLs at build time (`force-static`, regenerated on every deploy). lastModified = last git commit of the
+  files that render each route, blog `dateModified`, newest MCQ `updatedAt` per category, newest job for `/jobs`.
+  Split threshold (5,000) not reached; the build warns if it is. `/submit` and `/category/search` are noindex and excluded.
+  File is `app/sitemap.js` (project is JavaScript, so no `.ts`).
+- All permanent redirects now live in `src/data/redirects.mjs` (used by next.config and the sitemap).
+- `/government-exams/kppsc/past-papers` was a 100% duplicate of `/past-papers/kppsc` → 301 to `/past-papers/kppsc`, links updated.
+- Top-level grouping categories (`important-category`, `most-important-and-repeated-mcqs`, …) aggregate their
+  subjects' MCQs → noindex,follow and not in the sitemap.
 
 ## Phase 3 — Broken and empty pages
 
@@ -73,7 +84,23 @@ back to General Knowledge while Pakistan Current Affairs has 0 published MCQs. E
 
 ## Duplicate category decision table (Phase 2.6)
 
-_Filled in Phase 2 from live API data (`/api/mcqs/all?category=…`)._
+Data: live API `/api/mcqs/all?category=<slug>` (approved MCQs), 10 Dec 2026. "Shared" = identical question text.
+
+| Pair | MCQs A | MCQs B | Shared | Decision |
+|------|-------:|-------:|-------:|----------|
+| `pak-study` vs `pak-study-1000-mcqs` | 2,086 | 844 | 821 of 840 unique (98%) | **301** `pak-study-1000-mcqs` → `pak-study` (also `pakstudy-1000-mcqs`, a slug-typo copy of the same 844) |
+| `islamic-studies` vs `islamic-study-1000-mcqs` | 2,151 | 919 | 906 of 918 (99%) | **301** `islamic-study-1000-mcqs` → `islamic-studies` |
+| `general-knowledge` vs `general-knowledge-1000-mcqs` | 3,404 | 0 | 0 | Different (B empty) → keep both; B is noindex,follow with its own title/H1 "(1000)", intro and a link to `general-knowledge`; GK links back automatically once B has MCQs |
+| `everyday-science` vs `everyday-science-important-1000-mcqs` | 2,000 | 0 | 0 | Same treatment as GK (B noindex, cross-linked) |
+| `computer` vs `computer-science` vs `computer-science-1000-mcqs` | — (not a DB category) | 0 | 0 | `/category/computer` **301** → `/category/computer-science` (the real DB slug); `computer-science-1000-mcqs` noindex + linked to `computer-science`; both noindex until MCQs exist |
+| `/current-affairs` vs `pak-world-affairs-1000-mcqs` | hub page | 0 | — | Different (hub vs empty set) → keep; category noindex, linked to `pak-current-affairs` |
+| `Pak-Current-Affairs` vs `pak-current-affairs` | 0 | 0 | identical page | **301** uppercase → lowercase (middleware, any uppercase `/category/` path) |
+| `World-Current-Affairs` | 0 | — | — | **301** → `/category/world-current-affairs` |
+| `urdu` / `pedagogy` / `mathematics` | not DB slugs | | | **301** → `urdu-mcqs`, `pedagogy-mcqs`, `math` |
+
+Homepage "Most Important and Repeated MCQs" links now point at populated pages only (`pak-study`, `general-knowledge`,
+`everyday-science`, `islamic-studies`, `/current-affairs`, `/mcqs`). Only 4 subject categories currently have MCQs
+(see MANUAL_TODO.md).
 
 ## Title / description changes (Phase 4)
 

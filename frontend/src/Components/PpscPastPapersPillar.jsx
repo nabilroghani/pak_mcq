@@ -166,7 +166,7 @@ const subjectMcqLinks = [
   { label: "Islamic Studies MCQs", href: "/category/islamic-studies" },
   { label: "Current Affairs MCQs", href: "/category/pak-current-affairs" },
   { label: "Everyday Science MCQs", href: "/category/everyday-science" },
-  { label: "Computer MCQs", href: "/category/computer" },
+  { label: "Computer MCQs", href: "/category/computer-science" },
   { label: "English MCQs", href: "/category/english" },
   { label: "Mathematics MCQs", href: "/category/math" },
 ];

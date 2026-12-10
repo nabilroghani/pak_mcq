@@ -3,7 +3,7 @@ import KppscOnlineTestPlaceholder from "@/Components/KppscOnlineTestPlaceholder"
 import JsonLd from "@/seo/JsonLd";
 import { buildBreadcrumbSchema } from "@/seo/buildBreadcrumbSchema";
 import { absoluteUrl } from "@/data/siteConfig";
-import { getSubjectTestBySlug, kppscSubjectOnlineTests } from "@/data/kppscOnlineTestsData";
+import { isIndexableKppscSubjectTest, getSubjectTestBySlug, kppscSubjectOnlineTests } from "@/data/kppscOnlineTestsData";
 
 export function generateStaticParams() {
   return kppscSubjectOnlineTests.map((t) => ({ subjectSlug: t.slug }));
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
       url: path,
       type: "website",
     },
-    robots: { index: true, follow: true },
+    robots: { index: isIndexableKppscSubjectTest(test.slug), follow: true },
   };
 }
 

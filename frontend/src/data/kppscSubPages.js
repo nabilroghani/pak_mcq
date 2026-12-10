@@ -16,7 +16,7 @@ export const kppscSubPages = {
     relatedLinks: [
       { name: "Full KPPSC exam guide", path: "/government-exams/kppsc" },
       { name: "KPPSC MCQs", path: "/government-exams/kppsc/mcqs" },
-      { name: "KPPSC past papers", path: "/government-exams/kppsc/past-papers" },
+      { name: "KPPSC past papers", path: "/past-papers/kppsc" },
       { name: "KPPSC online tests", path: "/government-exams/kppsc/online-tests" },
     ],
   },
@@ -54,7 +54,7 @@ export const kppscSubPages = {
     relatedLinks: [
       { name: "Browse category MCQs", path: "/category/kppsc-exams" },
       { name: "KPPSC syllabus", path: "/government-exams/kppsc/syllabus" },
-      { name: "KPPSC past papers", path: "/government-exams/kppsc/past-papers" },
+      { name: "KPPSC past papers", path: "/past-papers/kppsc" },
       { name: "KPPSC exam guide", path: "/government-exams/kppsc" },
     ],
   },

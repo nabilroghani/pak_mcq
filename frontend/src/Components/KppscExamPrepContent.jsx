@@ -141,7 +141,7 @@ const subjectsList = [
   {
     name: "Urdu",
     desc: "Language and comprehension are typically tested when Urdu appears in an advertisement's subject list. Match your practice to the paper format (objective or descriptive) your notice specifies.",
-    link: "/category/urdu",
+    link: "/category/urdu-mcqs",
     linkLabel: "Urdu MCQs",
   },
   {
@@ -153,7 +153,7 @@ const subjectsList = [
   {
     name: "Computer / IT",
     desc: "Most relevant for Computer Operator, IT, and similar technical posts where a computer-related paper or component is specified in the advertisement.",
-    link: "/category/computer",
+    link: "/category/computer-science",
     linkLabel: "Computer MCQs",
   },
   {

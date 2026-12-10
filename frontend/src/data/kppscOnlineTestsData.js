@@ -56,3 +56,13 @@ export function getSubjectTestBySlug(slug) {
 }
 
 export const kppscOnlineTestsHubPath = "/government-exams/kppsc/online-tests";
+
+/**
+ * Only these KPPSC test pages are indexed and listed in the sitemap; the rest stay live
+ * (noindex,follow) until they have their own question sets.
+ */
+export const INDEXABLE_KPPSC_POST_TESTS = ["assistant", "section-officer", "tehsildar", "asp", "pms", "patwari"];
+export const INDEXABLE_KPPSC_SUBJECT_TESTS = ["general-knowledge", "pakistan-studies", "current-affairs", "english", "kp-affairs"];
+
+export const isIndexableKppscPostTest = (slug) => INDEXABLE_KPPSC_POST_TESTS.includes(slug);
+export const isIndexableKppscSubjectTest = (slug) => INDEXABLE_KPPSC_SUBJECT_TESTS.includes(slug);

@@ -30,6 +30,18 @@ const DISPLAY_NAMES = {
   "kppsc-exams": "KPPSC Exams",
 };
 
+/**
+ * "(1000) MCQs" collections that are still empty, paired with the populated subject they
+ * overlap with. Each empty page links to its companion; the companion links back only once
+ * the collection has questions (see SEO_FIX_PLAN.md, Phase 2.6).
+ */
+export const CATEGORY_COMPANIONS = {
+  "general-knowledge-1000-mcqs": "general-knowledge",
+  "everyday-science-important-1000-mcqs": "everyday-science",
+  "computer-science-1000-mcqs": "computer-science",
+  "pak-world-affairs-1000-mcqs": "pak-current-affairs",
+};
+
 export function categoryDisplayName(slug, dbName) {
   const lower = slug?.toLowerCase();
   if (DISPLAY_NAMES[lower]) return DISPLAY_NAMES[lower];
@@ -94,7 +106,20 @@ export async function getCategoryPageData(rawSlug, rawPage = 1) {
   ];
 
   const banks = (await getSubjectBanks()).filter((b) => b.slug !== slug && b.count > 0);
+  const companionSlug = CATEGORY_COMPANIONS[slug];
+  const reverseCompanions = [];
+  for (const [collection, subject] of Object.entries(CATEGORY_COMPANIONS)) {
+    if (subject !== slug) continue;
+    const items = await getCategoryMcqs(collection);
+    if (items?.length) reverseCompanions.push({ name: `${categoryDisplayName(collection)} MCQs`, path: `/category/${collection}`, note: `${items.length.toLocaleString("en-US")} questions` });
+  }
+  const companion = companionSlug
+    ? [{ name: `${categoryDisplayName(companionSlug)} MCQs`, path: `/category/${companionSlug}`, note: "Full subject bank" }]
+    : [];
+
   const related = [
+    ...companion,
+    ...reverseCompanions,
     ...(parent && parent.parent ? [{ name: `${categoryDisplayName(parent.slug, parent.name)} MCQs`, path: `/category/${parent.slug}` }] : []),
     ...siblings.slice(0, 8).map((s) => ({ name: `${categoryDisplayName(s.slug, s.name)} MCQs`, path: `/category/${s.slug}` })),
     ...banks.map((b) => ({ name: b.name, path: b.path, note: `${b.count.toLocaleString("en-US")} questions` })),
@@ -116,10 +141,21 @@ export async function getCategoryPageData(rawSlug, rawPage = 1) {
     breadcrumbs,
     related,
     isExam: Boolean(examContext),
-    indexable: total > 0 || Boolean(examContext),
+    // Top-level groupings (e.g. "Important Category") only aggregate their subjects' questions,
+    // so they would duplicate the subject pages — keep them crawlable but out of the index.
+    indexable: Boolean(examContext) || (total > 0 && !(category && !category.parent && children.length > 0)),
     intro: examContext
       ? examContext.intro
-      : buildIntro({ name, count: total, page, totalPages, perPage: MCQS_PER_PAGE, childCount: children.length, parentName, explained }),
+      : buildIntro({
+          name,
+          count: total,
+          page,
+          totalPages,
+          perPage: MCQS_PER_PAGE,
+          childCount: children.length,
+          parentName: parentName || (companionSlug ? categoryDisplayName(companionSlug) : null),
+          explained,
+        }),
     apiDown,
   };
 }

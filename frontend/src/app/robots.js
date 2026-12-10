@@ -1,22 +1,24 @@
 import { siteConfig } from "@/data/siteConfig";
 
 export default function robots() {
+  const base = siteConfig.url.replace(/\/$/, "");
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
         disallow: [
+          "/api/",
           "/admin",
-          "/admin/",
           "/login",
           "/signup",
           "/forgot-password",
           "/reset-password",
+          "/category/search",
         ],
       },
     ],
-    sitemap: `${siteConfig.url.replace(/\/$/, "")}/sitemap.xml`,
-    host: siteConfig.url.replace(/\/$/, ""),
+    sitemap: `${base}/sitemap.xml`,
+    host: base,
   };
 }

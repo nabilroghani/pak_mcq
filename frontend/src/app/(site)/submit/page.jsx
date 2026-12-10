@@ -6,6 +6,7 @@ export const metadata = buildPageMetadata({
   description:
     "Submit your MCQs to PakLearners and help fellow students prepare for FPSC, PPSC, KPPSC, NTS and other Pakistan competitive exams.",
   path: "/submit",
+  robots: { index: false, follow: true },
 });
 
 export default function Page() {

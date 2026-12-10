@@ -143,7 +143,7 @@ const relatedLinks = [
   { name: "Browse KPPSC category MCQs", path: "/category/kppsc-exams" },
   { name: "KPPSC MCQs hub", path: "/mcqs/kppsc" },
   { name: "KPPSC syllabus", path: "/government-exams/kppsc/syllabus" },
-  { name: "KPPSC past papers", path: "/government-exams/kppsc/past-papers" },
+  { name: "KPPSC past papers", path: "/past-papers/kppsc" },
   { name: "KPPSC online tests", path: "/government-exams/kppsc/online-tests" },
   { name: "KPPSC exam guide", path: "/government-exams/kppsc" },
 ];
@@ -354,7 +354,7 @@ export default function KppscMcqsPillar() {
             <p>
               MCQs based on previous KPPSC papers carry particular value because they reflect the actual
               style and difficulty level used in real exams. While{" "}
-              <Link href="/government-exams/kppsc/past-papers" className="font-bold text-[#1565C0] hover:underline">
+              <Link href="/past-papers/kppsc" className="font-bold text-[#1565C0] hover:underline">
                 KPPSC past papers
               </Link>{" "}
               show you exactly how questions were framed in a specific year&apos;s exam, past-paper-based
@@ -409,7 +409,7 @@ export default function KppscMcqsPillar() {
               KPPSC syllabus
             </Link>{" "}
             tells you the full scope of what&apos;s relevant to your post,{" "}
-            <Link href="/government-exams/kppsc/past-papers" className="font-bold text-[#1565C0] hover:underline">
+            <Link href="/past-papers/kppsc" className="font-bold text-[#1565C0] hover:underline">
               KPPSC past papers
             </Link>{" "}
             show you the real exam format and difficulty level, and MCQ practice builds the repetition
@@ -481,7 +481,7 @@ export default function KppscMcqsPillar() {
             </Link>{" "}
             to understand what&apos;s relevant to your post, reinforce your understanding with subject-wise
             MCQ practice, work through{" "}
-            <Link href="/government-exams/kppsc/past-papers" className="font-bold text-[#1565C0] hover:underline">
+            <Link href="/past-papers/kppsc" className="font-bold text-[#1565C0] hover:underline">
               KPPSC past papers
             </Link>{" "}
             to see how questions are actually framed, and test your overall readiness with{" "}

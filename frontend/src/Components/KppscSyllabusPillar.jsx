@@ -142,7 +142,7 @@ const commonMistakes = [
 const relatedLinks = [
   { name: "KPPSC exam guide", path: "/government-exams/kppsc" },
   { name: "KPPSC MCQs", path: "/government-exams/kppsc/mcqs" },
-  { name: "KPPSC past papers", path: "/government-exams/kppsc/past-papers" },
+  { name: "KPPSC past papers", path: "/past-papers/kppsc" },
   { name: "KPPSC online tests", path: "/government-exams/kppsc/online-tests" },
   { name: "KPPSC eligibility", path: "/government-exams/kppsc/eligibility" },
   { name: "KPPSC preparation", path: "/government-exams/kppsc/preparation" },
@@ -374,7 +374,7 @@ export default function KppscSyllabusPillar() {
           <p className="mt-5 text-sm md:text-[15px] text-slate-600 leading-relaxed">
             The most effective approach is to use the syllabus to structure your study plan, then
             reinforce each topic with relevant{" "}
-            <Link href="/government-exams/kppsc/past-papers" className="font-bold text-[#1565C0] hover:underline">
+            <Link href="/past-papers/kppsc" className="font-bold text-[#1565C0] hover:underline">
               KPPSC past papers
             </Link>{" "}
             to see how those topics have been tested historically. This combination helps candidates
@@ -438,7 +438,7 @@ export default function KppscSyllabusPillar() {
               KPPSC MCQs
             </Link>
             , work through{" "}
-            <Link href="/government-exams/kppsc/past-papers" className="font-bold text-[#1565C0] hover:underline">
+            <Link href="/past-papers/kppsc" className="font-bold text-[#1565C0] hover:underline">
               KPPSC past papers
             </Link>{" "}
             to understand real question patterns, and test your readiness with{" "}

@@ -63,11 +63,11 @@ const Header = () => {
     { name: "Biology", path: "/category/biology" },
     { name: "Chemistry", path: "/category/chemistry" },
     { name: "Physics", path: "/category/physics" },
-    { name: "Pedagogy", path: "/category/pedagogy" },
-    { name: "Computer", path: "/category/computer" },
+    { name: "Pedagogy", path: "/category/pedagogy-mcqs" },
+    { name: "Computer", path: "/category/computer-science" },
     { name: "Maths", path: "/category/math" },
     { name: "English", path: "/category/english" },
-    { name: "Urdu", path: "/category/urdu" },
+    { name: "Urdu", path: "/category/urdu-mcqs" },
   ];
 
   const currentAffairsLinks = [

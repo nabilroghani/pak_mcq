@@ -44,7 +44,7 @@ const mcqSubjects = [
   { name: "Pakistan Studies", path: "/category/pak-study", note: "History, constitution, geography" },
   { name: "Current Affairs", path: "/category/pak-current-affairs", note: "National & international updates" },
   { name: "Islamic Studies", path: "/category/islamic-studies", note: "Seerah, basics & history" },
-  { name: "Computer", path: "/category/computer", note: "Digital literacy for offices" },
+  { name: "Computer", path: "/category/computer-science", note: "Digital literacy for offices" },
   { name: "English", path: "/category/english", note: "Grammar, vocab & comprehension" },
 ];
 
@@ -272,7 +272,7 @@ const HomeSeoContent = () => {
             Islamic Studies MCQs for competitive exams
           </Link>
           ,{" "}
-          <Link href="/category/computer" className="font-bold text-[#1565C0] hover:underline">
+          <Link href="/category/computer-science" className="font-bold text-[#1565C0] hover:underline">
             basic Computer MCQs
           </Link>{" "}
           and{" "}

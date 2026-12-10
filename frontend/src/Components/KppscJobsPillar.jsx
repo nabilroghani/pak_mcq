@@ -176,7 +176,7 @@ const qualificationChecklist = [
 const prepResources = [
   { name: "KPPSC syllabus", path: "/government-exams/kppsc/syllabus", note: "Understand exactly which subjects and topics are relevant to your post before you start studying." },
   { name: "KPPSC MCQs", path: "/government-exams/kppsc/mcqs", note: "Practice subject-wise multiple-choice questions to build accuracy and speed." },
-  { name: "KPPSC past papers", path: "/government-exams/kppsc/past-papers", note: "Review previous exam papers to understand real question patterns and difficulty level." },
+  { name: "KPPSC past papers", path: "/past-papers/kppsc", note: "Review previous exam papers to understand real question patterns and difficulty level." },
   { name: "KPPSC exam preparation", path: "/government-exams/kppsc", note: "A broader overview of KPPSC exams, posts and preparation guidance." },
 ];
 
@@ -565,7 +565,7 @@ export default function KppscJobsPillar() {
               KPPSC MCQs
             </Link>{" "}
             and{" "}
-            <Link href="/government-exams/kppsc/past-papers" className="font-bold text-[#1565C0] hover:underline">
+            <Link href="/past-papers/kppsc" className="font-bold text-[#1565C0] hover:underline">
               KPPSC past papers
             </Link>
             . For broader guidance on KPPSC exams and preparation, visit the main{" "}

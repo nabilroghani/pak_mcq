@@ -63,7 +63,7 @@ const prepareSteps = [
   "Take a baseline test. Attempt a post-wise or subject-wise test early on to see where you currently stand.",
   "Identify weak subjects. Use your results to figure out which subjects need more attention — this is often more efficient than re-reading everything equally.",
   "Practice subject-wise before post-wise. If General Knowledge or Pakistan Studies is weak, drill that subject specifically before moving to combined post-wise tests.",
-  <>Revisit past papers. Pair your MCQ practice with <Link href="/government-exams/kppsc/past-papers" className="font-bold text-[#1565C0] hover:underline">KPPSC past papers</Link> to understand how KPPSC has structured questions historically.</>,
+  <>Revisit past papers. Pair your MCQ practice with <Link href="/past-papers/kppsc" className="font-bold text-[#1565C0] hover:underline">KPPSC past papers</Link> to understand how KPPSC has structured questions historically.</>,
   "Repeat tests periodically. Retaking tests after a study cycle helps confirm whether weak areas have actually improved.",
   "Simulate exam conditions occasionally. As your exam date nears, attempt tests without pausing or looking up answers, to build the discipline needed for the real test.",
 ];
@@ -129,7 +129,7 @@ const strategyPhases = [
 
 const relatedLinks = [
   { name: "KPPSC Main Page", path: "/government-exams/kppsc" },
-  { name: "KPPSC Past Papers", path: "/government-exams/kppsc/past-papers" },
+  { name: "KPPSC Past Papers", path: "/past-papers/kppsc" },
   { name: "KPPSC Syllabus", path: "/government-exams/kppsc/syllabus" },
   { name: "KPPSC Preparation Guide", path: "/government-exams/kppsc/preparation" },
   { name: "KPPSC MCQs", path: "/government-exams/kppsc/mcqs" },
@@ -446,7 +446,7 @@ export default function KppscOnlineTestsPillar() {
                         {item.includes("past papers") ? (
                           <>
                             Go through{" "}
-                            <Link href="/government-exams/kppsc/past-papers" className="font-bold text-[#1565C0] hover:underline">
+                            <Link href="/past-papers/kppsc" className="font-bold text-[#1565C0] hover:underline">
                               KPPSC past papers
                             </Link>{" "}
                             to understand recurring question patterns

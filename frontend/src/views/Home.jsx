@@ -5,13 +5,15 @@ import HomeSeoContent from "../Components/HomeSeoContent";
 import HomeLatestUpdates from "../Components/HomeLatestUpdates";
 import WhatsappBtn from "../Components/WhatsappBtn";
 
+// Links point at populated, indexable pages only. The "(1000)" collections were either
+// duplicates of these subject banks (301-redirected) or still empty (see SEO_FIX_PLAN.md).
 const importantMcqs = [
-  { name: "Pak Study (1000) MCQs", path: "/category/pak-study-1000-mcqs" },
-  { name: "General Knowledge (1000) MCQs", path: "/category/general-knowledge-1000-mcqs" },
-  { name: "Everyday Science Important MCQs", path: "/category/everyday-science-important-1000-mcqs" },
-  { name: "Islamic Study (1000) MCQs", path: "/category/islamic-study-1000-mcqs" },
-  { name: "Pak & World Affairs (1000) MCQs", path: "/category/pak-world-affairs-1000-mcqs" },
-  { name: "Computer Science (1000) MCQs", path: "/category/computer-science-1000-mcqs" },
+  { name: "Pak Study MCQs", path: "/category/pak-study" },
+  { name: "General Knowledge MCQs", path: "/category/general-knowledge" },
+  { name: "Everyday Science MCQs", path: "/category/everyday-science" },
+  { name: "Islamic Studies MCQs", path: "/category/islamic-studies" },
+  { name: "Pak & World Current Affairs", path: "/current-affairs" },
+  { name: "Exam-wise MCQs (FPSC, PPSC, KPPSC)", path: "/mcqs" },
 ];
 
 export default function Home({

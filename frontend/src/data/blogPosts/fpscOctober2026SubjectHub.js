@@ -198,7 +198,7 @@ export const fpscOctober2026SubjectHub = {
           type: "paragraph",
           text: "If you applied for a post like Computer Instructor or another technical role under Phase-3/2026, your FPSC test will include subject-specific content beyond the general sections above. Relevant subject practice includes Computer MCQs and Maths MCQs, depending on your specific post's syllabus.",
           links: [
-            { href: "/category/computer", label: "Computer MCQs" },
+            { href: "/category/computer-science", label: "Computer MCQs" },
             { href: "/category/math", label: "Maths MCQs" },
           ],
         },

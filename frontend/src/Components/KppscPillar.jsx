@@ -337,7 +337,7 @@ export default function KppscPillar() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {[
               { name: "KPPSC syllabus guide", path: "/government-exams/kppsc/syllabus" },
-              { name: "KPPSC past papers", path: "/government-exams/kppsc/past-papers" },
+              { name: "KPPSC past papers", path: "/past-papers/kppsc" },
               { name: "Practice KPPSC MCQs", path: "/government-exams/kppsc/mcqs" },
               { name: "Latest KPPSC jobs", path: "/government-exams/kppsc/jobs" },
               { name: "KPPSC test schedule", path: "/government-exams/kppsc/test-schedule" },

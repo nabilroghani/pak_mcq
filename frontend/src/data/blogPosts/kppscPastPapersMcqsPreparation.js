@@ -25,7 +25,7 @@ export const kppscPastPapersMcqsPreparation = {
     { name: "How to prepare for KPPSC exams", path: "/blog/how-to-prepare-for-kppsc-exams-2026" },
     { name: "KPPSC exam preparation hub", path: "/government-exams/kppsc" },
     { name: "KPPSC syllabus guide", path: "/government-exams/kppsc/syllabus" },
-    { name: "KPPSC past papers", path: "/government-exams/kppsc/past-papers" },
+    { name: "KPPSC past papers", path: "/past-papers/kppsc" },
   ],
   faqs: [
     {
@@ -454,7 +454,7 @@ export const kppscPastPapersMcqsPreparation = {
         {
           type: "paragraph",
           text: "For structured past-paper practice following the method described in this article, PakLearners' KPPSC past papers section is organized so you can work through papers by post and subject rather than searching for scattered PDFs.",
-          links: [{ href: "/government-exams/kppsc/past-papers", label: "KPPSC past papers" }],
+          links: [{ href: "/past-papers/kppsc", label: "KPPSC past papers" }],
         },
         {
           type: "paragraph",
